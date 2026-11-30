@@ -1,0 +1,56 @@
+{
+  "startedAt": "2026-11-18T03:37:57.597186+00:00",
+  "scope": "E11 handoff runtime with cross-platform start-local.sh / start-local.bat launcher, strict release guard, and real HTTP API.",
+  "runtimeTree": "04d6c46e2710f74ba043b1c5b3cb18cfc88d25d2580476d0fd57ca002adda1b0",
+  "fileCount": 124,
+  "python": "3.12.13",
+  "credentialsForwarded": false,
+  "releaseGuardPassed": true,
+  "preflightChecksPassed": 10,
+  "huaweiCloudCodeArtsDryRun": {
+    "skillId": "heatshield.huawei_cloud.provision_and_verify",
+    "signerSelfTestPassed": true,
+    "cloudRequestsMade": false
+  },
+  "health": {
+    "status": "ok",
+    "profile": "public_baseline_v1"
+  },
+  "entryPoints": 6,
+  "loopbackOnlyDefault": true,
+  "schedule": [
+    {
+      "method": "nearest_neighbour",
+      "completed": 6,
+      "window_violations": 0,
+      "exposure_reduction_pct": 0.034
+    },
+    {
+      "method": "tsp_distance",
+      "completed": 6,
+      "window_violations": 0,
+      "exposure_reduction_pct": 0.0
+    },
+    {
+      "method": "heatshield_balanced",
+      "completed": 6,
+      "window_violations": 0,
+      "exposure_reduction_pct": 5.112
+    },
+    {
+      "method": "heatshield_exposure",
+      "completed": 6,
+      "window_violations": 0,
+      "exposure_reduction_pct": 6.526
+    }
+  ],
+  "dispatchedTaskCount": 6,
+  "replayRoutes": [
+    "fastest",
+    "balanced",
+    "low_heat"
+  ],
+  "demoCleared": true,
+  "passed": true,
+  "finishedAt": "2026-11-18T03:51:50.000000+00:00"
+}

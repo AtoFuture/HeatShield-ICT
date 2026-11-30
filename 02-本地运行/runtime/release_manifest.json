@@ -1,0 +1,627 @@
+{
+  "schema": "heatshield.public-release-inputs.v1",
+  "profile": "public_baseline_v1",
+  "tree_sha256": "04d6c46e2710f74ba043b1c5b3cb18cfc88d25d2580476d0fd57ca002adda1b0",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "bytes": 307,
+      "sha256": "f47c1d62cc0a63c51def4f67cbf05f6ac22c0169fceabc6259a9d7fe32884601"
+    },
+    {
+      "path": "ATTRIBUTION.txt",
+      "bytes": 2719,
+      "sha256": "f96738288c6cd7c054a4dd91a453760b5cbf1126e61c1fe7092d8e38aba2c820"
+    },
+    {
+      "path": "DATA_SOURCES.md",
+      "bytes": 21899,
+      "sha256": "c479692bb2a9e14d75ae871e7f1448846c72d42720c722cd76ea72806aa71476"
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 1973,
+      "sha256": "a22bbb8de0c0aa641236d26be5c4094cd751f0b124c8170e60a42cfe29c37fc5"
+    },
+    {
+      "path": "app/backend/demo_api.py",
+      "bytes": 18427,
+      "sha256": "357d23d8cd7d53d06dab89ea326d4c3690448d442a93bcb22e56754642902786"
+    },
+    {
+      "path": "app/backend/main.py",
+      "bytes": 206399,
+      "sha256": "1d1afec2308f377293852aa363cdafe7de9b1e3fa6933f376d4c83a747cd332a"
+    },
+    {
+      "path": "app/frontend/app.js",
+      "bytes": 213,
+      "sha256": "470e718255a7eb714528c0c5488566d8b280fc46c4b974046473ca9ef901a647"
+    },
+    {
+      "path": "app/frontend/assets/carousel/story-group-cake.jpg",
+      "bytes": 345031,
+      "sha256": "2b556a9dbc068b123054aacc91e3c8d781c31caa7e6ed282ca2a757cce4a6dbf"
+    },
+    {
+      "path": "app/frontend/assets/carousel/story-hangzhou-station.jpg",
+      "bytes": 182640,
+      "sha256": "9386e99bb774bbd0238e30e3daa31d2561de644390a7d754db030e88954b29f3"
+    },
+    {
+      "path": "app/frontend/assets/carousel/story-smile-care.jpg",
+      "bytes": 63982,
+      "sha256": "cad4553370bc6f8fbbbbbbd4260cc4fb1941e6b6c586cf2c8e8c1f280006e850"
+    },
+    {
+      "path": "app/frontend/assets/carousel/story-warm-city.jpg",
+      "bytes": 341757,
+      "sha256": "7e086ae585a5b1031becb4dd8565609ac454b6ebd0abfaed948e8987e20f0b8a"
+    },
+    {
+      "path": "app/frontend/assets/icons/entry-connect.png",
+      "bytes": 26886,
+      "sha256": "c72cf9f888cb74cb8852679184e0dac945ed0340839c98a86c653f51e1e3504d"
+    },
+    {
+      "path": "app/frontend/assets/icons/entry-demo.png",
+      "bytes": 35782,
+      "sha256": "f39945a2f4b042b7d12ad67462e9bb1b6954c80f79d9b08f3c38d7bfbbb6522e"
+    },
+    {
+      "path": "app/frontend/assets/icons/entry-supervisor.png",
+      "bytes": 47756,
+      "sha256": "f170580a2a2f70662e1de8c76d8263c33202f66f4002e57ad89c997a1b3dc488"
+    },
+    {
+      "path": "app/frontend/assets/icons/entry-worker.png",
+      "bytes": 37311,
+      "sha256": "5ec97f993d182526f0bdeaf6fd7b0ca6980a5f2d28931da41697877d3967cec5"
+    },
+    {
+      "path": "app/frontend/connect/connect.css",
+      "bytes": 2993,
+      "sha256": "b954a188a17f3917b9906af5412814e8db12e4d15ef7106e30d43832ee04da55"
+    },
+    {
+      "path": "app/frontend/connect/connect.js",
+      "bytes": 2543,
+      "sha256": "4e2fff997ce2eaf50f55b93084d7b6a9def6bba7af0afbe9e4baa9f224d8d425"
+    },
+    {
+      "path": "app/frontend/connect/index.html",
+      "bytes": 3049,
+      "sha256": "8521e25d17f6974b6f45c39e5d0d5791e7a4c6228798121bf78aa38f198339b7"
+    },
+    {
+      "path": "app/frontend/demo/demo.css",
+      "bytes": 14428,
+      "sha256": "b8c82e0b0a6991beec6657f748fba099201d7d14d5b0673d33f444c4bc6d1de2"
+    },
+    {
+      "path": "app/frontend/demo/demo.js",
+      "bytes": 8083,
+      "sha256": "76bab28be9e3d8d9e145b625027a713ba5c5166869b8c8251f028bb962146421"
+    },
+    {
+      "path": "app/frontend/demo/index.html",
+      "bytes": 5219,
+      "sha256": "7d6d97a8ecfaa346cabe35c46a55e28e0afa6d25bc98f2d1169f71ad918d34b7"
+    },
+    {
+      "path": "app/frontend/icons/icon-192.svg",
+      "bytes": 336,
+      "sha256": "50a4be9b69c805359a7bf2800bc6eac481645d993214b4d579853910a14373ff"
+    },
+    {
+      "path": "app/frontend/icons/icon-512.svg",
+      "bytes": 336,
+      "sha256": "0b4c3386e544ef07441a9eaede83a46f700d3cf4819bc509f24eabe8c9cb1868"
+    },
+    {
+      "path": "app/frontend/index.html",
+      "bytes": 8948,
+      "sha256": "4f519e44724f1bfde54626683a6b09ade9ec04120db930f706942adf3b858ff5"
+    },
+    {
+      "path": "app/frontend/manifest.webmanifest",
+      "bytes": 559,
+      "sha256": "0dfb973f55d85cf137c91494ad48d8dc6db1c1ee35d152966b2dbeb34c609968"
+    },
+    {
+      "path": "app/frontend/service-worker.js",
+      "bytes": 3213,
+      "sha256": "9508d7f4f85ed5ea3553d183863784f5c88f1d851fcc358a04ca3c203771597c"
+    },
+    {
+      "path": "app/frontend/shared/ant-tour.js",
+      "bytes": 7826,
+      "sha256": "176f56dbae20ec224efb7e048c10abd455576614d8e14a66ef01d5918e720f3e"
+    },
+    {
+      "path": "app/frontend/shared/api.js",
+      "bytes": 5651,
+      "sha256": "c2b7dca57a2c09c774aa5ed7c0155181714a91eb543d5fa92f9c7680118ac9a9"
+    },
+    {
+      "path": "app/frontend/shared/cloud-validation.js",
+      "bytes": 5829,
+      "sha256": "55e962a1afe43ad3196078d42663201cf859aeb6832bfd3da3074ddad7ca2ee0"
+    },
+    {
+      "path": "app/frontend/shared/error-mapper.js",
+      "bytes": 4869,
+      "sha256": "c95ace12f880b42af243c2cbabf64e68ab5d6ba625bfef87d06a25f4a1f014cb"
+    },
+    {
+      "path": "app/frontend/shared/formatters.js",
+      "bytes": 8497,
+      "sha256": "eb7d4b167fd8f61ec3ba7e819b4c7bf35acf7bccc6e6d627ece0069f9f37d759"
+    },
+    {
+      "path": "app/frontend/shared/map-shared.js",
+      "bytes": 45705,
+      "sha256": "0d258f29e307e76cacb88903e4e0ad0564f72f0a34a850a880721927492a50ea"
+    },
+    {
+      "path": "app/frontend/shared/product-notices.js",
+      "bytes": 3390,
+      "sha256": "5b736fbab6f85d76f7d123ab75f69eb52ae6a022cdcebb74fd2707d57b9b4d72"
+    },
+    {
+      "path": "app/frontend/shared/scenario-notice.js",
+      "bytes": 1261,
+      "sha256": "7eb3e7497d5a511e193a824ea5ca3f16c77758fb4d9222b08646c177ae27c25c"
+    },
+    {
+      "path": "app/frontend/shared/schedule-jobs.js",
+      "bytes": 5155,
+      "sha256": "59c61aca25a570db11614fb831a7f8d37ba2aa07480350892e3f46cdb25d0ccc"
+    },
+    {
+      "path": "app/frontend/shared/schedule-results.js",
+      "bytes": 476,
+      "sha256": "c563b903e2af1de850938b6974131a865e32559abbfa44df29a5cad4eb6e8d0e"
+    },
+    {
+      "path": "app/frontend/shared/schedule-time.js",
+      "bytes": 3932,
+      "sha256": "c9194e83274544cc2c63a8bf077d7ee77113e6d7b5288b604b5d9ab06eaa541b"
+    },
+    {
+      "path": "app/frontend/shared/speech-guide.js",
+      "bytes": 1968,
+      "sha256": "d0f0dda0f9440ad1883726f162f1286daf6f953ef0c67c641d2a010b64189334"
+    },
+    {
+      "path": "app/frontend/shared/task-provenance.js",
+      "bytes": 1184,
+      "sha256": "4cb2730608710afb67c2a318b0d2cc17477f5770d002709ec83f2135ca060c7e"
+    },
+    {
+      "path": "app/frontend/shared/view-model.js",
+      "bytes": 13200,
+      "sha256": "da123b33377284a5d9586e50f4c624d9e09318a54873babe704d0dda3c6f3c32"
+    },
+    {
+      "path": "app/frontend/shared/weather-policy.js",
+      "bytes": 1510,
+      "sha256": "9324c439d12dddc23bd54ccffa048a6860d52d3eb8881fdba8b7f9cf606f0f9b"
+    },
+    {
+      "path": "app/frontend/style.css",
+      "bytes": 138,
+      "sha256": "d21185c0147310898a0cb149f164953470a0520640ece7d9ab1a4c93e69fb697"
+    },
+    {
+      "path": "app/frontend/supervisor/index.html",
+      "bytes": 19062,
+      "sha256": "9fb16c528f5c689c3b07ebc334b89657593cec94d3792633c28ba1f78f3d4f83"
+    },
+    {
+      "path": "app/frontend/supervisor/supervisor.css",
+      "bytes": 66348,
+      "sha256": "2635d899de532d51a646dcd0233c6b75e26b1498bca0d82aa16f0cf504758a64"
+    },
+    {
+      "path": "app/frontend/supervisor/supervisor.js",
+      "bytes": 159480,
+      "sha256": "6fea2752a661cf9ec7f1236f5dbc854558823fbfbb44f9a496871e26880a2a1b"
+    },
+    {
+      "path": "app/frontend/tokens.css",
+      "bytes": 14121,
+      "sha256": "67f258ca0010fcd6ff293c0f0ce4a023f442619b28a2934ca5775276b8ad7671"
+    },
+    {
+      "path": "app/frontend/vendor/maplibre-gl.css",
+      "bytes": 65534,
+      "sha256": "576b085fdd9487a65a19215328c1e086c07ce5bf6da09b666b3806d3d008dae9"
+    },
+    {
+      "path": "app/frontend/vendor/maplibre-gl.js",
+      "bytes": 803145,
+      "sha256": "d01ffd5aefe5fb27e6f120527dc3660b53f3236ac7cd898454750a6b33e32b0a"
+    },
+    {
+      "path": "app/frontend/worker/index.html",
+      "bytes": 20810,
+      "sha256": "e7edf49d804820e5bd76d3877b1e236f410cc742973144544b840b8bb73dc572"
+    },
+    {
+      "path": "app/frontend/worker/worker.css",
+      "bytes": 57475,
+      "sha256": "58655eb3759fe57727808b3fc8c604e81b086b22631e4f33fe3e7142d05620be"
+    },
+    {
+      "path": "app/frontend/worker/worker.js",
+      "bytes": 114621,
+      "sha256": "32192002b9c1e44799f9ff78318fe52110b45f7c5468cd19e423c358dedcee08"
+    },
+    {
+      "path": "codearts-pipeline.yaml",
+      "bytes": 1952,
+      "sha256": "65ffc97f395f91ebabbb20f0dc8087ae906824cbc57c3bce0f8fcc87ef8955db"
+    },
+    {
+      "path": "compose.yml",
+      "bytes": 567,
+      "sha256": "6f558f8c3a3fe83073f73935c36153266b25525f2c78b60a405588e3aaecb081"
+    },
+    {
+      "path": "demo/business_loop/business_loop_6task.json",
+      "bytes": 2965,
+      "sha256": "e44b7b94d2dfada47f9dacaebc20013cbff5c26ebe26c90ba758c1d177343d26"
+    },
+    {
+      "path": "demo/business_loop/mock_regulation_profile.yaml",
+      "bytes": 1312,
+      "sha256": "0ee3d5420e24966752375ead6f96fe91510e8a24897fc6a9542cd9a9fc4483f6"
+    },
+    {
+      "path": "demo/business_loop/mock_stations.json",
+      "bytes": 1628,
+      "sha256": "8028156b9671fceca8a5d40dc93a8ea6dd402c3daf20f5178c3c59ff84567ac7"
+    },
+    {
+      "path": "demo/supervisor_scenarios/xiasha_multicrew_10tasks_v1.json",
+      "bytes": 26265,
+      "sha256": "c97d0b0e50211eec74855ce2ef0ec79a73489581248d283a6bec04326f9f19aa"
+    },
+    {
+      "path": "demo/supervisor_scenarios/xiasha_sanitation_evening_v1.json",
+      "bytes": 22646,
+      "sha256": "30991aad3e70a6f7109d67413767fd63e64e2c5b776da629b91e950857c4634b"
+    },
+    {
+      "path": "demo/supervisor_scenarios/xiasha_sanitation_midday_v1.json",
+      "bytes": 17679,
+      "sha256": "86a62cc3206f1c0e7b02f9de5ecc9f00df9d9c92faf83151fbb72e6b503348fe"
+    },
+    {
+      "path": "demo/supervisor_scenarios/xiasha_sunset_transition_v1.json",
+      "bytes": 17613,
+      "sha256": "1927ac9ca75f90af931a441d8a10d1509f4e38736b91e262c2f7520b27c6cd5b"
+    },
+    {
+      "path": "heatshield_v1/__init__.py",
+      "bytes": 177,
+      "sha256": "6cd8a70604d7b412f2890a74d05256052bb0332262303b396e91b8b964c81baf"
+    },
+    {
+      "path": "heatshield_v1/basemap.py",
+      "bytes": 7697,
+      "sha256": "323f7c911327b1127dc98883f55db38fd5b7a9819861e1ec57a65d4f8906c71e"
+    },
+    {
+      "path": "heatshield_v1/business_loop.py",
+      "bytes": 27314,
+      "sha256": "8396baf3010b6e4e89ec60d7ce042883abde185b3f215e015afd7b77beda2142"
+    },
+    {
+      "path": "heatshield_v1/common.py",
+      "bytes": 6065,
+      "sha256": "8045b0a405584a93e602cbc891bcac69cc86a1ab4a023b08dd764974517b7a91"
+    },
+    {
+      "path": "heatshield_v1/config.yaml",
+      "bytes": 13559,
+      "sha256": "2c5a6ffa4166565da3752cce64dd58b526cec55a2dd08d09a04f09971f0266ac"
+    },
+    {
+      "path": "heatshield_v1/dataset.py",
+      "bytes": 13346,
+      "sha256": "5788e4a80f3f1f4990f786e3ad8f53d806cfacf1c13e9eee7735b09bdbd46693"
+    },
+    {
+      "path": "heatshield_v1/demo_routes.py",
+      "bytes": 29394,
+      "sha256": "106f352216b69b71c345ff1807598e0e790d57929e09c1455baa522b14a59600"
+    },
+    {
+      "path": "heatshield_v1/demo_tasks.py",
+      "bytes": 47525,
+      "sha256": "f96482cefa3b63d9cbcd7a3b42dea63943cf4d3c15e05c71d26c3c58b1e0cc62"
+    },
+    {
+      "path": "heatshield_v1/environment.py",
+      "bytes": 32245,
+      "sha256": "8a698e0add427af04bfdf2f97ed53c3ff6353abe264f42f996f5cc3feba84160"
+    },
+    {
+      "path": "heatshield_v1/forecast_planning.py",
+      "bytes": 7435,
+      "sha256": "9b86d0f9a2fd44b8bc980d01510fc95588b657e692d5d3aa27a83ebb8f3042e2"
+    },
+    {
+      "path": "heatshield_v1/heat_engine.py",
+      "bytes": 34420,
+      "sha256": "bdd3023edc8e3e2da5293ad2650fa1a8cbb0f1dfaa9d1c56dcae56d045d2db36"
+    },
+    {
+      "path": "heatshield_v1/huawei_cloud/__init__.py",
+      "bytes": 168,
+      "sha256": "742232b9805fd5478833c6c43e9940bff08aca78c894ea36cb8dcf5beb6e8d86"
+    },
+    {
+      "path": "heatshield_v1/huawei_cloud/config.py",
+      "bytes": 1996,
+      "sha256": "19393108da6d4b6bfcb1bef33c98aceb5590b3c6195e8c85d7c7fb2eeeb85d1d"
+    },
+    {
+      "path": "heatshield_v1/huawei_cloud/errors.py",
+      "bytes": 206,
+      "sha256": "c3ac8bba18618da2eb1983d5054f67465bd7fc6588cf245013b6623313d700af"
+    },
+    {
+      "path": "heatshield_v1/huawei_cloud/live_bridge.py",
+      "bytes": 6835,
+      "sha256": "263ecacfe9fbbc8dd516e3f6b5601db24483c045d29cd0cc4e351bf89a52d05d"
+    },
+    {
+      "path": "heatshield_v1/huawei_cloud/model_store.py",
+      "bytes": 5093,
+      "sha256": "7b14203c4f223aae67bde33c0213d766cf73b2a37942f5dd719c989d13a8c79e"
+    },
+    {
+      "path": "heatshield_v1/huawei_cloud/modelarts_adapter.py",
+      "bytes": 36091,
+      "sha256": "5cc50100264b13b9db9033d05e1308036b9f8315854f68596714016af50e3356"
+    },
+    {
+      "path": "heatshield_v1/huawei_cloud/provisioning.py",
+      "bytes": 19368,
+      "sha256": "acd3a79cf7d7f0ea3f7c5af2fcc31edc1ccbf7c07efe6dfc1095985e457858c6"
+    },
+    {
+      "path": "heatshield_v1/huawei_cloud/research_evidence.py",
+      "bytes": 4123,
+      "sha256": "357aaa47b7c25833574de5cbd8619785e0e3ae6148e54cd643572a0042ae8855"
+    },
+    {
+      "path": "heatshield_v1/huawei_cloud/snapshot_contract.py",
+      "bytes": 6117,
+      "sha256": "81e8fcfc40181f40e4539031877373d2d2dc826f06f326a10ac67afa3989fb02"
+    },
+    {
+      "path": "heatshield_v1/huawei_cloud/status.py",
+      "bytes": 12496,
+      "sha256": "fcc713acf1b455f438e7013b185c21b73dc058d36118d3c4c5bdc23a2d86d43d"
+    },
+    {
+      "path": "heatshield_v1/huawei_cloud/temperature_bridge.py",
+      "bytes": 5897,
+      "sha256": "15f04cacc69840433cdfd746652266842365fadc4e2dbacb0822b20f6def5719"
+    },
+    {
+      "path": "heatshield_v1/integrated_planning.py",
+      "bytes": 20274,
+      "sha256": "07e3909cab5950e4d0642d37519f391e0e31fc5057bb0e32c0d8c1df8ebdde69"
+    },
+    {
+      "path": "heatshield_v1/model_service.py",
+      "bytes": 3914,
+      "sha256": "cc52f0a93846cb457d933b7bc754a3dcf2e7de16e9210f0c19fa48700a100b41"
+    },
+    {
+      "path": "heatshield_v1/public_city.py",
+      "bytes": 9478,
+      "sha256": "277815fdc6b2020e3a37d52ed47c1a1ac65efe29055fe01c911032299fa813ae"
+    },
+    {
+      "path": "heatshield_v1/rag_engine.py",
+      "bytes": 46252,
+      "sha256": "6df37ecf77f5e78dd7b00d278aada4c64c2e11b3e326ccb61e01e6a2eea62728"
+    },
+    {
+      "path": "heatshield_v1/regulations.py",
+      "bytes": 28754,
+      "sha256": "22055c861a069c4073c8167e6f3d92e6e80918d032f87ace3e26a78b69b12b02"
+    },
+    {
+      "path": "heatshield_v1/release_profile.py",
+      "bytes": 8820,
+      "sha256": "f0663580e2e12efdc697b12dad1be88222b3b720575a7c17892917115d7c3e58"
+    },
+    {
+      "path": "heatshield_v1/rest.py",
+      "bytes": 6051,
+      "sha256": "208d1a8d71f7a2fefb390f48043f92429993b4b27acc92ca7851bc576546943a"
+    },
+    {
+      "path": "heatshield_v1/routing.py",
+      "bytes": 56182,
+      "sha256": "fa0759fcd04264350faba0226f1198847f703e2c81d3647a4bb8d6d2f17fe79d"
+    },
+    {
+      "path": "heatshield_v1/schedule_jobs.py",
+      "bytes": 6271,
+      "sha256": "17537c943795158768b158214141277a7024ad9801a2deff16317f96a86366bf"
+    },
+    {
+      "path": "heatshield_v1/scheduler.py",
+      "bytes": 101363,
+      "sha256": "4c16734b24e295ce47ba27029ae2ae5d3c8426ab6a87658f959095e7eedf2cd0"
+    },
+    {
+      "path": "heatshield_v1/shadow.py",
+      "bytes": 11007,
+      "sha256": "30812982475ebc4a56d1fc2d488ad9d0194c6fce405753ee43bff2d52a005a34"
+    },
+    {
+      "path": "heatshield_v1/solar.py",
+      "bytes": 2813,
+      "sha256": "6a6d50c8d9eca3d08ffa0cceb1760beb64ccc8a937e97549176684fa064f120d"
+    },
+    {
+      "path": "heatshield_v1/station_geometry.py",
+      "bytes": 3383,
+      "sha256": "f149195c1c8381daa245c6eceb3cfd028da49c1e91c9f1381abf912b025d1916"
+    },
+    {
+      "path": "heatshield_v1/stations.py",
+      "bytes": 20494,
+      "sha256": "2a81d59823517c01269f31fcdd6f1dc3ff305541fec61d623549aca925549dd7"
+    },
+    {
+      "path": "heatshield_v1/storage.py",
+      "bytes": 8833,
+      "sha256": "790fd77b6a45d60ee650f392f5b837d5cb0e23925748113f9f4583ba7d5fdbb5"
+    },
+    {
+      "path": "heatshield_v1/temporal.py",
+      "bytes": 17940,
+      "sha256": "2810e5c605dd83f8e173acb397b292ac4e9817190123433e88cefa69868c66bb"
+    },
+    {
+      "path": "heatshield_v1/v11.py",
+      "bytes": 3200,
+      "sha256": "8d15a3af2c8573e22d1125de0b794afe7b6ae5cdc9386d96b726ef0a4a967eac"
+    },
+    {
+      "path": "heatshield_v1/verified_data.py",
+      "bytes": 5479,
+      "sha256": "1cf3f18bfdb5a80d49c6eb722e18a5cb93133f1405500ce600d53110f4def417"
+    },
+    {
+      "path": "heatshield_v1/weather_policy.py",
+      "bytes": 2430,
+      "sha256": "21367ba57c97cc7d286eec6fb50f927766567314dbcad39a61b8467c1b3e458d"
+    },
+    {
+      "path": "heatshield_v1/weather_provider.py",
+      "bytes": 36603,
+      "sha256": "d7399a0a3538b29339b2c41f5f4a64e23c6c59b4e182af8eeacb57fde8ad08c7"
+    },
+    {
+      "path": "heatshield_v1/work_planning.py",
+      "bytes": 10571,
+      "sha256": "102c34e7a6536d12e013e8a3cfb4602b5d83e31f4beb7ae8c5401ea02032ab4c"
+    },
+    {
+      "path": "models/model_metadata.json",
+      "bytes": 1629,
+      "sha256": "380bc3cb2eaea5e625498f23109ad600e4e99ea5b941e96d99f020d7eab0f359"
+    },
+    {
+      "path": "release_sources.json",
+      "bytes": 21638,
+      "sha256": "f20d79c033627888c7c4ff35cea35397d504d0bb85925c451071e6450bcee741"
+    },
+    {
+      "path": "requirements-runtime.txt",
+      "bytes": 1357,
+      "sha256": "630ef5becfbe9067229d06a900a88a2a013d82e7f73200161df849b74f611a6a"
+    },
+    {
+      "path": "runtime_data/hdu_road_static_features.parquet",
+      "bytes": 777638,
+      "sha256": "117b127497d677e1a1022c80b1c1fae44349b8045f9685bcb6d85e8fe949060b"
+    },
+    {
+      "path": "runtime_data/public_city/city_geometry.sqlite",
+      "bytes": 138264576,
+      "sha256": "712f077746ac2cc39a782f2de847878a7026ad80ee1ed38e5eebf407dd0e4880"
+    },
+    {
+      "path": "runtime_data/public_city/geometry_manifest.json",
+      "bytes": 333,
+      "sha256": "9b755a0071045f1ec38beea1bc0bdf99fa97dc4db208e383948b29df1cb0a320"
+    },
+    {
+      "path": "runtime_data/public_city/hangzhou_admin_boundary.geojson",
+      "bytes": 634717,
+      "sha256": "2694b0e28db508c42d6376071d6efe252b2d7cf0379a3b9d4daa83ccd6373b9d"
+    },
+    {
+      "path": "runtime_data/public_city/original_source_manifest.json",
+      "bytes": 3632,
+      "sha256": "64008119a08748a8ecdfcc789a1b60b0a67b53bb9473f184dcd8c649a4c4dbea"
+    },
+    {
+      "path": "runtime_data/rag_knowledge.sqlite",
+      "bytes": 364544,
+      "sha256": "f532c94866deaccb211b5444d5533b1478dfa4bb7b2169eae69806881474927a"
+    },
+    {
+      "path": "runtime_data/roads_segments.geojson",
+      "bytes": 16691062,
+      "sha256": "ea6a9d447cc3327c9736920fcfb12518587ccd805d1d24dd28836eac8b9c062b"
+    },
+    {
+      "path": "runtime_data/weather_hourly.parquet",
+      "bytes": 489577,
+      "sha256": "c5fead52901090c80b997ef48ac74d1bc5fac1be5152e8682f2bd54f96f3ba44"
+    },
+    {
+      "path": "scripts/build_and_verify_swr.sh",
+      "bytes": 1924,
+      "sha256": "a4e7c7c16c068acaaad6addaa0a3a6f4966afcd3d73d1bba684eef1b6d8a7581"
+    },
+    {
+      "path": "scripts/build_rag_database.py",
+      "bytes": 1017,
+      "sha256": "660c281994f5f55366eeada8738bc1c0dc927cb2fe29ac64886569e7b2336d40"
+    },
+    {
+      "path": "scripts/e7_release_guard.py",
+      "bytes": 1067,
+      "sha256": "648dd9fb24528e8f3cb5f74b91a488d29c138c5a8959a6afe668af8b99a3325a"
+    },
+    {
+      "path": "scripts/huawei_cloud_provision.py",
+      "bytes": 2648,
+      "sha256": "906558fdb4924f8ddcb03956cd0d6a7d4b7e37fb370db9d8d2d9b84b58dc8ed0"
+    },
+    {
+      "path": "scripts/local_qr.py",
+      "bytes": 6674,
+      "sha256": "bb5513c6566980e79629e11e5a1d0d71216ddd691a307ff7d80586ea880c9285"
+    },
+    {
+      "path": "scripts/preflight_check.py",
+      "bytes": 27907,
+      "sha256": "d281fbd83f57ca3a29b85013b9631c61858d08402cd8fcf43b1e49a9bd0f8a14"
+    },
+    {
+      "path": "scripts/run_local.py",
+      "bytes": 4464,
+      "sha256": "8583cc75a6679da1ca88e6185092156fbd3d8d30864e0d47e2dcaa59938d8e3f"
+    },
+    {
+      "path": "scripts/run_regression_suite.py",
+      "bytes": 17341,
+      "sha256": "fcb79c5f36426e054abd9a3038331a9407dfcdc0a59fb9985736ceff82fee792"
+    },
+    {
+      "path": "scripts/sync_public_manifest.py",
+      "bytes": 4176,
+      "sha256": "8b63b9bc278f9e467439bb63369ffde32ef051cf68f0ff995fe8a3ae4a64dfa1"
+    },
+    {
+      "path": "state/map_cache/basemap.sqlite",
+      "bytes": 12288,
+      "sha256": "e87b0e2be4056c60a165637d785693489e0971166c72f41c75154cfb9ab08d46"
+    }
+  ]
+}

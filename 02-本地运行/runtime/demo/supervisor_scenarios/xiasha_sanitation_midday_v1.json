@@ -1,0 +1,492 @@
+{
+  "scenario_id": "xiasha_sanitation_midday_v1",
+  "plan_id": "xiasha_sanitation_midday_v1-daily-plan",
+  "scenario_name": "下沙午间高温错峰道路巡检（具名街区场景）",
+  "date": "2026-11-05",
+  "timezone": "Asia/Shanghai",
+  "worker_type": "环卫巡检人员",
+  "worker_count": 1,
+  "source": "SCENARIO",
+  "shift_start": "13:00",
+  "shift_end": "18:30",
+  "start_location": {
+    "name": "假定集结点 · 10号大街（非真实班组基地）",
+    "longitude": 120.34923256115952,
+    "latitude": 30.299104617512036
+  },
+  "end_location": null,
+  "break_constraints": {
+    "include_rest": false,
+    "source": "NO_VERIFIED_LOCAL_FACILITY_OR_BREAK_POLICY",
+    "facility_reference": {
+      "source_url": "https://hznews.hangzhou.com.cn/chengshi/content/2025-07/09/content_9035229.htm",
+      "source_date": "2025-07-09",
+      "description": "杭州263座城管驿站公开名单，仅作出处参考；未导入设施点位。",
+      "coordinates_verified": false,
+      "station_specific_hours_verified": false,
+      "historical_general_hours_reference": "07:00-18:00（全市统一历史发布，非逐站核实）",
+      "current_opening_status": "UNKNOWN",
+      "automatic_rest_allowed": false
+    },
+    "assumption": "默认不自动插入驿站休息；可在调度台手动开启模拟降温点实验（明确标注非真实驿站）。"
+  },
+  "provenance": {
+    "scenario_template_version": 2,
+    "geometry_only_selection": false,
+    "task_source": "SCENARIO_GENERATED",
+    "scenario_label": "下沙具名道路午间错峰巡检场景",
+    "real_work_order": false,
+    "verified": false,
+    "derived_from": "XIASHA_NAMED_CORRIDOR_MIDDAY_V1",
+    "disclaimer": "演示任务，不是真实工单。6处巡检点均取自下沙公开具名道路连通节点；每项30分钟、13:00-18:30窗口及集结点为规划假设。开放式巡检结束于最后一项，不要求返回集结点。",
+    "return_to_assembly_required": false,
+    "end_policy": "OPEN_TOUR_ENDS_AT_LAST_TASK",
+    "selection_design": {
+      "bbox_wgs84": [
+        120.3452,
+        30.2875,
+        120.3736,
+        30.3203
+      ],
+      "allowed_road_classes": [
+        "footway",
+        "service",
+        "residential",
+        "tertiary",
+        "unclassified"
+      ],
+      "flags_required_false": [
+        "access_denied",
+        "is_bridge",
+        "is_tunnel"
+      ],
+      "named_chinese_streets_required": true,
+      "unique_source_roads": true,
+      "unique_graph_nodes": true
+    },
+    "assembly_point": {
+      "assumed": true,
+      "real_base": false,
+      "road_name": "10号大街",
+      "graph_node": 10746,
+      "graph_node_xy_m": [
+        245064.8,
+        3354905.9
+      ],
+      "routing_crs": "EPSG:4326",
+      "graph_crs": "EPSG:32651",
+      "snap_distance_m": 1.2538313882272932e-09,
+      "in_largest_component": true
+    },
+    "road_source": {
+      "dataset": "Overture Maps Transportation",
+      "release_as_documented": "2026-08-19.0",
+      "release_record": "DATA_SOURCES.md section 5",
+      "runtime_asset": "runtime_data/roads_segments.geojson",
+      "sha256": "ea6a9d447cc3327c9736920fcfb12518587ccd805d1d24dd28836eac8b9c062b",
+      "size_bytes": 16691062,
+      "coordinate_crs": "EPSG:4326",
+      "licence": "ODbL-1.0",
+      "licence_and_attribution_url": "https://docs.overturemaps.org/attribution/",
+      "attribution": "© Overture Maps Foundation; © OpenStreetMap contributors; data from TomTom. ODbL 1.0."
+    },
+    "generator": {
+      "graph_implementation": "heatshield_v1.routing.RoadGraph",
+      "graph_implementation_sha256": "9eda0c2e1410782a8a542c5e724aeda72d86cf9a3e0323543310a9edc58d6f40",
+      "graph_components": {
+        "n_nodes": 19855,
+        "n_edges": 23515,
+        "n_components": 50,
+        "largest_component_nodes": 19493,
+        "largest_component_share": 0.9817678166708638,
+        "component_sizes_top10": [
+          19493,
+          103,
+          45,
+          26,
+          21,
+          14,
+          14,
+          9,
+          8,
+          7
+        ]
+      }
+    },
+    "access_boundary": "真实公开路段及几何连通性不证明合法步行权限、现场安全或当前可通行；路线仅供规划辅助，现场须人工核实。"
+  },
+  "tasks": [
+    {
+      "task_id": "T01",
+      "title": "道路环境巡检与记录 · 文溯南路",
+      "location": {
+        "name": "文溯南路",
+        "longitude": 120.35385403099694,
+        "latitude": 30.307488873888303
+      },
+      "earliest_start": "13:00",
+      "latest_finish": "18:30",
+      "expected_duration_minutes": 30.0,
+      "priority": 1.0,
+      "workload": "场景假设：午间至傍晚巡查路面环境并记录问题；不代表实际发现或正式工单。",
+      "constraints": {
+        "road_id": "0a2b646d_00_002"
+      },
+      "provenance": {
+        "source": "SCENARIO",
+        "task_source": "SCENARIO_GENERATED",
+        "real_work_order": false,
+        "geometry_only_selection": false,
+        "source_note": "公开具名道路走廊场景任务，工种、30分钟工时及13:00-18:30时间窗为演示假设。",
+        "anchor_index": 1,
+        "anchor_lonlat": [
+          120.35385,
+          30.30749
+        ],
+        "source_road_id": "0a2b646d_00_002",
+        "source_parent_road_id": "0a2b646d-47bb-4500-809e-8ac8603d491d",
+        "source_road_class": "tertiary",
+        "source_access_denied": false,
+        "source_is_bridge": false,
+        "source_is_tunnel": false,
+        "source_geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              245531.11107849138,
+              3355825.132283935
+            ],
+            [
+              245534.90128939456,
+              3355746.7628673417
+            ]
+          ]
+        },
+        "source_geometry_sha256": "d88b20aa0f31bdeb30caf5db0b4a10f2cb2381fddaa51cecb9859153a0aa33aa",
+        "coordinate_transform": "EPSG:32651 graph node to EPSG:4326, always_xy=True",
+        "access_boundary": "真实公开路段及几何连通性不证明合法步行权限、现场安全或当前可通行；路线仅供规划辅助，现场须人工核实。",
+        "graph_node": 10691,
+        "graph_node_xy_m": [
+          245531.1,
+          3355825.1
+        ],
+        "routing_crs": "EPSG:4326",
+        "graph_crs": "EPSG:32651",
+        "snap_distance_m": 5.650941701299627e-10,
+        "in_largest_component": true
+      }
+    },
+    {
+      "task_id": "T02",
+      "title": "道路环境巡检与记录 · 4号大街",
+      "location": {
+        "name": "4号大街",
+        "longitude": 120.35777396479263,
+        "latitude": 30.308032642892982
+      },
+      "earliest_start": "13:00",
+      "latest_finish": "18:30",
+      "expected_duration_minutes": 30.0,
+      "priority": 1.0,
+      "workload": "场景假设：午间至傍晚巡查路面环境并记录问题；不代表实际发现或正式工单。",
+      "constraints": {
+        "road_id": "84a8496c_00_000"
+      },
+      "provenance": {
+        "source": "SCENARIO",
+        "task_source": "SCENARIO_GENERATED",
+        "real_work_order": false,
+        "geometry_only_selection": false,
+        "source_note": "公开具名道路走廊场景任务，工种、30分钟工时及13:00-18:30时间窗为演示假设。",
+        "anchor_index": 2,
+        "anchor_lonlat": [
+          120.35777,
+          30.30803
+        ],
+        "source_road_id": "84a8496c_00_000",
+        "source_parent_road_id": "84a8496c-a8a5-42a3-8073-dd8e4138a551",
+        "source_road_class": "tertiary",
+        "source_access_denied": false,
+        "source_is_bridge": false,
+        "source_is_tunnel": false,
+        "source_geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              245909.59365626285,
+              3355876.5953895487
+            ],
+            [
+              245895.37323785748,
+              3355882.6173720337
+            ]
+          ]
+        },
+        "source_geometry_sha256": "42e7099e1b1913ea33dcff1269218f14c61793f64dfbe6dac4de4c3939baa721",
+        "coordinate_transform": "EPSG:32651 graph node to EPSG:4326, always_xy=True",
+        "access_boundary": "真实公开路段及几何连通性不证明合法步行权限、现场安全或当前可通行；路线仅供规划辅助，现场须人工核实。",
+        "graph_node": 13084,
+        "graph_node_xy_m": [
+          245909.6,
+          3355876.6
+        ],
+        "routing_crs": "EPSG:4326",
+        "graph_crs": "EPSG:32651",
+        "snap_distance_m": 1.7462298274040222e-10,
+        "in_largest_component": true
+      }
+    },
+    {
+      "task_id": "T03",
+      "title": "道路环境巡检与记录 · 9号大街",
+      "location": {
+        "name": "9号大街",
+        "longitude": 120.34985261790261,
+        "latitude": 30.31008931020411
+      },
+      "earliest_start": "13:00",
+      "latest_finish": "18:30",
+      "expected_duration_minutes": 30.0,
+      "priority": 1.0,
+      "workload": "场景假设：午间至傍晚巡查路面环境并记录问题；不代表实际发现或正式工单。",
+      "constraints": {
+        "road_id": "7c728ab6_00_001"
+      },
+      "provenance": {
+        "source": "SCENARIO",
+        "task_source": "SCENARIO_GENERATED",
+        "real_work_order": false,
+        "geometry_only_selection": false,
+        "source_note": "公开具名道路走廊场景任务，工种、30分钟工时及13:00-18:30时间窗为演示假设。",
+        "anchor_index": 3,
+        "anchor_lonlat": [
+          120.34985,
+          30.31009
+        ],
+        "source_road_id": "7c728ab6_00_001",
+        "source_parent_road_id": "7c728ab6-f4fe-4c18-8aec-3cebe1f13ead",
+        "source_road_class": "tertiary",
+        "source_access_denied": false,
+        "source_is_bridge": false,
+        "source_is_tunnel": false,
+        "source_geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              245152.91327833125,
+              3356122.350502698
+            ],
+            [
+              245156.53145518512,
+              3356044.16586068
+            ]
+          ]
+        },
+        "source_geometry_sha256": "5beb52fdca9f3b091bc7008f74e53bdbee0efdb717ce872e7bd77a59383f058e",
+        "coordinate_transform": "EPSG:32651 graph node to EPSG:4326, always_xy=True",
+        "access_boundary": "真实公开路段及几何连通性不证明合法步行权限、现场安全或当前可通行；路线仅供规划辅助，现场须人工核实。",
+        "graph_node": 10788,
+        "graph_node_xy_m": [
+          245152.9,
+          3356122.4
+        ],
+        "routing_crs": "EPSG:4326",
+        "graph_crs": "EPSG:32651",
+        "snap_distance_m": 1.054587246151259e-09,
+        "in_largest_component": true
+      }
+    },
+    {
+      "task_id": "T04",
+      "title": "道路环境巡检与记录 · 笃信路",
+      "location": {
+        "name": "笃信路",
+        "longitude": 120.34821234339462,
+        "latitude": 30.314368233027924
+      },
+      "earliest_start": "13:00",
+      "latest_finish": "18:30",
+      "expected_duration_minutes": 30.0,
+      "priority": 1.0,
+      "workload": "场景假设：午间至傍晚巡查路面环境并记录问题；不代表实际发现或正式工单。",
+      "constraints": {
+        "road_id": "911549be_00_001"
+      },
+      "provenance": {
+        "source": "SCENARIO",
+        "task_source": "SCENARIO_GENERATED",
+        "real_work_order": false,
+        "geometry_only_selection": false,
+        "source_note": "公开具名道路走廊场景任务，工种、30分钟工时及13:00-18:30时间窗为演示假设。",
+        "anchor_index": 4,
+        "anchor_lonlat": [
+          120.34821,
+          30.31437
+        ],
+        "source_road_id": "911549be_00_001",
+        "source_parent_road_id": "911549be-d57c-4770-8414-04c1068667a3",
+        "source_road_class": "service",
+        "source_access_denied": false,
+        "source_is_bridge": false,
+        "source_is_tunnel": false,
+        "source_geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              245041.83485257585,
+              3356628.8362109936
+            ],
+            [
+              245023.348123674,
+              3356612.908185898
+            ],
+            [
+              245006.17546473196,
+              3356600.4525366416
+            ],
+            [
+              244984.85724162095,
+              3356589.7578214984
+            ],
+            [
+              244978.85386685643,
+              3356588.030770277
+            ]
+          ]
+        },
+        "source_geometry_sha256": "f336d4f112057ceca6ef00793cd14ae1c2c587493e17a6493249bd2add7ac3e6",
+        "coordinate_transform": "EPSG:32651 graph node to EPSG:4326, always_xy=True",
+        "access_boundary": "真实公开路段及几何连通性不证明合法步行权限、现场安全或当前可通行；路线仅供规划辅助，现场须人工核实。",
+        "graph_node": 11436,
+        "graph_node_xy_m": [
+          245006.2,
+          3356600.5
+        ],
+        "routing_crs": "EPSG:4326",
+        "graph_crs": "EPSG:32651",
+        "snap_distance_m": 9.604264050722122e-10,
+        "in_largest_component": true
+      }
+    },
+    {
+      "task_id": "T05",
+      "title": "道路环境巡检与记录 · 19号大街",
+      "location": {
+        "name": "19号大街",
+        "longitude": 120.3611229808562,
+        "latitude": 30.290472624999843
+      },
+      "earliest_start": "13:00",
+      "latest_finish": "18:30",
+      "expected_duration_minutes": 30.0,
+      "priority": 1.0,
+      "workload": "场景假设：午间至傍晚巡查路面环境并记录问题；不代表实际发现或正式工单。",
+      "constraints": {
+        "road_id": "a0dea48b_00_001"
+      },
+      "provenance": {
+        "source": "SCENARIO",
+        "task_source": "SCENARIO_GENERATED",
+        "real_work_order": false,
+        "geometry_only_selection": false,
+        "source_note": "公开具名道路走廊场景任务，工种、30分钟工时及13:00-18:30时间窗为演示假设。",
+        "anchor_index": 5,
+        "anchor_lonlat": [
+          120.36112,
+          30.29047
+        ],
+        "source_road_id": "a0dea48b_00_001",
+        "source_parent_road_id": "a0dea48b-65ff-404f-aa33-62c4f33027e0",
+        "source_road_class": "tertiary",
+        "source_access_denied": false,
+        "source_is_bridge": false,
+        "source_is_tunnel": false,
+        "source_geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              246186.47858410032,
+              3353922.1644513044
+            ],
+            [
+              246188.17631964665,
+              3353992.4331091656
+            ]
+          ]
+        },
+        "source_geometry_sha256": "ff1276307f27164e2ade64b2a4ea745ddc6b0cd24f37250d6e88e98854d80dd5",
+        "coordinate_transform": "EPSG:32651 graph node to EPSG:4326, always_xy=True",
+        "access_boundary": "真实公开路段及几何连通性不证明合法步行权限、现场安全或当前可通行；路线仅供规划辅助，现场须人工核实。",
+        "graph_node": 15367,
+        "graph_node_xy_m": [
+          246186.5,
+          3353922.2
+        ],
+        "routing_crs": "EPSG:4326",
+        "graph_crs": "EPSG:32651",
+        "snap_distance_m": 4.799926683327254e-10,
+        "in_largest_component": true
+      }
+    },
+    {
+      "task_id": "T06",
+      "title": "道路环境巡检与记录 · 学林街",
+      "location": {
+        "name": "学林街",
+        "longitude": 120.3706324166811,
+        "latitude": 30.317268032639337
+      },
+      "earliest_start": "13:00",
+      "latest_finish": "18:30",
+      "expected_duration_minutes": 30.0,
+      "priority": 1.0,
+      "workload": "场景假设：午间至傍晚巡查路面环境并记录问题；不代表实际发现或正式工单。",
+      "constraints": {
+        "road_id": "ccec4550_00_003"
+      },
+      "provenance": {
+        "source": "SCENARIO",
+        "task_source": "SCENARIO_GENERATED",
+        "real_work_order": false,
+        "geometry_only_selection": false,
+        "source_note": "公开具名道路走廊场景任务，工种、30分钟工时及13:00-18:30时间窗为演示假设。",
+        "anchor_index": 6,
+        "anchor_lonlat": [
+          120.37063,
+          30.31727
+        ],
+        "source_road_id": "ccec4550_00_003",
+        "source_parent_road_id": "ccec4550-6872-4d60-8c61-b476dade2aae",
+        "source_road_class": "secondary",
+        "source_access_denied": false,
+        "source_is_bridge": false,
+        "source_is_tunnel": false,
+        "source_geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              247170.29068533675,
+              3356871.760488916
+            ],
+            [
+              247096.0697606481,
+              3356897.765737282
+            ]
+          ]
+        },
+        "source_geometry_sha256": "cb63a90f363e168d2d85f1319d0776b95da03c1acfa806324c150fdf02bd205a",
+        "coordinate_transform": "EPSG:32651 graph node to EPSG:4326, always_xy=True",
+        "access_boundary": "真实公开路段及几何连通性不证明合法步行权限、现场安全或当前可通行；路线仅供规划辅助，现场须人工核实。",
+        "graph_node": 14461,
+        "graph_node_xy_m": [
+          247170.3,
+          3356871.8
+        ],
+        "routing_crs": "EPSG:4326",
+        "graph_crs": "EPSG:32651",
+        "snap_distance_m": 1.4458483024935961e-09,
+        "in_largest_component": true
+      }
+    }
+  ]
+}

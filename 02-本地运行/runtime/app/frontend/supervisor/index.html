@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/icons/icon-192.svg" type="image/svg+xml">
+  <title>主管调度台 · HeatShield</title>
+  <link rel="stylesheet" href="/tokens.css?v=desktop-v18">
+  <link rel="stylesheet" href="/vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="/supervisor/supervisor.css?v=desktop-v18">
+</head>
+<body data-role="supervisor">
+  <div id="supervisor-app" class="supervisor-app hs-shell">
+    <header class="supervisor-header">
+      <div class="hs-container supervisor-header-inner">
+        <div class="supervisor-identity">
+          <a class="supervisor-brand" href="/">
+            <span class="supervisor-brand-logo" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6v5.2c0 4.5 2.7 7.9 7.5 9.8 4.8-1.9 7.5-5.3 7.5-9.8V6L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.2 2.3 4.8-4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            HeatShield
+          </a>
+          <span class="supervisor-title">主管调度台</span>
+        </div>
+        <nav class="supervisor-navigation" aria-label="调度工作台导航">
+          <button type="button" data-supervisor-nav="overview" class="is-active" aria-current="page">概览</button>
+          <button type="button" data-supervisor-nav="schedule">任务调度</button>
+          <button type="button" data-supervisor-nav="analysis">数据分析</button>
+        </nav>
+        <div class="supervisor-header-status">
+          <span id="supervisor-service-status" class="supervisor-service-status" role="status">连接中</span>
+          <button id="supervisor-kb-open" class="supervisor-header-link supervisor-guide-btn" type="button" aria-haspopup="dialog">知识查询</button>
+          <button id="supervisor-guide-open" class="supervisor-header-link supervisor-guide-btn" type="button" aria-haspopup="dialog">? 指引</button>
+          <a class="supervisor-header-link supervisor-desktop-only" href="/worker/">现场作业端</a>
+          <a class="supervisor-header-link supervisor-desktop-only" href="/connect/">手机扫码</a>
+          <a id="supervisor-demo-entry" class="supervisor-header-link" href="/demo/" hidden>演示中心</a>
+          <a id="supervisor-exit-demo" class="supervisor-header-link" href="/demo/?exit=1" hidden>退出演示</a>
+        </div>
+      </div>
+    </header>
+    <div class="supervisor-layout hs-container">
+      <main class="supervisor-main hs-main">
+        <section id="supervisor-sos-banner" class="supervisor-sos-banner hs-card" role="alert" aria-live="assertive" hidden></section>
+        <section id="supervisor-job-progress" class="supervisor-job-progress hs-card" aria-label="调度计算进度" hidden>
+          <div class="hs-row-between"><h2 id="supervisor-job-title" role="status">正在准备</h2><strong id="supervisor-job-count">0 / 4 套方案</strong></div>
+          <ol id="supervisor-job-steps" class="supervisor-job-steps"></ol>
+          <div class="supervisor-job-footer"><span id="supervisor-job-elapsed" class="hs-small hs-muted"></span><div class="hs-actions"><button id="supervisor-job-resume" class="hs-button" type="button" hidden>继续查看</button><button id="supervisor-job-cancel" class="hs-button" type="button">取消计算</button></div></div>
+        </section>
+        <section id="supervisor-page-overview" class="hs-page is-active" data-supervisor-page="overview">
+          <div class="supervisor-page-heading"><div><h1>作业概览</h1><time class="supervisor-heading-date" data-work-date></time></div><div class="hs-actions"><button id="supervisor-refresh-data" class="hs-button" type="button">刷新数据</button><button id="supervisor-workflow-action" class="hs-button primary" type="button">查看任务</button></div></div>
+          <div id="supervisor-overview-metrics" class="hs-metric-grid supervisor-overview-metrics" aria-live="polite"></div>
+          <div class="supervisor-overview-grid">
+            <article class="hs-card supervisor-overview-map-card"><div class="hs-row-between"><h2>作业地图</h2><span id="supervisor-map-source" class="hs-status"></span></div><div class="supervisor-map-tools"><div class="hs-actions"><button id="supervisor-map-workarea" class="hs-button" type="button">作业区</button><button id="supervisor-map-city" class="hs-button" type="button">全市</button><button id="supervisor-heat-toggle" class="hs-button" type="button" aria-pressed="true">热暴露</button><span id="supervisor-map-time-status" class="hs-small hs-muted" role="status" aria-live="polite"></span></div><details id="supervisor-map-more" class="supervisor-map-more"><summary class="hs-button supervisor-map-more-btn">图层与时段 ▾</summary><div class="supervisor-map-more-panel"><div class="supervisor-map-time-controls"><label for="supervisor-map-time-mode">时段模式</label><select id="supervisor-map-time-mode" class="hs-input"><option value="CURRENT">当前环境</option><option value="FORECAST">未来预报</option></select><select id="supervisor-map-forecast-time" class="hs-input" aria-label="预报有效时间" hidden></select></div><label class="supervisor-opacity"><span>热力图层强度</span><input id="supervisor-heat-opacity" type="range" min="20" max="100" value="88"></label></div></details></div><div class="supervisor-map-wrap"><span id="supervisor-map-loading" class="supervisor-map-loading" role="status" hidden>更新地图…</span><div id="supervisor-map" class="supervisor-map" role="application" aria-label="杭州全城道路相对热暴露地图"></div><div id="supervisor-map-basemap-notice" class="supervisor-map-notice" hidden>底图不可用</div><div id="supervisor-map-rhes-notice" class="supervisor-map-notice supervisor-map-rhes-notice" role="status" hidden>当前区域暂无评分</div></div><div id="supervisor-timeline-scrubber" class="supervisor-timeline-scrubber" aria-label="24小时热力动态回放"><div class="supervisor-scrubber-top"><button id="supervisor-scrubber-play" class="hs-button supervisor-scrubber-play" type="button" aria-pressed="false">▶ 回放 24h 热力</button><strong id="supervisor-scrubber-clock" class="supervisor-scrubber-clock">13:00</strong><span id="supervisor-scrubber-kpi" class="hs-small hs-muted"></span></div><div class="supervisor-scrubber-track"><span class="hs-small hs-muted">08:00</span><input id="supervisor-scrubber-range" type="range" min="0" max="23" step="1" value="5" aria-label="回放时刻滑块"><span class="hs-small hs-muted">07:00(+1)</span></div></div></article>
+            <article class="hs-card supervisor-attention-card"><div class="hs-row-between"><h2>待处理</h2><span id="supervisor-attention-count" class="hs-status"></span></div><div id="supervisor-attention" class="hs-list"></div><a class="hs-button supervisor-worker-link" href="/worker/" target="_blank" rel="noopener">打开作业端 ↗</a></article>
+          </div>
+        </section>
+
+        <section id="supervisor-page-schedule" class="hs-page" data-supervisor-page="schedule">
+          <div class="supervisor-page-heading supervisor-schedule-heading"><div><h1>任务调度</h1><time id="supervisor-schedule-date" class="supervisor-heading-date" data-work-date></time></div><ol id="supervisor-schedule-steps" class="supervisor-schedule-steps" aria-label="调度流程"></ol><div class="hs-actions"><button id="supervisor-run-schedule" class="hs-button primary" type="button">生成方案</button></div></div>
+          <div id="supervisor-schedule-status" class="hs-notice" aria-live="polite"></div>
+          <section id="supervisor-daily-plan-summary" class="supervisor-daily-plan-summary hs-card" aria-live="polite"></section>
+          <details id="supervisor-preparation" class="hs-card supervisor-preparation" open>
+            <summary class="supervisor-section-heading"><span class="supervisor-section-number">01</span><span><strong id="supervisor-task-set-title">任务清单</strong></span><span id="supervisor-task-set-count" class="hs-status"></span></summary>
+            <div class="supervisor-preparation-grid">
+              <div class="supervisor-prep-sidebar">
+                <div class="hs-field"><label for="supervisor-worker-count">班组作业人数</label><select id="supervisor-worker-count" class="hs-input"><option value="1">1 名队员（单人巡检）</option><option value="2">2 名队员（热负荷均衡协同）</option><option value="3">3 名队员（多人错峰分单）</option></select></div>
+                <p id="supervisor-window-pill" class="supervisor-window-pill">默认时段：13:00–18:30</p>
+                <div class="supervisor-prep-actions">
+                  <button id="supervisor-add-task-open" class="hs-button" type="button">＋ 搜索 / 地图选点</button>
+                  <button id="supervisor-clear-tasks" class="hs-button ghost" type="button" hidden>清空任务</button>
+                </div>
+                <details id="supervisor-advanced-controls" class="supervisor-advanced-controls">
+                  <summary>⚙️ 班次时段与休整参数</summary>
+                  <div class="supervisor-advanced-body">
+                    <div class="hs-field"><label for="supervisor-schedule-start">开始时间（杭州）</label><input id="supervisor-schedule-start" class="hs-input" type="time" required></div>
+                    <div class="hs-field"><label for="supervisor-schedule-end">本批完工时限</label><input id="supervisor-schedule-end" class="hs-input" type="time" required></div>
+                    <label class="supervisor-rest-toggle"><input id="supervisor-include-rest" type="checkbox"><span>插入清凉驿站休整节点</span></label>
+                  </div>
+                </details>
+              </div>
+              <div class="supervisor-prep-main">
+                <div id="supervisor-street-picker" class="supervisor-street-picker" aria-label="钱塘下沙重点巡检道路库"></div>
+                <div id="supervisor-schedule-task-list" class="hs-list"></div>
+                <div id="supervisor-prep-footer" class="supervisor-prep-footer" hidden></div>
+              </div>
+            </div>
+            <form id="supervisor-temp-task-form" class="supervisor-temp-form" hidden><div class="supervisor-temp-grid"><div class="hs-field"><label for="supervisor-temp-title">任务名称</label><input id="supervisor-temp-title" class="hs-input" placeholder="例如：学源街巡检" maxlength="120" required></div><div class="hs-field supervisor-temp-location"><label for="supervisor-temp-place-query">任务地点</label><div class="hs-actions"><input id="supervisor-temp-place-query" class="hs-input" placeholder="搜索道路名称（如：学林）" maxlength="120"><button id="supervisor-temp-place-search" class="hs-button" type="button">搜索</button></div><div id="supervisor-temp-place-results" class="hs-list" aria-live="polite"></div><div class="supervisor-temp-location-actions"><strong id="supervisor-temp-location-name">请先设置任务地点</strong><button id="supervisor-temp-pick-location" class="hs-button" type="button">地图选点</button></div><p id="supervisor-temp-location-status" class="hs-small hs-muted" aria-live="polite">搜索或地图选点</p></div><div class="hs-field supervisor-temp-duration"><label for="supervisor-temp-duration">预计时长（分钟）</label><input id="supervisor-temp-duration" class="hs-input" type="number" min="1" value="30"></div></div><p id="supervisor-temp-task-error" class="hs-small hs-error" role="status" hidden></p><div class="hs-actions"><button class="hs-button primary" type="submit">添加至任务清单</button><button id="supervisor-temp-cancel" class="hs-button" type="button">取消</button></div></form>
+          </details>
+          <article class="hs-card supervisor-comparison-card">
+            <div class="supervisor-section-heading"><span class="supervisor-section-number">02</span><div><h2 id="supervisor-schedule-title">方案比较</h2></div><span id="supervisor-schedule-completion" class="hs-status"></span></div>
+            <div id="supervisor-comparison-details" class="supervisor-comparison"><div class="hs-table-wrap"><table id="supervisor-comparison-table" class="hs-table"></table></div></div>
+            <details id="supervisor-metric-notes" class="hs-details supervisor-metric-notes" hidden><summary>指标说明</summary><p>方案差值以距离较短的常规方案为基准。累计 RHES 衡量移动、作业和等待的相对热暴露，医学或职业安全判断需使用相应专业标准。</p></details>
+          </article>
+          <article class="hs-card supervisor-schedule-result">
+            <div class="supervisor-section-heading"><span class="supervisor-section-number">03</span><div><h2>确认下发</h2></div></div>
+            <div id="supervisor-selected-benefit" class="supervisor-selected-benefit" aria-live="polite"></div>
+            <div id="supervisor-schedule-exceptions" class="hs-notice warning" role="status" aria-live="polite" hidden></div>
+            <div id="supervisor-schedule-metrics" class="hs-metric-grid supervisor-metric-grid"></div>
+            <div id="supervisor-visual-preview" class="supervisor-visual-preview" aria-label="方案轨迹与热暴露结构可视化" hidden></div>
+            <div class="supervisor-order-block"><p id="supervisor-order-label" class="hs-label">任务顺序</p><div id="supervisor-recommended-order" class="supervisor-order"></div></div>
+            <div class="supervisor-timeline-heading"><h3>作业时间线</h3><span class="hs-small hs-muted">杭州时间</span></div><div id="supervisor-schedule-timeline" class="hs-list"></div>
+            <div id="supervisor-rest-summary" class="supervisor-rest-summary"></div>
+            <div class="supervisor-confirm-row"><p id="supervisor-selection-status" class="hs-small hs-muted" aria-live="polite"></p><button id="supervisor-daily-plan-confirm" class="hs-button primary" type="button" disabled>确认下发</button></div>
+          </article>
+        </section>
+
+        <section id="supervisor-page-analysis" class="hs-page" data-supervisor-page="analysis">
+          <div class="supervisor-page-heading"><div><h1>数据分析</h1></div><div class="hs-actions"><button id="supervisor-export-csv" class="hs-button" type="button">导出 CSV</button><button id="supervisor-print-order" class="hs-button primary" type="button">打印派工单</button></div></div>
+          <div id="supervisor-analysis-charts" class="supervisor-analysis-charts" aria-live="polite"></div>
+          <div id="supervisor-analysis-summary" class="supervisor-analysis-grid"></div>
+          <details class="hs-card supervisor-cloud-details"><summary>华为云验证</summary><article id="supervisor-cloud-validation" class="supervisor-cloud-validation" aria-label="华为云技术验证" aria-live="polite"></article></details>
+        </section>
+      <details class="hs-details supervisor-source-details"><summary>数据来源</summary><p class="hs-small hs-muted weather-attribution">逐小时预报 · <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p></details>
+      </main>
+    </div>
+    <dialog id="supervisor-guide-dialog" class="hs-guide-dialog" aria-labelledby="supervisor-guide-title">
+      <div class="hs-guide-head">
+        <h2 id="supervisor-guide-title">快速指引</h2>
+        <form method="dialog"><button class="hs-guide-close" type="submit" aria-label="关闭指引">✕</button></form>
+      </div>
+      <ol class="hs-guide-steps">
+        <li><span class="hs-guide-num">1</span><div><strong>创建任务</strong><p>在「任务清单」点选下沙巡检道路或通过搜索/地图选点添加任务。</p></div></li>
+        <li><span class="hs-guide-num">2</span><div><strong>生成并下发</strong><p>选 1~3 名队员，点击「生成方案」对比 4 套算法并确认下发。</p></div></li>
+        <li><span class="hs-guide-num">3</span><div><strong>现场联动</strong><p>打开「现场作业端」查看 3 条遮阴路线并到站打卡回传。</p></div></li>
+      </ol>
+      <div class="hs-guide-foot">
+        <span class="hs-small hs-muted"><code>Alt+1/2/3</code> 切换页面</span>
+        <div class="hs-actions">
+          <button id="supervisor-guide-go-schedule" class="hs-button primary" type="button">前往任务调度</button>
+          <form method="dialog"><button class="hs-button" type="submit">关闭</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="supervisor-kb-dialog" class="hs-guide-dialog supervisor-kb-dialog" aria-labelledby="supervisor-kb-title">
+      <div class="hs-guide-head">
+        <h2 id="supervisor-kb-title">路网与防暑知识查询</h2>
+        <form method="dialog"><button class="hs-guide-close" type="submit" aria-label="关闭">✕</button></form>
+      </div>
+      <div class="supervisor-kb-body">
+        <div class="supervisor-rag-search-bar">
+          <input id="supervisor-rag-input" class="hs-input" type="search" maxlength="200" placeholder="输入路名、防暑规定或驿站查询…">
+          <button id="supervisor-rag-submit" class="hs-button primary" type="button">查询</button>
+        </div>
+        <div class="supervisor-rag-quick-pills">
+          <button type="button" class="supervisor-rag-pill" data-rag-preset="午间13:00下沙哪些林荫路适合先巡检？哪些开阔路最晒需要错峰？">午间林荫与错峰路段</button>
+          <button type="button" class="supervisor-rag-pill" data-rag-preset="32°C–37°C高温天气户外环卫作业有哪些防暑法规与补水要求？">高温作业防暑规范</button>
+          <button type="button" class="supervisor-rag-pill" data-rag-preset="4号大街和学林街附近有哪些城管爱心驿站？有空调和藿香正气水吗？">周边爱心驿站与药品</button>
+          <button type="button" class="supervisor-rag-pill" data-rag-preset="10站多任务下2名队员如何均衡分配高温热负荷？">多人热负荷均衡原则</button>
+        </div>
+        <div id="supervisor-rag-result" class="supervisor-rag-result" aria-live="polite" hidden></div>
+      </div>
+    </dialog>
+    <div id="supervisor-toast" class="supervisor-toast" role="status" aria-live="polite" hidden></div>
+  </div>
+  <script src="/vendor/maplibre-gl.js"></script>
+  <script type="module" src="/supervisor/supervisor.js?v=desktop-v18"></script>
+</body>
+</html>

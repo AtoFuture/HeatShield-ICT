@@ -1,0 +1,2 @@
+/* Compatibility stylesheet retained for the packaged preflight; role shells import tokens.css directly. */
+@import url('/tokens.css');

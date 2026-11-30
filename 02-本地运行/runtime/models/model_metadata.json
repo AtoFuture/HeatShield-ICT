@@ -1,0 +1,37 @@
+{
+  "profile": "public_baseline_v1",
+  "thermal_method": "MACRO_WEATHER_URBAN_MORPHOLOGY_AND_2D_CANOPY_BASELINE",
+  "learning_modifier_status": "UNAVAILABLE",
+  "building_shadow_status": "UNAVAILABLE",
+  "urban_morphology_modifier_status": "EXPLICIT_PUBLIC_PRIOR",
+  "lst_validation_status": "NOT_VALIDATED",
+  "confidence_status": "NOT_VALIDATED",
+  "model_upgrade": false,
+  "spatial_weight": 0.3,
+  "historical_weather_is_current_observation": false,
+  "missing_weather_fails_closed": true,
+  "mutable_state_separate_from_inputs": true,
+  "scientific_boundary": "Explicit untrained public baseline. Combines macro-weather ranks, an explicit urban-morphology relative index from WorldCover 2021 (built-up and tree-cover fractions) and Overture Maps (building footprint density and road class), plus a daytime two-dimensional canopy/corridor solar penalty. No CNBH building heights, learned LST model, 3D building shadow, WBGT, street air-temperature, or validation claim.",
+  "n_features": 0,
+  "feature_columns": [],
+  "branches": {
+    "day": {
+      "target": null,
+      "target_tag": null,
+      "target_definition": "No learned or observed LST modifier is used.",
+      "model_strength": "UNAVAILABLE",
+      "strength_factor": 0.0,
+      "metrics_spatial_cv": {},
+      "model_validation_status": "NOT_VALIDATED"
+    },
+    "night": {
+      "target": null,
+      "target_tag": null,
+      "target_definition": "No learned or observed LST modifier is used.",
+      "model_strength": "UNAVAILABLE",
+      "strength_factor": 0.0,
+      "metrics_spatial_cv": {},
+      "model_validation_status": "NOT_VALIDATED"
+    }
+  }
+}

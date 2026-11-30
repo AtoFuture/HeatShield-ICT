@@ -1,0 +1,37 @@
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python virtualenvs & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local mutable runtime state
+02-本地运行/.heatshield-e11-state/
+02-本地运行/runtime/state/
+
+# React Native / Expo build artifacts & dependencies
+07-移动端App/heatshield-mobile/node_modules/
+07-移动端App/heatshield-mobile/.expo/
+07-移动端App/heatshield-mobile/dist/
+07-移动端App/heatshield-mobile/web-build/
+07-移动端App/heatshield-mobile/android/
+07-移动端App/heatshield-mobile/ios/
+
+# Large binaries (distributed via GitHub Releases v1.0.0)
+*.apk
+*.ipa
+*.zip
+02-本地运行/runtime/runtime_data/public_city/city_geometry.sqlite
+
+# Secrets & local env files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks

@@ -1,0 +1,576 @@
+{
+  "scenario_id": "xiasha_sanitation_evening_v1",
+  "plan_id": "xiasha_sanitation_evening_v1-daily-plan",
+  "scenario_name": "下沙晚班道路环境巡检（几何规则场景）",
+  "date": "2026-11-05",
+  "timezone": "Asia/Shanghai",
+  "worker_type": "环卫巡检人员",
+  "source": "SCENARIO",
+  "shift_start": "17:00",
+  "shift_end": "23:30",
+  "start_location": {
+    "name": "假定集结点（固定中心吸附，非真实班组基地）",
+    "longitude": 120.37464362792933,
+    "latitude": 30.30310594532269
+  },
+  "end_location": null,
+  "break_constraints": {
+    "include_rest": false,
+    "source": "NO_VERIFIED_LOCAL_FACILITY_OR_BREAK_POLICY",
+    "facility_reference": {
+      "source_url": "https://hznews.hangzhou.com.cn/chengshi/content/2025-07/09/content_9035229.htm",
+      "source_date": "2025-07-09",
+      "description": "杭州263座城管驿站公开名单，仅作出处参考；未导入设施点位。",
+      "coordinates_verified": false,
+      "station_specific_hours_verified": false,
+      "historical_general_hours_reference": "07:00-18:00（全市统一历史发布，非逐站核实）",
+      "current_opening_status": "UNKNOWN",
+      "automatic_rest_allowed": false
+    },
+    "assumption": "本演示未配置固定午休或经核实的休息设施，不以低RHES道路充当驿站。"
+  },
+  "provenance": {
+    "scenario_template_version": 1,
+    "geometry_only_selection": true,
+    "task_source": "SCENARIO_GENERATED",
+    "scenario_label": "公开道路几何规则场景",
+    "real_work_order": false,
+    "verified": false,
+    "derived_from": "FIXED_XIASHA_2_BY_3_GRID_GEOMETRY_V1",
+    "disclaimer": "演示任务，不是真实工单。固定格网仅依公开道路几何及模型图连通性选点；20分钟服务、17:00-23:30窗口及环卫巡检工种为场景假设。开放式巡检结束于最后一项，不要求返回集结点。",
+    "return_to_assembly_required": false,
+    "end_policy": "OPEN_TOUR_ENDS_AT_LAST_TASK",
+    "weather_or_rhes_used_for_selection": false,
+    "model_or_exposure_used_for_selection": false,
+    "route_solver_used_for_selection": false,
+    "existing_demo_tasks_used": false,
+    "selection_design": {
+      "bbox_wgs84": [
+        120.36,
+        30.29,
+        120.39,
+        30.315
+      ],
+      "grid_rows": 2,
+      "grid_columns": 3,
+      "anchors_lonlat": [
+        [
+          120.365,
+          30.29625
+        ],
+        [
+          120.375,
+          30.29625
+        ],
+        [
+          120.385,
+          30.29625
+        ],
+        [
+          120.365,
+          30.30875
+        ],
+        [
+          120.375,
+          30.30875
+        ],
+        [
+          120.385,
+          30.30875
+        ]
+      ],
+      "anchor_order": "South to north, west to east within each row; cell centres.",
+      "allowed_road_classes": [
+        "footway",
+        "service",
+        "residential",
+        "tertiary",
+        "unclassified"
+      ],
+      "flags_required_false": [
+        "access_denied",
+        "is_bridge",
+        "is_tunnel"
+      ],
+      "selection_rule": "For each fixed anchor choose the unused eligible source road with minimum projected geometry distance and a largest-component node inside bbox; choose its nearest unused eligible node. No retries with alternative grids or outcome screening.",
+      "stable_tie_break": "road distance, road_id, squared node distance, projected node x/y, node_id",
+      "unique_source_roads": true,
+      "unique_graph_nodes": true,
+      "max_output_point_snap_m": 60.0,
+      "max_node_to_source_geometry_m": 0.15,
+      "graph_snap_decimals": 1
+    },
+    "assembly_point": {
+      "assumed": true,
+      "real_base": false,
+      "fixed_anchor_lonlat": [
+        120.375,
+        30.3025
+      ],
+      "rule": "Nearest node of the full RoadGraph largest connected component to the fixed centre; ties by projected x/y then node_id.",
+      "anchor_to_selected_node_m": 75.44415086559147,
+      "graph_node": 16829,
+      "graph_node_xy_m": [
+        247519.8,
+        3355292.7
+      ],
+      "routing_crs": "EPSG:4326",
+      "graph_crs": "EPSG:32651",
+      "snap_distance_m": 5.342753065833187e-10,
+      "in_largest_component": true
+    },
+    "road_source": {
+      "dataset": "Overture Maps Transportation",
+      "release_as_documented": "2026-08-19.0",
+      "release_record": "DATA_SOURCES.md section 5",
+      "runtime_asset": "runtime_data/roads_segments.geojson",
+      "sha256": "ea6a9d447cc3327c9736920fcfb12518587ccd805d1d24dd28836eac8b9c062b",
+      "size_bytes": 16691062,
+      "coordinate_crs": "EPSG:4326",
+      "licence": "ODbL-1.0",
+      "licence_and_attribution_url": "https://docs.overturemaps.org/attribution/",
+      "attribution": "© Overture Maps Foundation; © OpenStreetMap contributors; data from TomTom. ODbL 1.0.",
+      "modifications": "Existing runtime segmentation/noding, fixed-grid selection, coordinate projection and graph-node rounding; no heat-based selection."
+    },
+    "generator": {
+      "path": "scripts/e6_build_xiasha_scene.py",
+      "sha256": "08bd25ca91d33bc69ec9931484a2116975be369a8426b850ea9cea625d00c484",
+      "graph_implementation": "heatshield_v1.routing.RoadGraph",
+      "graph_implementation_sha256": "4935dcf73c6184f89b4ecc4c99c215e26a2b19172d13f0ec8b109811a1e8da19",
+      "graph_components": {
+        "n_nodes": 19855,
+        "n_edges": 23515,
+        "n_components": 50,
+        "largest_component_nodes": 19493,
+        "largest_component_share": 0.9817678166708638,
+        "component_sizes_top10": [
+          19493,
+          103,
+          45,
+          26,
+          21,
+          14,
+          14,
+          9,
+          8,
+          7
+        ]
+      }
+    },
+    "access_boundary": "真实公开路段及几何连通性不证明合法步行权限、现场安全或当前可通行；原始 access_denied 标记是汇总字段，false 也不是步行许可。当前 RoadGraph 保留受限路段且按双向几何建图，路线仅供规划辅助，现场须人工核实。"
+  },
+  "tasks": [
+    {
+      "task_id": "T01",
+      "title": "道路环境巡检与记录 · 未命名道路（b9435e6d_00_003）",
+      "location": {
+        "name": "未命名道路（b9435e6d_00_003）",
+        "longitude": 120.36524195992021,
+        "latitude": 30.294314980894967
+      },
+      "earliest_start": "17:00",
+      "latest_finish": "23:30",
+      "expected_duration_minutes": 20.0,
+      "priority": 1.0,
+      "workload": "场景假设：巡查路面环境并记录问题；不代表实际发现或正式工单。",
+      "constraints": {
+        "road_id": "b9435e6d_00_003"
+      },
+      "provenance": {
+        "source": "SCENARIO",
+        "task_source": "SCENARIO_GENERATED",
+        "real_work_order": false,
+        "geometry_only_selection": true,
+        "source_note": "公开道路几何上的固定格网场景任务，工种、工时及时间窗为演示假设。",
+        "anchor_index": 1,
+        "anchor_lonlat": [
+          120.365,
+          30.29625
+        ],
+        "anchor_to_source_road_m": 214.62601282823115,
+        "anchor_to_selected_node_m": 215.8550628253859,
+        "point_selection": "Nearest largest-component graph endpoint on the nearest eligible unused source road; projected coordinate rounding <=0.1 m.",
+        "source_road_id": "b9435e6d_00_003",
+        "source_parent_road_id": "b9435e6d-6a5c-470a-b482-4d8e82aade2a",
+        "source_road_class": "unclassified",
+        "source_access_denied": false,
+        "source_is_bridge": false,
+        "source_is_tunnel": false,
+        "source_geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              246592.7379604045,
+              3354338.9835256925
+            ],
+            [
+              246518.57466265062,
+              3354340.657350617
+            ]
+          ]
+        },
+        "source_geometry_sha256": "b06bd9d7d1bbdeed0e588181e9a9ab79ddaa413557939c3c35aa3ae07ca445f6",
+        "node_to_source_geometry_m": 0.015613585901465724,
+        "coordinate_transform": "EPSG:32651 graph node to EPSG:4326, always_xy=True",
+        "access_boundary": "真实公开路段及几何连通性不证明合法步行权限、现场安全或当前可通行；原始 access_denied 标记是汇总字段，false 也不是步行许可。当前 RoadGraph 保留受限路段且按双向几何建图，路线仅供规划辅助，现场须人工核实。",
+        "graph_node": 15379,
+        "graph_node_xy_m": [
+          246592.7,
+          3354339.0
+        ],
+        "routing_crs": "EPSG:4326",
+        "graph_crs": "EPSG:32651",
+        "snap_distance_m": 1.0685506131666375e-09,
+        "in_largest_component": true
+      }
+    },
+    {
+      "task_id": "T02",
+      "title": "道路环境巡检与记录 · 未命名道路（25c78618_00_000）",
+      "location": {
+        "name": "未命名道路（25c78618_00_000）",
+        "longitude": 120.37724773181489,
+        "latitude": 30.296969902755713
+      },
+      "earliest_start": "17:00",
+      "latest_finish": "23:30",
+      "expected_duration_minutes": 20.0,
+      "priority": 1.0,
+      "workload": "场景假设：巡查路面环境并记录问题；不代表实际发现或正式工单。",
+      "constraints": {
+        "road_id": "25c78618_00_000"
+      },
+      "provenance": {
+        "source": "SCENARIO",
+        "task_source": "SCENARIO_GENERATED",
+        "real_work_order": false,
+        "geometry_only_selection": true,
+        "source_note": "公开道路几何上的固定格网场景任务，工种、工时及时间窗为演示假设。",
+        "anchor_index": 2,
+        "anchor_lonlat": [
+          120.375,
+          30.29625
+        ],
+        "anchor_to_source_road_m": 230.60084262609757,
+        "anchor_to_selected_node_m": 230.5740320518715,
+        "point_selection": "Nearest largest-component graph endpoint on the nearest eligible unused source road; projected coordinate rounding <=0.1 m.",
+        "source_road_id": "25c78618_00_000",
+        "source_parent_road_id": "25c78618-a0c9-4a32-bf15-03795bd3b3b0",
+        "source_road_class": "service",
+        "source_access_denied": false,
+        "source_is_bridge": false,
+        "source_is_tunnel": false,
+        "source_geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              247754.64401173015,
+              3354606.5543053253
+            ],
+            [
+              247785.64447624548,
+              3354606.337133603
+            ]
+          ]
+        },
+        "source_geometry_sha256": "4c14b27a4e343382403308cc96a586679b46ce9875d227215c591743037b5799",
+        "node_to_source_geometry_m": 0.06344316904521174,
+        "coordinate_transform": "EPSG:32651 graph node to EPSG:4326, always_xy=True",
+        "access_boundary": "真实公开路段及几何连通性不证明合法步行权限、现场安全或当前可通行；原始 access_denied 标记是汇总字段，false 也不是步行许可。当前 RoadGraph 保留受限路段且按双向几何建图，路线仅供规划辅助，现场须人工核实。",
+        "graph_node": 16462,
+        "graph_node_xy_m": [
+          247754.6,
+          3354606.6
+        ],
+        "routing_crs": "EPSG:4326",
+        "graph_crs": "EPSG:32651",
+        "snap_distance_m": 8.440110832452774e-10,
+        "in_largest_component": true
+      }
+    },
+    {
+      "task_id": "T03",
+      "title": "道路环境巡检与记录 · 未命名道路（9b8d4f59_00_000）",
+      "location": {
+        "name": "未命名道路（9b8d4f59_00_000）",
+        "longitude": 120.38539422867929,
+        "latitude": 30.295534747897907
+      },
+      "earliest_start": "17:00",
+      "latest_finish": "23:30",
+      "expected_duration_minutes": 20.0,
+      "priority": 1.0,
+      "workload": "场景假设：巡查路面环境并记录问题；不代表实际发现或正式工单。",
+      "constraints": {
+        "road_id": "9b8d4f59_00_000"
+      },
+      "provenance": {
+        "source": "SCENARIO",
+        "task_source": "SCENARIO_GENERATED",
+        "real_work_order": false,
+        "geometry_only_selection": true,
+        "source_note": "公开道路几何上的固定格网场景任务，工种、工时及时间窗为演示假设。",
+        "anchor_index": 3,
+        "anchor_lonlat": [
+          120.385,
+          30.29625
+        ],
+        "anchor_to_source_road_m": 87.93423539615158,
+        "anchor_to_selected_node_m": 87.927220968715,
+        "point_selection": "Nearest largest-component graph endpoint on the nearest eligible unused source road; projected coordinate rounding <=0.1 m.",
+        "source_road_id": "9b8d4f59_00_000",
+        "source_parent_road_id": "9b8d4f59-53af-4755-8449-a0c250bd0077",
+        "source_road_class": "footway",
+        "source_access_denied": false,
+        "source_is_bridge": false,
+        "source_is_tunnel": false,
+        "source_geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              248534.65812355434,
+              3354429.3734656153
+            ],
+            [
+              248526.40901655043,
+              3354411.426605173
+            ],
+            [
+              248518.11543778802,
+              3354399.0715959924
+            ],
+            [
+              248509.96641304708,
+              3354392.9918440846
+            ],
+            [
+              248500.6454839393,
+              3354387.438277816
+            ],
+            [
+              248490.7023317446,
+              3354384.960696235
+            ],
+            [
+              248478.54948589936,
+              3354384.342180596
+            ]
+          ]
+        },
+        "source_geometry_sha256": "796b4bcd8e6e40d0e40b4b09bf8d3615c9647e087978be5635528f200dddbbb0",
+        "node_to_source_geometry_m": 0.04957529896128599,
+        "coordinate_transform": "EPSG:32651 graph node to EPSG:4326, always_xy=True",
+        "access_boundary": "真实公开路段及几何连通性不证明合法步行权限、现场安全或当前可通行；原始 access_denied 标记是汇总字段，false 也不是步行许可。当前 RoadGraph 保留受限路段且按双向几何建图，路线仅供规划辅助，现场须人工核实。",
+        "graph_node": 16042,
+        "graph_node_xy_m": [
+          248534.7,
+          3354429.4
+        ],
+        "routing_crs": "EPSG:4326",
+        "graph_crs": "EPSG:32651",
+        "snap_distance_m": 4.692851652099372e-10,
+        "in_largest_component": true
+      }
+    },
+    {
+      "task_id": "T04",
+      "title": "道路环境巡检与记录 · 科技园路",
+      "location": {
+        "name": "科技园路",
+        "longitude": 120.36523795165559,
+        "latitude": 30.308993201939533
+      },
+      "earliest_start": "17:00",
+      "latest_finish": "23:30",
+      "expected_duration_minutes": 20.0,
+      "priority": 1.0,
+      "workload": "场景假设：巡查路面环境并记录问题；不代表实际发现或正式工单。",
+      "constraints": {
+        "road_id": "93b411c7_00_003"
+      },
+      "provenance": {
+        "source": "SCENARIO",
+        "task_source": "SCENARIO_GENERATED",
+        "real_work_order": false,
+        "geometry_only_selection": true,
+        "source_note": "公开道路几何上的固定格网场景任务，工种、工时及时间窗为演示假设。",
+        "anchor_index": 4,
+        "anchor_lonlat": [
+          120.365,
+          30.30875
+        ],
+        "anchor_to_source_road_m": 17.8593744365704,
+        "anchor_to_selected_node_m": 35.37951062858095,
+        "point_selection": "Nearest largest-component graph endpoint on the nearest eligible unused source road; projected coordinate rounding <=0.1 m.",
+        "source_road_id": "93b411c7_00_003",
+        "source_parent_road_id": "93b411c7-8c6a-4057-ae58-92b6732905a6",
+        "source_road_class": "unclassified",
+        "source_access_denied": false,
+        "source_is_bridge": false,
+        "source_is_tunnel": false,
+        "source_geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              246630.12342262192,
+              3355966.4431024804
+            ],
+            [
+              246623.90703146104,
+              3355934.9393580724
+            ],
+            [
+              246606.48342333376,
+              3355896.296289008
+            ],
+            [
+              246606.10338811585,
+              3355895.581883391
+            ]
+          ]
+        },
+        "source_geometry_sha256": "b3f7f00a38c0fd3b965c7061e105e637bf807c1c1448eb6c1f1937419c9da560",
+        "node_to_source_geometry_m": 0.014635340790520403,
+        "coordinate_transform": "EPSG:32651 graph node to EPSG:4326, always_xy=True",
+        "access_boundary": "真实公开路段及几何连通性不证明合法步行权限、现场安全或当前可通行；原始 access_denied 标记是汇总字段，false 也不是步行许可。当前 RoadGraph 保留受限路段且按双向几何建图，路线仅供规划辅助，现场须人工核实。",
+        "graph_node": 15003,
+        "graph_node_xy_m": [
+          246630.1,
+          3355966.4
+        ],
+        "routing_crs": "EPSG:4326",
+        "graph_crs": "EPSG:32651",
+        "snap_distance_m": 1.4458483024935961e-09,
+        "in_largest_component": true
+      }
+    },
+    {
+      "task_id": "T05",
+      "title": "道路环境巡检与记录 · 未命名道路（d6029977_00_001）",
+      "location": {
+        "name": "未命名道路（d6029977_00_001）",
+        "longitude": 120.37478743975022,
+        "latitude": 30.308822691583952
+      },
+      "earliest_start": "17:00",
+      "latest_finish": "23:30",
+      "expected_duration_minutes": 20.0,
+      "priority": 1.0,
+      "workload": "场景假设：巡查路面环境并记录问题；不代表实际发现或正式工单。",
+      "constraints": {
+        "road_id": "d6029977_00_001"
+      },
+      "provenance": {
+        "source": "SCENARIO",
+        "task_source": "SCENARIO_GENERATED",
+        "real_work_order": false,
+        "geometry_only_selection": true,
+        "source_note": "公开道路几何上的固定格网场景任务，工种、工时及时间窗为演示假设。",
+        "anchor_index": 5,
+        "anchor_lonlat": [
+          120.375,
+          30.30875
+        ],
+        "anchor_to_source_road_m": 8.337578852970529,
+        "anchor_to_selected_node_m": 21.98462819607686,
+        "point_selection": "Nearest largest-component graph endpoint on the nearest eligible unused source road; projected coordinate rounding <=0.1 m.",
+        "source_road_id": "d6029977_00_001",
+        "source_parent_road_id": "d6029977-8681-423a-81b8-b3e2b27b8cba",
+        "source_road_class": "footway",
+        "source_access_denied": false,
+        "source_is_bridge": false,
+        "source_is_tunnel": false,
+        "source_geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              247548.29783402607,
+              3355926.2360630212
+            ],
+            [
+              247628.55889839135,
+              3355925.3232964636
+            ]
+          ]
+        },
+        "source_geometry_sha256": "2c56410bb60f6c2f337581899ad5641f10af63722b30966beac22e218faa8a40",
+        "node_to_source_geometry_m": 0.036036058323437106,
+        "coordinate_transform": "EPSG:32651 graph node to EPSG:4326, always_xy=True",
+        "access_boundary": "真实公开路段及几何连通性不证明合法步行权限、现场安全或当前可通行；原始 access_denied 标记是汇总字段，false 也不是步行许可。当前 RoadGraph 保留受限路段且按双向几何建图，路线仅供规划辅助，现场须人工核实。",
+        "graph_node": 16759,
+        "graph_node_xy_m": [
+          247548.3,
+          3355926.2
+        ],
+        "routing_crs": "EPSG:4326",
+        "graph_crs": "EPSG:32651",
+        "snap_distance_m": 6.402842700481415e-10,
+        "in_largest_component": true
+      }
+    },
+    {
+      "task_id": "T06",
+      "title": "道路环境巡检与记录 · 学正街",
+      "location": {
+        "name": "学正街",
+        "longitude": 120.38497462567273,
+        "latitude": 30.308908665137448
+      },
+      "earliest_start": "17:00",
+      "latest_finish": "23:30",
+      "expected_duration_minutes": 20.0,
+      "priority": 1.0,
+      "workload": "场景假设：巡查路面环境并记录问题；不代表实际发现或正式工单。",
+      "constraints": {
+        "road_id": "bfd67f2d_00_001"
+      },
+      "provenance": {
+        "source": "SCENARIO",
+        "task_source": "SCENARIO_GENERATED",
+        "real_work_order": false,
+        "geometry_only_selection": true,
+        "source_note": "公开道路几何上的固定格网场景任务，工种、工时及时间窗为演示假设。",
+        "anchor_index": 6,
+        "anchor_lonlat": [
+          120.385,
+          30.30875
+        ],
+        "anchor_to_source_road_m": 17.560320618326752,
+        "anchor_to_selected_node_m": 17.764522170974686,
+        "point_selection": "Nearest largest-component graph endpoint on the nearest eligible unused source road; projected coordinate rounding <=0.1 m.",
+        "source_road_id": "bfd67f2d_00_001",
+        "source_parent_road_id": "bfd67f2d-da15-4e29-a2e9-faa9776327bc",
+        "source_road_class": "tertiary",
+        "source_access_denied": false,
+        "source_is_bridge": false,
+        "source_is_tunnel": false,
+        "source_geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              248528.46773289627,
+              3355913.0636908016
+            ],
+            [
+              248610.43829042985,
+              3355911.2218366913
+            ]
+          ]
+        },
+        "source_geometry_sha256": "01bdbf9855b2b82a97dbb8643df3e8431e3a9027c879ceffe705d1b209207960",
+        "node_to_source_geometry_m": 0.03702488520211334,
+        "coordinate_transform": "EPSG:32651 graph node to EPSG:4326, always_xy=True",
+        "access_boundary": "真实公开路段及几何连通性不证明合法步行权限、现场安全或当前可通行；原始 access_denied 标记是汇总字段，false 也不是步行许可。当前 RoadGraph 保留受限路段且按双向几何建图，路线仅供规划辅助，现场须人工核实。",
+        "graph_node": 16148,
+        "graph_node_xy_m": [
+          248528.5,
+          3355913.1
+        ],
+        "routing_crs": "EPSG:4326",
+        "graph_crs": "EPSG:32651",
+        "snap_distance_m": 1.1200249081532154e-09,
+        "in_largest_component": true
+      }
+    }
+  ]
+}

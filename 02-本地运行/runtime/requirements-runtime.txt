@@ -1,0 +1,47 @@
+# HeatShield Hangzhou — Public Baseline Runtime Dependencies
+#
+# 安装本清单即可完整运行本地与云端 Demo（无需训练、无需原始遥感栅格、无需云账号）：
+#
+#   macOS / Linux:
+#     ./start-local.sh --setup
+#     ./start-local.sh --lan
+#
+#   Windows PowerShell:
+#     py -3.12 -m venv .venv
+#     .\.venv\Scripts\python.exe -m pip install -r .\runtime\requirements-runtime.txt
+#     .\start-local.bat --lan
+#
+# 说明：public_baseline_v1 采用公开气象与公开城市形态特征（无 .joblib 模型包与栅格阴影实时重算），
+# 已移除未调用的重型包（rasterio / lightgbm / scikit-learn / joblib），大幅缩减镜像体积并消除
+# Linux 下 libgomp.so.1 系统库依赖风险。需要 Python >= 3.12。
+
+# --- 数值与表格
+numpy==2.5.3
+pandas==3.0.5
+pyarrow==25.0.1
+scipy==1.17.0
+
+# --- 空间矢量（pyogrio 为 geopandas 1.1 默认 IO 引擎，必须显式声明）
+geopandas==1.1.4
+shapely==2.1.2
+pyogrio==0.13.0
+pyproj==3.8.0
+
+# --- 配置解析
+PyYAML==6.0.3
+
+# --- 太阳几何（计算太阳高度角与方位角）
+pvlib==0.15.2
+
+# --- Web 服务与接口
+fastapi==0.141.1
+uvicorn==0.53.0
+
+# --- 班次排程与多人员 VRPTW 求解器
+ortools==9.15.6755
+
+# --- 局域网手机扫码 SVG 生成
+qrcode==8.2
+
+# --- Windows 时区数据支持
+tzdata==2026.4; sys_platform == "win32"

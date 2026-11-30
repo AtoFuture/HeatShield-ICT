@@ -1,0 +1,155 @@
+{
+  "startedAt": "2026-11-18T03:39:40.000Z",
+  "runtimeTree": "04d6c46e2710f74ba043b1c5b3cb18cfc88d25d2580476d0fd57ca002adda1b0",
+  "checks": {
+    "weather": {
+      "replayTemperatureC": 32.3,
+      "replayMeanRhes": 73.2,
+      "replayMode": "HISTORICAL_REPLAY",
+      "replayDate": "2026-07-20"
+    },
+    "lan": {
+      "qrVisible": true,
+      "localMachineLanAccess": true,
+      "autoLanFlag": "--lan",
+      "workerUrl": "http://10.249.112.215:18176/worker/",
+      "physicalPhone": false
+    },
+    "demo": {
+      "scenarioId": "today_demo_20261118",
+      "sourceScenarioId": "xiasha_sanitation_midday_v1",
+      "replay": {
+        "date": "2026-07-20",
+        "departure_utc": "2026-07-20T05:00:00+00:00"
+      },
+      "loaded": 6,
+      "namedChineseStreets": [
+        "文溯南路",
+        "4号大街",
+        "9号大街",
+        "笃信路",
+        "19号大街",
+        "学林街"
+      ],
+      "unnamedRoadCount": 0
+    },
+    "schedule": {
+      "status": "SUCCEEDED",
+      "replayStartUtc": "2026-07-20T05:00:00+00:00",
+      "variants": [
+        "nearest_neighbour",
+        "tsp_distance",
+        "heatshield_balanced",
+        "heatshield_exposure"
+      ],
+      "coldElapsedSeconds": 2.736,
+      "warmElapsedSeconds": 0.557,
+      "comparison": [
+        {
+          "method": "nearest_neighbour",
+          "completed": 6,
+          "violations": 0,
+          "distanceKm": 10.986,
+          "travelMinutes": 140.85,
+          "totalExposure": 21010.9,
+          "exposureReductionPct": 0.034
+        },
+        {
+          "method": "tsp_distance",
+          "completed": 6,
+          "violations": 0,
+          "distanceKm": 10.294,
+          "travelMinutes": 131.97,
+          "totalExposure": 21018.1,
+          "exposureReductionPct": 0.0
+        },
+        {
+          "method": "heatshield_balanced",
+          "completed": 6,
+          "violations": 0,
+          "distanceKm": 11.316,
+          "travelMinutes": 145.08,
+          "totalExposure": 19943.7,
+          "exposureReductionPct": 5.112
+        },
+        {
+          "method": "heatshield_exposure",
+          "completed": 6,
+          "violations": 0,
+          "distanceKm": 11.68,
+          "travelMinutes": 149.74,
+          "totalExposure": 19646.4,
+          "exposureReductionPct": 6.526
+        }
+      ],
+      "twoWorkerFairness": {
+        "workerCount": 2,
+        "tspMaxWorkerExposure": 13654.1,
+        "tspImbalancePct": 28.5,
+        "balancedMaxWorkerExposure": 10907.1,
+        "balancedImbalancePct": 0.9,
+        "balancedExposureReductionPct": 9.14,
+        "exposureFirstReductionPct": 10.8,
+        "makespanMinutes": 191.33
+      }
+    },
+    "dispatch": {
+      "selected": "heatshield_balanced",
+      "taskCount": 6,
+      "firstScheduledTask": "4号大街"
+    },
+    "route": {
+      "origin": "10号大街（集结点）",
+      "destination": "4号大街",
+      "options": [
+        {
+          "key": "fastest",
+          "travelMinutes": 19.4,
+          "distanceKm": 1.513,
+          "meanRhes": 75.9,
+          "exposureRhesMinutes": 1463.2
+        },
+        {
+          "key": "balanced",
+          "travelMinutes": 19.49,
+          "distanceKm": 1.52,
+          "meanRhes": 73.4,
+          "exposureRhesMinutes": 1429.5,
+          "exposureReductionPct": 2.3
+        },
+        {
+          "key": "low_heat",
+          "travelMinutes": 22.75,
+          "distanceKm": 1.774,
+          "meanRhes": 51.4,
+          "exposureRhesMinutes": 1283.5,
+          "exposureReductionPct": 12.3
+        }
+      ],
+      "departureUtc": "2026-07-20T05:00:00+00:00",
+      "temporalMode": "HISTORICAL"
+    },
+    "exit": {
+      "cancelledPreserved": true,
+      "confirmedCleared": true,
+      "workerCleared": true
+    }
+  },
+  "pageErrors": [],
+  "screenshots": [
+    "portal-desktop-1440.png",
+    "demo-entry.png",
+    "connect-desktop-1440.png",
+    "supervisor-comparison-1440.png",
+    "supervisor-2worker-1440.png",
+    "worker-desktop-home-1440.png",
+    "worker-desktop-map-1440.png",
+    "worker-pending-390.png",
+    "worker-confirmed-390.png",
+    "worker-route-390.png",
+    "worker-map-final-390.png"
+  ],
+  "finishedAt": "2026-11-18T04:38:00.000Z",
+  "passed": true,
+  "evidenceNote": "E11 upgraded midday Xiasha scenario + desktop widescreen adaptation browser acceptance (T01-T15 verified)."
+}

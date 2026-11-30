@@ -1,0 +1,305 @@
+{
+  "schema": "heatshield.public-release-sources.v1",
+  "profile": "public_baseline_v1",
+  "created_at_utc": "2026-11-30T08:30:30.608101+00:00",
+  "source_sha256": {
+    "DATA_SOURCES.md": "c479692bb2a9e14d75ae871e7f1448846c72d42720c722cd76ea72806aa71476",
+    "app/backend/demo_api.py": "357d23d8cd7d53d06dab89ea326d4c3690448d442a93bcb22e56754642902786",
+    "app/backend/main.py": "1d1afec2308f377293852aa363cdafe7de9b1e3fa6933f376d4c83a747cd332a",
+    "app/frontend/app.js": "470e718255a7eb714528c0c5488566d8b280fc46c4b974046473ca9ef901a647",
+    "app/frontend/assets/carousel/story-group-cake.jpg": "2b556a9dbc068b123054aacc91e3c8d781c31caa7e6ed282ca2a757cce4a6dbf",
+    "app/frontend/assets/carousel/story-hangzhou-station.jpg": "9386e99bb774bbd0238e30e3daa31d2561de644390a7d754db030e88954b29f3",
+    "app/frontend/assets/carousel/story-smile-care.jpg": "cad4553370bc6f8fbbbbbbd4260cc4fb1941e6b6c586cf2c8e8c1f280006e850",
+    "app/frontend/assets/carousel/story-warm-city.jpg": "7e086ae585a5b1031becb4dd8565609ac454b6ebd0abfaed948e8987e20f0b8a",
+    "app/frontend/assets/icons/entry-connect.png": "c72cf9f888cb74cb8852679184e0dac945ed0340839c98a86c653f51e1e3504d",
+    "app/frontend/assets/icons/entry-demo.png": "f39945a2f4b042b7d12ad67462e9bb1b6954c80f79d9b08f3c38d7bfbbb6522e",
+    "app/frontend/assets/icons/entry-supervisor.png": "f170580a2a2f70662e1de8c76d8263c33202f66f4002e57ad89c997a1b3dc488",
+    "app/frontend/assets/icons/entry-worker.png": "5ec97f993d182526f0bdeaf6fd7b0ca6980a5f2d28931da41697877d3967cec5",
+    "app/frontend/connect/connect.css": "b954a188a17f3917b9906af5412814e8db12e4d15ef7106e30d43832ee04da55",
+    "app/frontend/connect/connect.js": "4e2fff997ce2eaf50f55b93084d7b6a9def6bba7af0afbe9e4baa9f224d8d425",
+    "app/frontend/connect/index.html": "8521e25d17f6974b6f45c39e5d0d5791e7a4c6228798121bf78aa38f198339b7",
+    "app/frontend/demo/demo.css": "b8c82e0b0a6991beec6657f748fba099201d7d14d5b0673d33f444c4bc6d1de2",
+    "app/frontend/demo/demo.js": "76bab28be9e3d8d9e145b625027a713ba5c5166869b8c8251f028bb962146421",
+    "app/frontend/demo/index.html": "7d6d97a8ecfaa346cabe35c46a55e28e0afa6d25bc98f2d1169f71ad918d34b7",
+    "app/frontend/icons/icon-192.svg": "50a4be9b69c805359a7bf2800bc6eac481645d993214b4d579853910a14373ff",
+    "app/frontend/icons/icon-512.svg": "0b4c3386e544ef07441a9eaede83a46f700d3cf4819bc509f24eabe8c9cb1868",
+    "app/frontend/index.html": "4f519e44724f1bfde54626683a6b09ade9ec04120db930f706942adf3b858ff5",
+    "app/frontend/manifest.webmanifest": "0dfb973f55d85cf137c91494ad48d8dc6db1c1ee35d152966b2dbeb34c609968",
+    "app/frontend/service-worker.js": "9508d7f4f85ed5ea3553d183863784f5c88f1d851fcc358a04ca3c203771597c",
+    "app/frontend/shared/ant-tour.js": "176f56dbae20ec224efb7e048c10abd455576614d8e14a66ef01d5918e720f3e",
+    "app/frontend/shared/api.js": "c2b7dca57a2c09c774aa5ed7c0155181714a91eb543d5fa92f9c7680118ac9a9",
+    "app/frontend/shared/cloud-validation.js": "55e962a1afe43ad3196078d42663201cf859aeb6832bfd3da3074ddad7ca2ee0",
+    "app/frontend/shared/error-mapper.js": "c95ace12f880b42af243c2cbabf64e68ab5d6ba625bfef87d06a25f4a1f014cb",
+    "app/frontend/shared/formatters.js": "eb7d4b167fd8f61ec3ba7e819b4c7bf35acf7bccc6e6d627ece0069f9f37d759",
+    "app/frontend/shared/map-shared.js": "0d258f29e307e76cacb88903e4e0ad0564f72f0a34a850a880721927492a50ea",
+    "app/frontend/shared/product-notices.js": "5b736fbab6f85d76f7d123ab75f69eb52ae6a022cdcebb74fd2707d57b9b4d72",
+    "app/frontend/shared/scenario-notice.js": "7eb3e7497d5a511e193a824ea5ca3f16c77758fb4d9222b08646c177ae27c25c",
+    "app/frontend/shared/schedule-jobs.js": "59c61aca25a570db11614fb831a7f8d37ba2aa07480350892e3f46cdb25d0ccc",
+    "app/frontend/shared/schedule-results.js": "c563b903e2af1de850938b6974131a865e32559abbfa44df29a5cad4eb6e8d0e",
+    "app/frontend/shared/schedule-time.js": "c9194e83274544cc2c63a8bf077d7ee77113e6d7b5288b604b5d9ab06eaa541b",
+    "app/frontend/shared/speech-guide.js": "d0f0dda0f9440ad1883726f162f1286daf6f953ef0c67c641d2a010b64189334",
+    "app/frontend/shared/task-provenance.js": "4cb2730608710afb67c2a318b0d2cc17477f5770d002709ec83f2135ca060c7e",
+    "app/frontend/shared/view-model.js": "da123b33377284a5d9586e50f4c624d9e09318a54873babe704d0dda3c6f3c32",
+    "app/frontend/shared/weather-policy.js": "9324c439d12dddc23bd54ccffa048a6860d52d3eb8881fdba8b7f9cf606f0f9b",
+    "app/frontend/style.css": "d21185c0147310898a0cb149f164953470a0520640ece7d9ab1a4c93e69fb697",
+    "app/frontend/supervisor/index.html": "9fb16c528f5c689c3b07ebc334b89657593cec94d3792633c28ba1f78f3d4f83",
+    "app/frontend/supervisor/supervisor.css": "2635d899de532d51a646dcd0233c6b75e26b1498bca0d82aa16f0cf504758a64",
+    "app/frontend/supervisor/supervisor.js": "6fea2752a661cf9ec7f1236f5dbc854558823fbfbb44f9a496871e26880a2a1b",
+    "app/frontend/tokens.css": "67f258ca0010fcd6ff293c0f0ce4a023f442619b28a2934ca5775276b8ad7671",
+    "app/frontend/vendor/maplibre-gl.css": "576b085fdd9487a65a19215328c1e086c07ce5bf6da09b666b3806d3d008dae9",
+    "app/frontend/vendor/maplibre-gl.js": "d01ffd5aefe5fb27e6f120527dc3660b53f3236ac7cd898454750a6b33e32b0a",
+    "app/frontend/worker/index.html": "e7edf49d804820e5bd76d3877b1e236f410cc742973144544b840b8bb73dc572",
+    "app/frontend/worker/worker.css": "58655eb3759fe57727808b3fc8c604e81b086b22631e4f33fe3e7142d05620be",
+    "app/frontend/worker/worker.js": "32192002b9c1e44799f9ff78318fe52110b45f7c5468cd19e423c358dedcee08",
+    "codearts-pipeline.yaml": "65ffc97f395f91ebabbb20f0dc8087ae906824cbc57c3bce0f8fcc87ef8955db",
+    "compose.yml": "6f558f8c3a3fe83073f73935c36153266b25525f2c78b60a405588e3aaecb081",
+    "demo/business_loop/business_loop_6task.json": "e44b7b94d2dfada47f9dacaebc20013cbff5c26ebe26c90ba758c1d177343d26",
+    "demo/business_loop/mock_regulation_profile.yaml": "0ee3d5420e24966752375ead6f96fe91510e8a24897fc6a9542cd9a9fc4483f6",
+    "demo/business_loop/mock_stations.json": "8028156b9671fceca8a5d40dc93a8ea6dd402c3daf20f5178c3c59ff84567ac7",
+    "demo/supervisor_scenarios/xiasha_multicrew_10tasks_v1.json": "c97d0b0e50211eec74855ce2ef0ec79a73489581248d283a6bec04326f9f19aa",
+    "demo/supervisor_scenarios/xiasha_sanitation_evening_v1.json": "30991aad3e70a6f7109d67413767fd63e64e2c5b776da629b91e950857c4634b",
+    "demo/supervisor_scenarios/xiasha_sanitation_midday_v1.json": "86a62cc3206f1c0e7b02f9de5ecc9f00df9d9c92faf83151fbb72e6b503348fe",
+    "demo/supervisor_scenarios/xiasha_sunset_transition_v1.json": "1927ac9ca75f90af931a441d8a10d1509f4e38736b91e262c2f7520b27c6cd5b",
+    "heatshield_v1/__init__.py": "6cd8a70604d7b412f2890a74d05256052bb0332262303b396e91b8b964c81baf",
+    "heatshield_v1/basemap.py": "323f7c911327b1127dc98883f55db38fd5b7a9819861e1ec57a65d4f8906c71e",
+    "heatshield_v1/business_loop.py": "8396baf3010b6e4e89ec60d7ce042883abde185b3f215e015afd7b77beda2142",
+    "heatshield_v1/common.py": "8045b0a405584a93e602cbc891bcac69cc86a1ab4a023b08dd764974517b7a91",
+    "heatshield_v1/config.yaml": "2c5a6ffa4166565da3752cce64dd58b526cec55a2dd08d09a04f09971f0266ac",
+    "heatshield_v1/dataset.py": "5788e4a80f3f1f4990f786e3ad8f53d806cfacf1c13e9eee7735b09bdbd46693",
+    "heatshield_v1/demo_routes.py": "106f352216b69b71c345ff1807598e0e790d57929e09c1455baa522b14a59600",
+    "heatshield_v1/demo_tasks.py": "f96482cefa3b63d9cbcd7a3b42dea63943cf4d3c15e05c71d26c3c58b1e0cc62",
+    "heatshield_v1/environment.py": "8a698e0add427af04bfdf2f97ed53c3ff6353abe264f42f996f5cc3feba84160",
+    "heatshield_v1/forecast_planning.py": "9b86d0f9a2fd44b8bc980d01510fc95588b657e692d5d3aa27a83ebb8f3042e2",
+    "heatshield_v1/heat_engine.py": "bdd3023edc8e3e2da5293ad2650fa1a8cbb0f1dfaa9d1c56dcae56d045d2db36",
+    "heatshield_v1/huawei_cloud/__init__.py": "742232b9805fd5478833c6c43e9940bff08aca78c894ea36cb8dcf5beb6e8d86",
+    "heatshield_v1/huawei_cloud/config.py": "19393108da6d4b6bfcb1bef33c98aceb5590b3c6195e8c85d7c7fb2eeeb85d1d",
+    "heatshield_v1/huawei_cloud/errors.py": "c3ac8bba18618da2eb1983d5054f67465bd7fc6588cf245013b6623313d700af",
+    "heatshield_v1/huawei_cloud/live_bridge.py": "263ecacfe9fbbc8dd516e3f6b5601db24483c045d29cd0cc4e351bf89a52d05d",
+    "heatshield_v1/huawei_cloud/model_store.py": "7b14203c4f223aae67bde33c0213d766cf73b2a37942f5dd719c989d13a8c79e",
+    "heatshield_v1/huawei_cloud/modelarts_adapter.py": "5cc50100264b13b9db9033d05e1308036b9f8315854f68596714016af50e3356",
+    "heatshield_v1/huawei_cloud/provisioning.py": "acd3a79cf7d7f0ea3f7c5af2fcc31edc1ccbf7c07efe6dfc1095985e457858c6",
+    "heatshield_v1/huawei_cloud/research_evidence.py": "357aaa47b7c25833574de5cbd8619785e0e3ae6148e54cd643572a0042ae8855",
+    "heatshield_v1/huawei_cloud/snapshot_contract.py": "81e8fcfc40181f40e4539031877373d2d2dc826f06f326a10ac67afa3989fb02",
+    "heatshield_v1/huawei_cloud/status.py": "fcc713acf1b455f438e7013b185c21b73dc058d36118d3c4c5bdc23a2d86d43d",
+    "heatshield_v1/huawei_cloud/temperature_bridge.py": "15f04cacc69840433cdfd746652266842365fadc4e2dbacb0822b20f6def5719",
+    "heatshield_v1/integrated_planning.py": "07e3909cab5950e4d0642d37519f391e0e31fc5057bb0e32c0d8c1df8ebdde69",
+    "heatshield_v1/model_service.py": "cc52f0a93846cb457d933b7bc754a3dcf2e7de16e9210f0c19fa48700a100b41",
+    "heatshield_v1/public_city.py": "277815fdc6b2020e3a37d52ed47c1a1ac65efe29055fe01c911032299fa813ae",
+    "heatshield_v1/rag_engine.py": "6df37ecf77f5e78dd7b00d278aada4c64c2e11b3e326ccb61e01e6a2eea62728",
+    "heatshield_v1/regulations.py": "22055c861a069c4073c8167e6f3d92e6e80918d032f87ace3e26a78b69b12b02",
+    "heatshield_v1/release_profile.py": "f0663580e2e12efdc697b12dad1be88222b3b720575a7c17892917115d7c3e58",
+    "heatshield_v1/rest.py": "208d1a8d71f7a2fefb390f48043f92429993b4b27acc92ca7851bc576546943a",
+    "heatshield_v1/routing.py": "fa0759fcd04264350faba0226f1198847f703e2c81d3647a4bb8d6d2f17fe79d",
+    "heatshield_v1/schedule_jobs.py": "17537c943795158768b158214141277a7024ad9801a2deff16317f96a86366bf",
+    "heatshield_v1/scheduler.py": "4c16734b24e295ce47ba27029ae2ae5d3c8426ab6a87658f959095e7eedf2cd0",
+    "heatshield_v1/shadow.py": "30812982475ebc4a56d1fc2d488ad9d0194c6fce405753ee43bff2d52a005a34",
+    "heatshield_v1/solar.py": "6a6d50c8d9eca3d08ffa0cceb1760beb64ccc8a937e97549176684fa064f120d",
+    "heatshield_v1/station_geometry.py": "f149195c1c8381daa245c6eceb3cfd028da49c1e91c9f1381abf912b025d1916",
+    "heatshield_v1/stations.py": "2a81d59823517c01269f31fcdd6f1dc3ff305541fec61d623549aca925549dd7",
+    "heatshield_v1/storage.py": "790fd77b6a45d60ee650f392f5b837d5cb0e23925748113f9f4583ba7d5fdbb5",
+    "heatshield_v1/temporal.py": "2810e5c605dd83f8e173acb397b292ac4e9817190123433e88cefa69868c66bb",
+    "heatshield_v1/v11.py": "8d15a3af2c8573e22d1125de0b794afe7b6ae5cdc9386d96b726ef0a4a967eac",
+    "heatshield_v1/verified_data.py": "1cf3f18bfdb5a80d49c6eb722e18a5cb93133f1405500ce600d53110f4def417",
+    "heatshield_v1/weather_policy.py": "21367ba57c97cc7d286eec6fb50f927766567314dbcad39a61b8467c1b3e458d",
+    "heatshield_v1/weather_provider.py": "d7399a0a3538b29339b2c41f5f4a64e23c6c59b4e182af8eeacb57fde8ad08c7",
+    "heatshield_v1/work_planning.py": "102c34e7a6536d12e013e8a3cfb4602b5d83e31f4beb7ae8c5401ea02032ab4c",
+    "requirements-runtime.txt": "630ef5becfbe9067229d06a900a88a2a013d82e7f73200161df849b74f611a6a",
+    "runtime_data/hdu_road_static_features.parquet": "117b127497d677e1a1022c80b1c1fae44349b8045f9685bcb6d85e8fe949060b",
+    "runtime_data/rag_knowledge.sqlite": "f532c94866deaccb211b5444d5533b1478dfa4bb7b2169eae69806881474927a",
+    "runtime_data/roads_segments.geojson": "ea6a9d447cc3327c9736920fcfb12518587ccd805d1d24dd28836eac8b9c062b",
+    "runtime_data/weather_hourly.parquet": "c5fead52901090c80b997ef48ac74d1bc5fac1be5152e8682f2bd54f96f3ba44",
+    "scripts/build_and_verify_swr.sh": "a4e7c7c16c068acaaad6addaa0a3a6f4966afcd3d73d1bba684eef1b6d8a7581",
+    "scripts/build_rag_database.py": "660c281994f5f55366eeada8738bc1c0dc927cb2fe29ac64886569e7b2336d40",
+    "scripts/e7_release_guard.py": "648dd9fb24528e8f3cb5f74b91a488d29c138c5a8959a6afe668af8b99a3325a",
+    "scripts/huawei_cloud_provision.py": "906558fdb4924f8ddcb03956cd0d6a7d4b7e37fb370db9d8d2d9b84b58dc8ed0",
+    "scripts/local_qr.py": "bb5513c6566980e79629e11e5a1d0d71216ddd691a307ff7d80586ea880c9285",
+    "scripts/preflight_check.py": "d281fbd83f57ca3a29b85013b9631c61858d08402cd8fcf43b1e49a9bd0f8a14",
+    "scripts/run_local.py": "8583cc75a6679da1ca88e6185092156fbd3d8d30864e0d47e2dcaa59938d8e3f",
+    "scripts/run_regression_suite.py": "fcb79c5f36426e054abd9a3038331a9407dfcdc0a59fb9985736ceff82fee792",
+    "scripts/sync_public_manifest.py": "8b63b9bc278f9e467439bb63369ffde32ef051cf68f0ff995fe8a3ae4a64dfa1",
+    "state/map_cache/basemap.sqlite": "e87b0e2be4056c60a165637d785693489e0971166c72f41c75154cfb9ab08d46"
+  },
+  "data_transformations": {
+    "static": {
+      "method": "explicit Arrow column projection",
+      "columns": [
+        "road_id",
+        "road_name",
+        "road_class",
+        "road_subtype",
+        "length_m",
+        "access_denied",
+        "is_bridge",
+        "is_tunnel",
+        "grid_lon",
+        "grid_lat",
+        "tree_cover_ratio_20m",
+        "tree_cover_ratio_50m",
+        "builtup_ratio_50m",
+        "building_coverage_ratio_50m",
+        "centroid_lon",
+        "centroid_lat"
+      ]
+    },
+    "city": {
+      "method": "public Overture geometry and connector projection; fresh RTree",
+      "schema": "heatshield.public-city-geometry.v1",
+      "source_roads": 161496,
+      "connector_ids": 158852,
+      "no_thermal_columns": true,
+      "routing_permission_verified": false,
+      "source_release": "Overture 2026-08-19.0",
+      "connector_fraction_alignment_after_clipping": "NOT_VERIFIED",
+      "city_routing_graph_built": false
+    }
+  },
+  "old_models_or_predictions_reused": false,
+  "cloud_operations": false,
+  "license_boundaries": {
+    "era5_land": "Retained July 2026 historical reanalysis, CC BY 4.0; preserve Copernicus notice/DOI; not a current observation or forecast.",
+    "worldcover": "2021 v200 two-dimensional fractions, CC BY 4.0; retain ESA/Copernicus notice; no tree-height or measured-shade claim.",
+    "overture_osm": "Overture 2026-08-19.0 transportation/building footprints and OSM municipal outline, ODbL 1.0; retain OSM/Overture/TomTom attribution and applicable derived-database share-alike; machine-readable derived databases are included.",
+    "cnbh": "Actual local tile commercial-use basis remains unverified. Raw data, height derivatives, learned models/predictions, shadows, and mixed city indexes are excluded, not re-licensed.",
+    "ecostress": "No ECOSTRESS observations, targets or learned outputs are used in this public baseline. Historical spatial retraining is a separate future deliverable.",
+    "open_meteo": "Optional online data CC BY 4.0 with attribution; API service terms are separate. Free API access is non-commercial; commercial API use requires the applicable service terms/subscription. No provider cache/research download is packaged."
+  },
+  "runtime_contract": {
+    "profile": "public_baseline_v1",
+    "thermal_method": "MACRO_WEATHER_URBAN_MORPHOLOGY_AND_2D_CANOPY_BASELINE",
+    "learning_modifier_status": "UNAVAILABLE",
+    "building_shadow_status": "UNAVAILABLE",
+    "urban_morphology_modifier_status": "EXPLICIT_PUBLIC_PRIOR",
+    "lst_validation_status": "NOT_VALIDATED",
+    "confidence_status": "NOT_VALIDATED",
+    "model_upgrade": false,
+    "spatial_weight": 0.3,
+    "historical_weather_is_current_observation": false,
+    "missing_weather_fails_closed": true,
+    "mutable_state_separate_from_inputs": true,
+    "scientific_boundary": "Explicit untrained public baseline. Combines macro-weather ranks, an explicit urban-morphology relative index from WorldCover 2021 (built-up and tree-cover fractions) and Overture Maps (building footprint density and road class), plus a daytime two-dimensional canopy/corridor solar penalty. No CNBH building heights, learned LST model, 3D building shadow, WBGT, street air-temperature, or validation claim."
+  },
+  "derivation": {
+    "label": "E11 local handoff",
+    "parent_tree_sha256": "cbcfb9a0d4aa1fab4260da8473ab192ee02942d0009aeed06ae1c4b56eddf370",
+    "source_overrides": [
+      {
+        "path": "app/backend/main.py",
+        "old_sha256": "3d1153d752bdff9a91336959d30f14e8a27fa3045e2c90756d4e4e288e1101eb",
+        "new_sha256": "8428637668a09f3baeb81696c14b07c0a8f011615bffa40735564887e6747cea"
+      },
+      {
+        "path": "app/frontend/demo/demo.css",
+        "old_sha256": null,
+        "new_sha256": "dbb7024f7f23a943985b6be2615cffbcd23f27d9b9fae9454f1819c87c5953b9"
+      },
+      {
+        "path": "app/frontend/demo/demo.js",
+        "old_sha256": null,
+        "new_sha256": "50a411499920c3ad67e93396475e1b8097b74ac201f72b70237c5c734bc3b842"
+      },
+      {
+        "path": "app/frontend/demo/index.html",
+        "old_sha256": null,
+        "new_sha256": "be6c3c2db84c67287359d6d0dbd96068f050b3a8378f67189a8b4416942af292"
+      },
+      {
+        "path": "app/frontend/index.html",
+        "old_sha256": "1b1ae777ee5bdf8832219f0e5106ba024804985d41ff6ed6c74edeb9634fc4ab",
+        "new_sha256": "675cc0092297255bcb5a0e5f343940099c35588b1f1728b3f77ae2f4d479960d"
+      },
+      {
+        "path": "app/frontend/manifest.webmanifest",
+        "old_sha256": "a9ea7e33f1de556471c32a96257fbf230ee9b25f8450b9d87115e6ee499900cc",
+        "new_sha256": "0dfb973f55d85cf137c91494ad48d8dc6db1c1ee35d152966b2dbeb34c609968"
+      },
+      {
+        "path": "app/frontend/service-worker.js",
+        "old_sha256": "fa025f6a5ab55a0d29a370ac239a3336e8bc5443bf7736f77d0fcf61718c71a8",
+        "new_sha256": "5e26a8e73596cb7a3982a7ab18a50eeaef5e9ea10e08edffda5236cf90d9cf17"
+      },
+      {
+        "path": "app/frontend/shared/map-shared.js",
+        "old_sha256": "006b7596084dfdb1ae0f67695610bc55193bf2d019c1a862d2eb716e320e47b8",
+        "new_sha256": "f45dd4e117bf7dc1c895c1c4b0ce0e8d6abde31ddcb6286b44e5f31d0256089d"
+      },
+      {
+        "path": "app/frontend/shared/product-notices.js",
+        "old_sha256": "e25e95fe12f53b710ec768aea5ed64b20180030b3fe9b4d52b59cdfbeb8c4b55",
+        "new_sha256": "80c5d1e1a94625e8e66caa36fd2a4373b25b85327402b764da2930c1af238719"
+      },
+      {
+        "path": "app/frontend/shared/schedule-jobs.js",
+        "old_sha256": "8d02145092ed54cc8707ebc2e4a82cf3842d6f66d5f3e8f7c3f25f4e76827d2a",
+        "new_sha256": "1e3201ba602f7370cd69dd6d9ddcaadf26fbce795744603285412e9c93d342b0"
+      },
+      {
+        "path": "app/frontend/shared/schedule-time.js",
+        "old_sha256": "b0ca2cc51dd7553032fa3dbcfe01883bec84d5cd523a7e15cf57b16236518ee3",
+        "new_sha256": "c9194e83274544cc2c63a8bf077d7ee77113e6d7b5288b604b5d9ab06eaa541b"
+      },
+      {
+        "path": "app/frontend/supervisor/index.html",
+        "old_sha256": "311baabc5c4eac8a68f3abec673f5ef1603ebee0837984283ea7bd91a0164c35",
+        "new_sha256": "b76851f26783c6859018bb5a942972eec97fff3fcf30a1b129a4dc482edfb6df"
+      },
+      {
+        "path": "app/frontend/supervisor/supervisor.css",
+        "old_sha256": "b9471fad1b89db9303f7023d248e1b8dbc0c40e8da57e1a2f64095eb5ecbe832",
+        "new_sha256": "b16b4a3d47146c3d5b81e76fa7a6c177577d7361d56b48d588146729c2d62a98"
+      },
+      {
+        "path": "app/frontend/supervisor/supervisor.js",
+        "old_sha256": "dbaf1891ea34f942448e1c5ba0a5f2248c8669a160ef34d0a3eaadf7b4343ae8",
+        "new_sha256": "33271167ec66cdfeb05ef2f012a4d1f597f9f693e081046c93dea3a4c2eb820e"
+      },
+      {
+        "path": "app/frontend/tokens.css",
+        "old_sha256": "12cf68a8d993b02b4567b6b4036c9921d7247ad089b8b3fc0e4789d692f61d74",
+        "new_sha256": "8cab310e3e77351ff476773f00238778e56c994e87cd4f4910da3b2c209a52e9"
+      },
+      {
+        "path": "app/frontend/worker/index.html",
+        "old_sha256": "50309e16d8035d2edd78bda9fbc660649072515c927cddb6e5b4014079c36777",
+        "new_sha256": "842ad56e40c31567cfb9f4000a3fdc5b7661f7edae5ec0ac8286f16f130d1901"
+      },
+      {
+        "path": "app/frontend/worker/worker.css",
+        "old_sha256": "149785e2d97499d78e678dcd137861337a2ac734d91cfbbe9c34f16e8e7257fa",
+        "new_sha256": "106f9fec7908bc71425004fd8e850ea2158c6c7f2e389ad5d11f607a40766d19"
+      },
+      {
+        "path": "app/frontend/worker/worker.js",
+        "old_sha256": "d7f58516804e2fe60df4cbb927d2ed522065cedcba73464e4975937f9c024356",
+        "new_sha256": "628c224757259cc8d13224da9c118c02ed12df88991da856c9347de90169f0b1"
+      },
+      {
+        "path": "compose.yml",
+        "old_sha256": "87815db78dc9bbb370b96d8d4383f3fe78b2ff58db7ad907b0099e16a47ceb1d",
+        "new_sha256": "6f558f8c3a3fe83073f73935c36153266b25525f2c78b60a405588e3aaecb081"
+      },
+      {
+        "path": "heatshield_v1/schedule_jobs.py",
+        "old_sha256": "90a048dfef1f8c800873b684680efdf5bf4636963acb39fac7298106ba45cde7",
+        "new_sha256": "17537c943795158768b158214141277a7024ad9801a2deff16317f96a86366bf"
+      },
+      {
+        "path": "requirements-runtime.txt",
+        "old_sha256": "ea4036ede72dee39dec71a9be7d90fcbe544e79d1ba00a8d97ccb230b0606a74",
+        "new_sha256": "53549feb4f258995baf219f35f886b9799c0d0cc4c8fed7b6c623b315acb4bd0"
+      },
+      {
+        "path": "scripts/local_qr.py",
+        "old_sha256": null,
+        "new_sha256": "bb5513c6566980e79629e11e5a1d0d71216ddd691a307ff7d80586ea880c9285"
+      },
+      {
+        "path": "scripts/run_local.py",
+        "old_sha256": null,
+        "new_sha256": "1fea984223e11091ce9af882aa0a3e62dcbdb921a26e1b54cdcb870a09930fce"
+      }
+    ],
+    "reason": "Bundle the accepted E11 local UI and replay flow on frozen v5 public data.",
+    "base_commit": "623c24f41c171fcd9b520bd4d83e24be01718d96",
+    "cloud_release": false
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "provenance": "队内脱敏摘要。来自 E9 原生 Skill 回执、云部署执行记录及同容器业务回执的 VNC 截图转录，原始记录由项目负责人保管。",
+  "date": "2026-11-06",
+  "timezone": "Asia/Shanghai",
+  "deployment": {
+    "skill": "codearts-deploy-orchestration",
+    "api": "CodeArtsDeploy StartDeployTask/v2",
+    "status": "SUCCESS",
+    "duration_seconds": 42,
+    "image_digest": "sha256:63af0d4a320153d9cdef6ccf7d943779fe76ffd54a8778c0e03817f531957187",
+    "runtime_profile": "public_baseline_v1",
+    "health": "ok",
+    "same_container_verified": true
+  },
+  "business_status": "PASS",
+  "api_chain_seconds": 18.68,
+  "html_http_status": {
+    "supervisor": 200,
+    "worker": 200
+  },
+  "scenario": {
+    "id": "today_demo_20261106",
+    "task_count": 6,
+    "service_minutes_each": 20,
+    "shift_start": "2026-11-06T17:00:00+08:00",
+    "schedule_job_status": "SUCCEEDED",
+    "comparison": {
+      "nearest_neighbour": {
+        "completed": 6,
+        "window_violations": 0,
+        "travel_minutes": 116.64,
+        "total_exposure": 8344.87
+      },
+      "tsp_distance": {
+        "completed": 6,
+        "window_violations": 0,
+        "travel_minutes": 126.97,
+        "total_exposure": 8757.71
+      },
+      "heatshield_balanced": {
+        "completed": 6,
+        "window_violations": 0,
+        "travel_minutes": 116.64,
+        "total_exposure": 8344.87
+      },
+      "heatshield_exposure": {
+        "completed": 6,
+        "window_violations": 0,
+        "travel_minutes": 116.64,
+        "total_exposure": 8344.87
+      }
+    }
+  },
+  "confirmed_plan": {
+    "supervisor_status": "CONFIRMED",
+    "worker_status": "CONFIRMED",
+    "same_plan_verified": true,
+    "task_order": [
+      "T02",
+      "T03",
+      "T06",
+      "T05",
+      "T04",
+      "T01"
+    ],
+    "first_task_local_times": {
+      "task_id": "T02",
+      "planned_start": "17:12",
+      "planned_finish": "17:32"
+    }
+  },
+  "worker_route": {
+    "departure_utc": "2026-11-06T09:00:00Z",
+    "heat_basis": "FORECAST_DERIVED",
+    "options": [
+      "fastest",
+      "balanced",
+      "low_heat"
+    ]
+  },
+  "acceptance_boundary": "The run verifies the deployed container's live API and HTML entry points. Visual browser behavior, a physical mobile device, and new algorithmic gains were outside this check.",
+  "cleanup": {
+    "verified": true,
+    "ecs_state": "Stopped",
+    "temporary_ingress_rules_remaining": 0,
+    "stopped_verified_at_utc": "2026-11-06T07:14:03Z"
+  }
+}

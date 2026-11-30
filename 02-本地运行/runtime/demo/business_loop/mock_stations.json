@@ -1,0 +1,53 @@
+{
+  "source": "SIMULATED_FOR_ENGINEERING_VALIDATION",
+  "source_date": "2026-09-20",
+  "verified": false,
+  "competition_claim_allowed": false,
+  "stations": [
+    {
+      "station_id": "SIM_STATION_A",
+      "name": "Simulation Station A",
+      "lat": 30.303532,
+      "lon": 120.290535,
+      "address": "SIMULATED",
+      "district": "SIMULATED",
+      "opening_hours": {"default": ["00:00-24:00"]},
+      "services": ["shade", "water"],
+      "source": "SIMULATED_FOR_ENGINEERING_VALIDATION",
+      "source_date": "2026-09-20",
+      "verified": false,
+      "competition_claim_allowed": false,
+      "status": "mock"
+    },
+    {
+      "station_id": "SIM_STATION_B",
+      "name": "Simulation Station B",
+      "lat": 30.294413,
+      "lon": 120.338347,
+      "address": "SIMULATED",
+      "district": "SIMULATED",
+      "opening_hours": {"default": ["00:00-24:00"]},
+      "services": ["shade", "water"],
+      "source": "SIMULATED_FOR_ENGINEERING_VALIDATION",
+      "source_date": "2026-09-20",
+      "verified": false,
+      "competition_claim_allowed": false,
+      "status": "mock"
+    },
+    {
+      "station_id": "SIM_STATION_C",
+      "name": "Simulation Station C",
+      "lat": 30.326716,
+      "lon": 120.368545,
+      "address": "SIMULATED",
+      "district": "SIMULATED",
+      "opening_hours": {"default": ["00:00-24:00"]},
+      "services": ["shade", "water"],
+      "source": "SIMULATED_FOR_ENGINEERING_VALIDATION",
+      "source_date": "2026-09-20",
+      "verified": false,
+      "competition_claim_allowed": false,
+      "status": "mock"
+    }
+  ]
+}

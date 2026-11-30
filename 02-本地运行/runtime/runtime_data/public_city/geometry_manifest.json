@@ -1,0 +1,10 @@
+{
+  "schema": "heatshield.public-city-geometry.v1",
+  "source_roads": 161496,
+  "connector_ids": 158852,
+  "no_thermal_columns": true,
+  "routing_permission_verified": false,
+  "source_release": "Overture 2026-08-19.0",
+  "connector_fraction_alignment_after_clipping": "NOT_VERIFIED",
+  "city_routing_graph_built": false
+}

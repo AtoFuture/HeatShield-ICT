@@ -1,0 +1,16 @@
+{
+  "name": "HeatShield",
+  "short_name": "HeatShield",
+  "description": "HeatShield 高温户外作业决策平台",
+  "lang": "zh-CN",
+  "display": "standalone",
+  "start_url": "/worker/",
+  "scope": "/",
+  "orientation": "portrait-primary",
+  "theme_color": "#132440",
+  "background_color": "#f5f7fa",
+  "icons": [
+    { "src": "/icons/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

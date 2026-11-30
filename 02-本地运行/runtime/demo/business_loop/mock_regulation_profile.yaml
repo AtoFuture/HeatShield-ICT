@@ -1,0 +1,40 @@
+profile_id: mock_competition_mechanism_v1
+profile_kind: SIMULATED
+source: SIMULATED_FOR_ENGINEERING_VALIDATION
+source_url: null
+jurisdiction: NOT_A_REAL_LEGAL_JURISDICTION
+effective_date: null
+verified: false
+competition_claim_allowed: false
+notes: >
+  Engineering-only profile. These values are not legal, medical, or
+  occupational safety thresholds.
+rules:
+  - rule_id: SIM_PROHIBITED_WINDOW_01
+    rule_type: PROHIBITED_WORK_WINDOW
+    source: SIMULATED_FOR_ENGINEERING_VALIDATION
+    citation: NOT_A_REAL_LEGAL_RULE
+    jurisdiction: NOT_A_REAL_LEGAL_JURISDICTION
+    effective_date: null
+    verified: false
+    condition:
+      windows:
+        - start: "23:00"
+          end: "23:30"
+          timezone: Asia/Shanghai
+    constraint: {}
+    severity: hard
+    notes: This rule is present for unit and hard-constraint validation.
+  - rule_id: SIM_MAX_CONTINUOUS_WORK_60
+    rule_type: MAX_CONTINUOUS_WORK
+    source: SIMULATED_FOR_ENGINEERING_VALIDATION
+    citation: NOT_A_REAL_LEGAL_RULE
+    jurisdiction: NOT_A_REAL_LEGAL_JURISDICTION
+    effective_date: null
+    verified: false
+    condition: {}
+    constraint:
+      max_minutes: 60
+      rest_duration_minutes: 15
+    severity: hard
+    notes: This causes a visible RestEvent in the 6-task engineering demo.

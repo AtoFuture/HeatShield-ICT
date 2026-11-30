@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/icons/icon-192.svg" type="image/svg+xml">
+  <title>HeatShield · 城市道路高温巡检智能排程工作台</title>
+  <link rel="stylesheet" href="/tokens.css?v=desktop-v20">
+  <link rel="stylesheet" href="/demo/demo.css?v=desktop-v20">
+</head>
+<body class="ant-home-body">
+  <header class="portal-header">
+    <div class="portal-width portal-header-inner">
+      <div class="portal-brand-group">
+        <a class="portal-brand" href="/">
+          <span class="portal-brand-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6v5.2c0 4.5 2.7 7.9 7.5 9.8 4.8-1.9 7.5-5.3 7.5-9.8V6L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.2 2.3 4.8-4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>HeatShield</span>
+        </a>
+        <span id="portal-status-pill" class="portal-status is-active">在线</span>
+      </div>
+      <nav class="portal-topnav" aria-label="系统全局导航">
+        <a href="/" class="is-active" aria-current="page">首页</a>
+        <a href="/supervisor/">主管调度台</a>
+        <a href="/worker/">现场作业端</a>
+        <a href="/supervisor/?view=analysis">数据分析</a>
+        <a href="/connect/">手机扫码</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ant-home-main">
+    <section class="portal-width ant-showcase-section" aria-label="一线环卫工人温暖报道图集">
+      <div id="ant-story-carousel" class="ant-carousel" aria-roledescription="carousel" aria-label="一线环卫工人温暖报道图集">
+        <div class="ant-carousel-track">
+          <figure class="ant-carousel-slide is-active" data-slide-index="0">
+            <img src="/assets/carousel/story-hangzhou-station.jpg" alt="杭州城管驿站内环卫工人们喝绿豆汤、吃西瓜开怀欢笑">
+            <figcaption>
+              <a href="https://zjnews.zjol.com.cn/zjnews/hznews/201807/t20180706_7713981.shtml" target="_blank" rel="noopener noreferrer">
+                <span class="ant-carousel-source">浙江在线</span>
+                <strong>杭州城管驿站“清凉的家”欢笑多</strong>
+              </a>
+            </figcaption>
+          </figure>
+          <figure class="ant-carousel-slide" data-slide-index="1">
+            <img src="/assets/carousel/story-smile-care.jpg" alt="一线环卫大姐收到关怀物资露出灿烂笑容">
+            <figcaption>
+              <a href="https://www.fj.chinanews.com.cn/news/2026/2026-10-27/592765.html" target="_blank" rel="noopener noreferrer">
+                <span class="ant-carousel-source">中新网</span>
+                <strong>制度性尊重，致敬微笑坚守的城市美容师</strong>
+              </a>
+            </figcaption>
+          </figure>
+          <figure class="ant-carousel-slide" data-slide-index="2">
+            <img src="/assets/carousel/story-warm-city.jpg" alt="一线环卫工人们手举劳动最光荣标牌灿烂微笑合影">
+            <figcaption>
+              <a href="http://tz.zjol.com.cn/tzxw/202304/t20230429_25690995.shtml" target="_blank" rel="noopener noreferrer">
+                <span class="ant-carousel-source">浙江在线</span>
+                <strong>情系环卫工 · 温暖一座城</strong>
+              </a>
+            </figcaption>
+          </figure>
+          <figure class="ant-carousel-slide" data-slide-index="3">
+            <img src="/assets/carousel/story-group-cake.jpg" alt="环卫老师傅与志愿者一起切开致最美的你水果蛋糕欢笑庆祝">
+            <figcaption>
+              <a href="http://tz.zjol.com.cn/tzxw/202304/t20230429_25690995.shtml" target="_blank" rel="noopener noreferrer">
+                <span class="ant-carousel-source">浙江在线</span>
+                <strong>致最美的你 · 致敬一线户外劳动者</strong>
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+        <button id="ant-carousel-prev" class="ant-carousel-arrow is-prev" type="button" aria-label="上一张">‹</button>
+        <button id="ant-carousel-next" class="ant-carousel-arrow is-next" type="button" aria-label="下一张">›</button>
+        <div class="ant-carousel-dots" role="tablist" aria-label="轮播切换">
+          <button type="button" class="is-active" data-slide-dot="0" aria-label="第 1 张" aria-selected="true"></button>
+          <button type="button" data-slide-dot="1" aria-label="第 2 张" aria-selected="false"></button>
+          <button type="button" data-slide-dot="2" aria-label="第 3 张" aria-selected="false"></button>
+          <button type="button" data-slide-dot="3" aria-label="第 4 张" aria-selected="false"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ant-hero" aria-labelledby="portal-title">
+      <div class="ant-hero-glow" aria-hidden="true"></div>
+      <div class="portal-width ant-hero-inner">
+        <h1 id="portal-title" class="ant-hero-title">HeatShield</h1>
+        <p class="ant-hero-subtitle">城市道路高温热暴露感知排程与避晒导航</p>
+        <div class="ant-hero-actions">
+          <a id="portal-quickstart-btn" class="hs-button primary ant-hero-btn" href="/supervisor/">进入主管调度台</a>
+          <a class="hs-button ant-hero-btn" href="/worker/">打开现场作业端</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="portal-width ant-home-section" aria-label="快捷入口">
+      <div class="ant-entry-grid">
+        <a class="ant-entry-card" href="/supervisor/">
+          <span class="ant-entry-icon is-blue" aria-hidden="true">
+            <img src="/assets/icons/entry-supervisor.png" alt="" width="36" height="36">
+          </span>
+          <strong>主管调度台</strong>
+          <span>热力概览 · 均衡排程与下发</span>
+        </a>
+        <a class="ant-entry-card" href="/worker/">
+          <span class="ant-entry-icon is-orange" aria-hidden="true">
+            <img src="/assets/icons/entry-worker.png" alt="" width="36" height="36">
+          </span>
+          <strong>现场作业端</strong>
+          <span>遮阴路线对比 · 到站打卡</span>
+        </a>
+        <a class="ant-entry-card" href="/supervisor/?view=analysis">
+          <span class="ant-entry-icon is-gold" aria-hidden="true">
+            <img src="/assets/icons/entry-demo.png" alt="" width="36" height="36">
+          </span>
+          <strong>数据分析看板</strong>
+          <span>24h 热力趋势 · 派工单导出</span>
+        </a>
+        <a class="ant-entry-card" href="/connect/">
+          <span class="ant-entry-icon is-purple" aria-hidden="true">
+            <img src="/assets/icons/entry-connect.png" alt="" width="36" height="36">
+          </span>
+          <strong>手机扫码</strong>
+          <span>局域网扫码秒连终端</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { api, endpoints } from '/shared/api.js?v=desktop-v20';
+    const pill = document.querySelector('#portal-status-pill');
+
+    api(endpoints.todayTasks, {}, 5000).then((payload) => {
+      if (Array.isArray(payload?.tasks) && payload.tasks.length) {
+        if (pill) pill.textContent = `今日任务 ${payload.tasks.length} 项`;
+      }
+    }).catch(() => {});
+
+    // Ant Design Carousel Controller
+    const carousel = document.querySelector('#ant-story-carousel');
+    const slides = [...document.querySelectorAll('.ant-carousel-slide')];
+    const dots = [...document.querySelectorAll('[data-slide-dot]')];
+    let current = 0;
+    let timer = null;
+
+    function goTo(index) {
+      if (!slides.length) return;
+      current = ((index % slides.length) + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+      dots.forEach((d, i) => {
+        d.classList.toggle('is-active', i === current);
+        d.setAttribute('aria-selected', String(i === current));
+      });
+    }
+
+    function startAuto() {
+      stopAuto();
+      timer = window.setInterval(() => goTo(current + 1), 4800);
+    }
+
+    function stopAuto() {
+      if (timer) { window.clearInterval(timer); timer = null; }
+    }
+
+    document.querySelector('#ant-carousel-prev')?.addEventListener('click', () => { goTo(current - 1); startAuto(); });
+    document.querySelector('#ant-carousel-next')?.addEventListener('click', () => { goTo(current + 1); startAuto(); });
+    dots.forEach((d) => d.addEventListener('click', () => { goTo(Number(d.dataset.slideDot)); startAuto(); }));
+    carousel?.addEventListener('mouseenter', stopAuto);
+    carousel?.addEventListener('mouseleave', startAuto);
+    startAuto();
+  </script>
+</body>
+</html>

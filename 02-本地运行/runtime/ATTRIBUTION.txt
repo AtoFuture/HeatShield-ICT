@@ -1,0 +1,48 @@
+HeatShield public_baseline_v1 — release input subset
+
+This release uses no CNBH data, building-height derivatives, learned LST
+modifier, legacy model weights/predictions, or precomputed thermal demo outputs.
+The old local research model remains outside this isolated context.
+
+ERA5-Land hourly reanalysis, July 2026, CC BY 4.0.
+Contains modified Copernicus Climate Change Service information [2026]. Neither
+the European Commission nor ECMWF is responsible for any use that may be made
+of the Copernicus information or data it contains.
+Copernicus Climate Change Service (2022): ERA5-Land hourly data from 1950 to
+present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS).
+DOI: 10.24381/cds.e2161bac
+https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land
+https://creativecommons.org/licenses/by/4.0/
+Changes: retained normalized historical hourly weather and public grid matches.
+Historical reanalysis is not today's observation or a forecast.
+
+ESA WorldCover 10 m 2021 v200, CC BY 4.0.
+ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)
+processed by ESA WorldCover consortium
+https://esa-worldcover.org/en/data-access
+https://creativecommons.org/licenses/by/4.0/
+Changes: projected retained two-dimensional land-cover fractions. Tree cover is
+an area-based solar-exposure proxy, not observed shade or canopy geometry.
+
+Overture Maps transportation and buildings release 2026-08-19.0, ODbL 1.0.
+© OpenStreetMap contributors, Overture Maps Foundation.
+Transportation data includes data from TomTom.
+https://docs.overturemaps.org/attribution/
+https://opendatacommons.org/licenses/odbl/1-0/
+Changes: retained Xiasha segmented roads, footprint coverage fractions, and
+public city road geometry/connector index. These machine-readable derived
+database files are supplied in runtime_data under ODbL 1.0. Keep attribution
+and applicable share-alike conditions for public use or redistribution.
+City outline: OpenStreetMap relation 3221112, ODbL 1.0.
+https://www.openstreetmap.org/copyright
+
+The six-task Xiasha scenario is generated from public geometry and synthetic
+work assumptions. It is not a real work order. Other included engineering
+fixtures are explicitly simulated. No static feature validates street safety.
+
+Optional online weather adapters keep their provider identity and terms.
+Open-Meteo data: CC BY 4.0 with Open-Meteo and Copernicus attribution.
+https://open-meteo.com/en/licence
+Free API access is limited to non-commercial use; commercial API service
+requires the applicable subscription/terms: https://open-meteo.com/en/terms
+No weather cache or research-model download is included in this release.

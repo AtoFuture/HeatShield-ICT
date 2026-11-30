@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/icons/icon-192.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>现场作业端 · HeatShield</title>
+  <link rel="stylesheet" href="/tokens.css?v=desktop-v18">
+  <link rel="stylesheet" href="/vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="/worker/worker.css?v=desktop-v18">
+</head>
+<body data-role="worker">
+  <div id="worker-app" class="worker-app hs-shell">
+    <header class="worker-header">
+      <div class="hs-container worker-header-inner">
+        <div class="worker-brand-group">
+          <a class="worker-brand" href="/" aria-label="HeatShield 首页">
+            <span class="worker-brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v5c0 4.6-3 8-8 10-5-2-8-5.4-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.7"/></svg>
+            </span>
+            <span>HeatShield</span>
+          </a>
+          <span class="worker-role-tag">现场作业端</span>
+        </div>
+        <div class="worker-header-actions">
+          <button id="worker-voice-pill" class="worker-guide-btn" type="button" aria-pressed="false" title="开启或关闭户外语音播报">🔊 语音</button>
+          <button id="worker-sos-open" class="worker-guide-btn worker-sos-header-btn" type="button" aria-haspopup="dialog">高温求助</button>
+          <button id="worker-kb-open" class="worker-guide-btn" type="button" aria-haspopup="dialog">防暑速查</button>
+          <button id="worker-guide-open" class="worker-guide-btn" type="button" aria-haspopup="dialog">? 指引</button>
+          <a class="worker-desktop-link" href="/supervisor/">调度台</a>
+          <button id="worker-reminder-entry" class="worker-reminder" type="button" aria-label="打开提醒">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            <span class="worker-reminder-dot" id="worker-reminder-dot" hidden></span>提醒
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="hs-container hs-main worker-main">
+      <section id="worker-page-home" class="hs-page is-active" data-page="home" aria-labelledby="worker-home-title">
+        <div class="worker-welcome">
+          <div>
+            <div class="worker-welcome-title"><h1 id="worker-home-title">今日作业</h1><span id="worker-replay-date" hidden></span></div>
+            <p class="worker-weather-line" id="worker-weather-line">杭州 · 天气加载中</p>
+          </div>
+          <span id="worker-home-plan-status" class="hs-status" role="status" hidden></span>
+        </div>
+        <div id="worker-home-content" class="hs-stack" aria-live="polite"></div>
+      </section>
+
+      <section id="worker-page-tasks" class="hs-page" data-page="tasks" aria-labelledby="worker-tasks-title">
+        <div class="worker-page-heading">
+          <div><h1 id="worker-tasks-title">今日任务</h1></div>
+          <span id="worker-task-count" class="hs-status"></span>
+        </div>
+        <div id="worker-task-list" class="worker-task-list hs-card" aria-live="polite"></div>
+        <article id="worker-task-detail" class="hs-card worker-task-detail" tabindex="-1" hidden></article>
+      </section>
+
+      <section id="worker-page-map" class="hs-page worker-map-page" data-page="map" aria-labelledby="worker-map-title">
+        <h1 id="worker-map-title" class="sr-only">地图与路线规划</h1>
+        <div class="worker-map-layout">
+          <div class="worker-map-canvas-wrap">
+            <div id="worker-map" class="worker-map-canvas" role="application" aria-label="杭州任务地图"></div>
+            <div class="worker-map-overlay-heading"><span>路线地图</span><span id="worker-map-layer-state" class="hs-small"></span></div>
+            <form id="worker-place-form" class="worker-place-form" role="search">
+              <label class="sr-only" for="worker-place-query">搜索地点</label>
+              <div class="hs-actions"><input id="worker-place-query" class="hs-input" maxlength="120" placeholder="搜索地点名称" required><button id="worker-search-place" class="hs-button" type="submit" aria-label="搜索地点"><svg class="worker-map-control-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 5 5"/></svg><span class="worker-map-control-label">搜索</span></button></div>
+              <div id="worker-place-results" class="hs-list" aria-live="polite"></div>
+            </form>
+            <div class="worker-map-controls" aria-label="地图控件">
+              <button id="worker-locate" class="hs-button" type="button" aria-label="定位"><svg class="worker-map-control-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg><span class="worker-map-control-label">定位</span></button>
+              <button id="worker-layer-toggle" class="hs-button worker-layer-toggle" type="button" aria-pressed="true">热暴露 开</button>
+              <button id="worker-layer-menu-toggle" class="hs-button worker-layer-menu-toggle" type="button" aria-label="图层选项" aria-expanded="false" aria-controls="worker-layer-menu"><svg class="worker-map-control-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span class="worker-map-control-label">图层</span></button>
+              <div id="worker-layer-menu" class="worker-layer-menu is-closed">
+                <p class="hs-label">地图图层</p>
+                <button id="worker-layer-mobile-toggle" class="hs-button worker-layer-mobile-toggle" type="button" aria-pressed="true">热暴露 开</button>
+              </div>
+            </div>
+            <div id="worker-basemap-notice" class="worker-map-status worker-basemap-notice" role="status" hidden>城市底图暂不可用</div>
+            <div id="worker-rhes-notice" class="worker-map-status worker-rhes-notice" role="status" hidden>当前视野暂无评分</div>
+            <div id="worker-map-notice" class="worker-map-notice" role="status" aria-live="polite" hidden></div>
+            <div class="worker-map-legend" data-expanded="false" aria-label="地图图例">
+              <button id="worker-legend-toggle" class="worker-legend-toggle" type="button" aria-expanded="false" aria-controls="worker-map-legend-content"><svg class="worker-map-control-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/><circle cx="10" cy="19" r="1" fill="currentColor"/></svg><span>图例</span></button>
+              <div id="worker-map-legend-content" class="worker-map-legend-content">
+                <div class="legend-heat-block"><strong>热暴露</strong><span class="legend-heat-scale"><i class="legend-heat-low"></i>低<span aria-hidden="true">→</span><i class="legend-heat-mid"></i>中<i class="legend-heat-high"></i>较高<i class="legend-heat-very-high"></i>高</span></div>
+                <details class="legend-status-details"><summary>评分说明</summary><div class="legend-status-list"><span data-legend-solid><i class="legend-status-validated"></i>评分范围待确认</span><span data-legend-experimental><i class="legend-status-experimental"></i>试算范围</span><span><i class="legend-status-unscored"></i>灰色 · 未评分</span><span><i class="legend-status-failed"></i>计算异常</span></div></details>
+              </div>
+            </div>
+          </div>
+          <div class="worker-route-sheet hs-card" data-sheet-snap="peek" aria-label="路线规划面板">
+            <button id="worker-sheet-handle" class="worker-sheet-handle" type="button" aria-expanded="false" aria-controls="worker-sheet-content" aria-label="展开路线面板"><span class="worker-sheet-grip" aria-hidden="true"></span><span id="worker-sheet-action" class="worker-sheet-action" aria-hidden="true">路线设置</span></button>
+            <div class="worker-sheet-peek-summary" aria-live="polite">
+              <div class="worker-sheet-peek-task"><span>任务</span><strong id="worker-map-task-peek">尚未选择任务</strong></div>
+              <div class="worker-sheet-peek-points"><span><small>起点</small><strong id="worker-origin-peek">未设置</strong></span><span><small>终点</small><strong id="worker-destination-peek">未选择</strong></span></div>
+            </div>
+            <div id="worker-sheet-content" class="worker-sheet-content">
+              <div class="hs-row-between worker-route-heading">
+                <div><p class="hs-label">目的地</p><strong id="worker-map-task-name">尚未选择任务</strong></div>
+                <button id="worker-map-change-task" class="hs-button ghost" type="button">选任务</button>
+                <button id="worker-edit-route" class="hs-button ghost worker-edit-route" type="button" hidden>改起终点</button>
+              </div>
+              <div class="worker-point-grid">
+                <div class="hs-field"><label for="worker-origin-name">起点</label><input id="worker-origin-name" class="hs-input" readonly value="正在确定"></div>
+                <div class="hs-field"><label for="worker-destination-name">终点</label><input id="worker-destination-name" class="hs-input" readonly value="请选择任务"></div>
+              </div>
+              <div class="worker-map-actions hs-actions">
+                <button id="worker-pick-origin" class="hs-button" type="button">地图选起点</button>
+                <button id="worker-pick-destination" class="hs-button" type="button">地图选终点</button>
+                <button id="worker-swap-points" class="hs-button" type="button">交换起终点</button>
+                <button id="worker-route-coverage" class="hs-button" type="button">回到下沙</button>
+              </div>
+              <p class="hs-small hs-muted" id="worker-pick-hint"></p>
+              <div id="worker-map-time-controls" class="worker-citywide-time-controls"><label for="worker-map-time-mode">出发时间</label><div class="hs-actions"><select id="worker-map-time-mode" class="hs-input"><option value="CURRENT">现在出发</option><option value="FORECAST">稍后出发</option></select><select id="worker-map-forecast-time" class="hs-input" aria-label="预报有效时间" hidden></select></div><p id="worker-map-time-status" class="hs-small hs-muted" role="status" aria-live="polite"></p></div>
+              <p id="worker-map-replay-time" class="worker-replay-time" hidden></p>
+              <p class="hs-small hs-muted" id="worker-weather-policy" aria-live="polite"></p>
+              <div class="worker-route-btn-row">
+                <button id="worker-calculate-route" class="hs-button primary worker-route-primary" type="button">规划路线</button>
+                <button id="worker-speak-route" class="hs-button worker-speak-route-btn" type="button" hidden>🔊 语音播报</button>
+              </div>
+              <div id="worker-route-status" class="hs-small hs-muted" aria-live="polite"></div>
+              <div id="worker-route-options" class="worker-route-options"></div>
+              <div id="worker-route-profile" class="worker-route-profile" hidden></div>
+              <div id="worker-route-note" class="hs-notice" hidden></div>
+              <details id="worker-route-details" class="worker-route-details" hidden><summary>定位详情</summary><p id="worker-route-snap" class="hs-muted"></p></details>
+              <div id="worker-along-places" class="worker-along-places" hidden></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="worker-page-reminders" class="hs-page" data-page="reminders" aria-labelledby="worker-reminders-title">
+        <div class="worker-page-heading"><div><h1 id="worker-reminders-title">提醒</h1></div></div>
+        <div id="worker-reminder-list" class="hs-card" aria-live="polite"></div>
+      </section>
+
+      <section id="worker-page-settings" class="hs-page" data-page="settings" aria-labelledby="worker-settings-title">
+        <div class="worker-page-heading"><div><h1 id="worker-settings-title">设置</h1></div></div>
+        <div class="hs-stack">
+          <article class="hs-card worker-setting-group">
+            <h2>显示</h2>
+            <label class="worker-setting-row"><span><strong>户外强光高对比</strong></span><input id="worker-sunlight-mode" type="checkbox"></label>
+            <label class="worker-setting-row"><span><strong>大字显示</strong></span><input id="worker-large-text" type="checkbox"></label>
+            <label class="worker-setting-row"><span><strong>深色模式</strong></span><input id="worker-dark-mode" type="checkbox"></label>
+          </article>
+          <article class="hs-card worker-setting-group">
+            <h2>提醒与位置</h2>
+            <label class="worker-setting-row"><span><strong>提醒语音</strong></span><input id="worker-voice" type="checkbox"></label>
+            <div class="worker-setting-row worker-setting-action"><span><strong>位置权限</strong></span><button id="worker-request-location" class="hs-button" type="button">获取当前位置</button></div>
+          </article>
+          <details class="hs-card worker-setting-group worker-data-details">
+            <summary>数据与更新</summary>
+            <p class="hs-small hs-muted weather-attribution">逐小时预报 · <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+            <div id="worker-data-notes" class="worker-data-notes"></div>
+            <button id="worker-refresh-data" class="hs-button" type="button">刷新天气</button>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <nav class="worker-bottom-nav" aria-label="现场导航">
+      <button type="button" data-nav="home" class="is-active" aria-current="page"><svg class="worker-nav-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg><span>今日</span></button>
+      <button type="button" data-nav="tasks"><svg class="worker-nav-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="4" height="4" rx="1"/><path d="M10 6h11M3 12h4m3 0h11M3 18h4m3 0h11"/></svg><span>任务</span></button>
+      <button type="button" data-nav="map"><svg class="worker-nav-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>地图</span></button>
+      <button type="button" data-nav="settings"><svg class="worker-nav-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12m0-14.14-2.12 2.12m-9.9 9.9-2.12 2.12"/></svg><span>设置</span></button>
+    </nav>
+    <dialog id="worker-guide-dialog" class="worker-guide-dialog" aria-labelledby="worker-guide-title">
+      <div class="worker-guide-head">
+        <h2 id="worker-guide-title">操作指引</h2>
+        <form method="dialog"><button class="worker-guide-close" type="submit" aria-label="关闭指引">✕</button></form>
+      </div>
+      <ol class="worker-guide-steps">
+        <li><span>1</span><div><strong>核对首站</strong><p>主管下发后自动同步，多人模式可按队员筛选。</p></div></li>
+        <li><span>2</span><div><strong>避晒导航</strong><p>点击「查看路线」对比三条帕累托遮阴路线。</p></div></li>
+        <li><span>3</span><div><strong>打卡回传</strong><p>点击「完成本站」自动切下一站并同步调度台。</p></div></li>
+      </ol>
+      <div class="worker-guide-foot">
+        <span class="hs-small hs-muted"><code>Alt+1..4</code> 切页</span>
+        <form method="dialog"><button class="hs-button primary" type="submit">关闭</button></form>
+      </div>
+    </dialog>
+    <dialog id="worker-kb-dialog" class="worker-guide-dialog worker-kb-dialog" aria-labelledby="worker-kb-title">
+      <div class="worker-guide-head">
+        <h2 id="worker-kb-title">沿途驿站与防暑速查</h2>
+        <form method="dialog"><button class="worker-guide-close" type="submit" aria-label="关闭">✕</button></form>
+      </div>
+      <div class="worker-kb-body">
+        <div class="worker-rag-search">
+          <input id="worker-rag-input" class="hs-input" type="search" maxlength="160" placeholder="输入路名或防暑问题，如：4号大街驿站、藿香正气水…">
+          <button id="worker-rag-submit" class="hs-button primary" type="button">查询</button>
+        </div>
+        <div class="worker-rag-pills">
+          <button type="button" class="worker-rag-pill" data-worker-rag-q="当前任务路段附近有哪些城管爱心驿站？有饮水、空调和藿香正气水吗？">附近爱心驿站与药品</button>
+          <button type="button" class="worker-rag-pill" data-worker-rag-q="高温天气户外巡检如何科学补水？出现头晕中暑先兆怎么五步急救？">高温补水与中暑急救</button>
+          <button type="button" class="worker-rag-pill" data-worker-rag-q="4号大街、文溯南路与学林街的树冠遮阴和热暴露画像有什么区别？">路段遮阴特征</button>
+        </div>
+        <div id="worker-rag-result" class="worker-rag-result" aria-live="polite" hidden></div>
+      </div>
+    </dialog>
+    <dialog id="worker-sos-dialog" class="worker-guide-dialog worker-sos-dialog" aria-labelledby="worker-sos-title">
+      <div class="worker-guide-head">
+        <h2 id="worker-sos-title">高温不适上报与申请替班</h2>
+        <form method="dialog"><button class="worker-guide-close" type="submit" aria-label="关闭">✕</button></form>
+      </div>
+      <div class="worker-sos-body">
+        <div id="worker-sos-form-view" class="worker-sos-form">
+          <div class="worker-sos-symptoms" role="radiogroup" aria-label="当前不适症状">
+            <button type="button" class="worker-sos-chip is-selected" data-sos-symptom="头晕乏力（高温不适）">头晕乏力</button>
+            <button type="button" class="worker-sos-chip" data-sos-symptom="大量出汗口渴">大量出汗口渴</button>
+            <button type="button" class="worker-sos-chip" data-sos-symptom="恶心心悸（疑似先兆中暑）">恶心心悸</button>
+          </div>
+          <button id="worker-sos-submit" class="hs-button worker-sos-submit-btn" type="button">立即上报主管并申请替班</button>
+        </div>
+        <div id="worker-sos-result" class="worker-sos-result" aria-live="polite" hidden></div>
+      </div>
+    </dialog>
+    <div id="worker-toast" class="worker-toast" role="status" aria-live="polite" hidden></div>
+  </div>
+  <script src="/vendor/maplibre-gl.js"></script>
+  <script type="module" src="/worker/worker.js?v=desktop-v18"></script>
+</body>
+</html>

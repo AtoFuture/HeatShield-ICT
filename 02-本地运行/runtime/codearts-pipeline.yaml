@@ -1,0 +1,56 @@
+# Huawei Cloud CodeArts Pipeline Definition (T31)
+# Profile: public_baseline_v1 (Strictly isolated from restricted research artifacts)
+version: "2.0"
+name: heatshield-public-baseline-ci-cd
+variables:
+  HUAWEICLOUD_REGION: cn-east-3
+  SWR_ORG: heatshield-team
+  IMAGE_NAME: heatshield-hangzhou-public
+  HEATSHIELD_PROFILE: public_baseline_v1
+
+stages:
+  - name: Release-Guard-And-Preflight
+    jobs:
+      - name: strict-manifest-and-preflight
+        runtime: python3.12
+        steps:
+          - name: Verify Strict Public Release Manifest
+            run: |
+              python -B scripts/e7_release_guard.py --strict-tree
+          - name: Run 10-Point Runtime Preflight Check
+            run: |
+              python -B scripts/preflight_check.py
+          - name: Verify Huawei Cloud Signers & Provisioning Dry-Run
+            run: |
+              python -B scripts/huawei_cloud_provision.py --dry-run
+
+  - name: End-To-End-Regression
+    jobs:
+      - name: asgi-regression-suite
+        runtime: python3.12
+        steps:
+          - name: Run 17-Check Automated Regression Suite
+            run: |
+              python -B scripts/run_regression_suite.py
+
+  - name: SWR-Container-Build
+    jobs:
+      - name: docker-build-and-push-swr
+        steps:
+          - name: Validate Container Build Context & SWR Tag
+            run: |
+              bash scripts/build_and_verify_swr.sh --dry-run
+          - name: Build & Push to Huawei Cloud SWR (Gated)
+            when: "${ENABLE_SWR_PUSH} == 'true'"
+            run: |
+              bash scripts/build_and_verify_swr.sh --push
+
+  - name: ModelArts-Deployment-Smoke
+    jobs:
+      - name: health-and-boundary-probe
+        when: "${ENABLE_MODELARTS_SMOKE} == 'true'"
+        steps:
+          - name: Verify Deployed Health & Scientific Boundary
+            run: |
+              curl -fsS "${MODELARTS_ENDPOINT}/api/health"
+              curl -fsS "${MODELARTS_ENDPOINT}/api/system/cloud-status"

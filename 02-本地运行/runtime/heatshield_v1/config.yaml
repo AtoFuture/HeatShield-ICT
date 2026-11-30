@@ -1,0 +1,276 @@
+# HeatShield Hangzhou v1 — configuration
+#
+# Every weight in the RHES definition and every tunable in routing / scheduling
+# lives here. Nothing in this file is a medical or occupational threshold.
+# RHES is a relative decision-support proxy, not WBGT.
+
+project:
+  name: HeatShield Hangzhou v1
+  study_area_name: 杭州下沙 / Xiasha, Hangzhou
+  crs_analysis: EPSG:32651      # UTM 51N — same CRS as v0 roads, buildings, ECOSTRESS
+  crs_geographic: EPSG:4326
+  local_timezone: Asia/Shanghai # UTC+8. weather_hourly.timestamp is UTC.
+
+weather:
+  provider: era5_land_v0_table
+  data_class: HISTORICAL
+  runtime_state: CACHED
+  live_enabled: true
+  nowcast_enabled: true
+  forecast_enabled: true
+  live:
+    provider: amap_weather_live
+    api_key_env: AMAP_WEATHER_API_KEY
+    city: "330100"
+    location:
+      latitude: 30.31
+      longitude: 120.35
+    timeout_seconds: 5
+    recent_cache_ttl_seconds: 900
+  nowcast:
+    provider: open_meteo_current
+    location:
+      latitude: 30.31
+      longitude: 120.35
+    timezone: Asia/Shanghai
+    timeout_seconds: 6
+    recent_cache_ttl_seconds: 900
+  note: "AMap live observation when configured; ERA5-Land is the explicit historical fallback."
+
+paths:
+  # Relative to the project root (parent of heatshield_v1/).
+  data_processed: runtime_data
+  roads_geojson: runtime_data/roads_segments.geojson
+  buildings_parquet: runtime_data/buildings_heights.parquet
+  lst_table: runtime_data/hdu_road_lst_skin.parquet
+  weather_table: runtime_data/weather_hourly.parquet
+  static_features: runtime_data/hdu_road_static_features.parquet
+  models_dir: models
+  artifacts_dir: artifacts/v1
+  reports_dir: reports/v1
+  figures_dir: figures/v1
+  cache_dir: artifacts/v1/cache
+
+cache:
+  # How many 15-minute RHES fields to keep in memory. One field is a 0.4 MB
+  # dict over 18 622 roads, so 96 (a full day) costs ~38 MB. Do not shrink this
+  # without reading the note in routing.HeatLookup: an undersized cache does not
+  # degrade gracefully, it thrashes, and cost grows ~50x.
+  heat_field_buckets: 96
+
+# ---------------------------------------------------------------- thermal model
+thermal_model:
+  # ECOSTRESS scene filtering
+  min_valid_frac: 0.5        # per-road-per-scene valid pixel fraction
+  min_scene_sigma_c: 0.75    # robust sigma (IQR/1.349) below this -> scene unusable
+  min_scenes_per_road: 2     # a road needs >= this many usable scenes for a target
+  # Spatial block cross-validation
+  block_size_m: 1000         # 1 km x 1 km blocks in EPSG:32651
+  n_folds: 5
+  random_state: 42
+  # Model selection score: 0.45*spearman + 0.35*mae + 0.20*fold_stability
+  selection_weights:
+    spearman: 0.45
+    mae: 0.35
+    stability: 0.20
+
+# ------------------------------------------------------------- RHES composition
+# RHES is a RELATIVE, unitless 0-100 decision-support indicator.
+# It is NOT WBGT, NOT a medical safety index, NOT ground truth.
+rhes:
+  preset: balanced
+  presets:
+    balanced:            # default: street-level morphology & solar shade balanced with macro weather
+      macro_weight: 0.26
+      spatial_weight: 0.28
+      solar_weight: 0.46
+    # Renamed from `heat_safety_first` in v1.1. The name was the one thing no
+    # disclaimer could repair: README §0 lists `heat_safety` as a concept this
+    # project cannot support, and this key shipped in `/api/meta.rhes_presets`.
+    # The weights are unchanged. The old spelling still resolves (see
+    # `RENAMED_PRESETS` in heat_engine.py) so v1 reports and saved requests keep
+    # working; it is an alias, not a second preset.
+    heat_avoidance_first:   # prefer exposure avoidance
+      macro_weight: 0.20
+      spatial_weight: 0.32
+      solar_weight: 0.48
+    efficiency_first:    # prefer the fast, simple signal
+      macro_weight: 0.75
+      spatial_weight: 0.15
+      solar_weight: 0.10
+
+  # Sub-weights of the macro heat score (must sum to 1.0)
+  macro_components:
+    temperature: 0.40
+    humidity: 0.20
+    solar: 0.30
+    wind_cooling: 0.10
+
+  # Weights are renormalised when a component is unavailable (e.g. spatial
+  # modifier missing for a road). Renormalisation is recorded in the response.
+
+# --------------------------------------------------- ML spatial modifier weight
+# `spatial_weight` above is the *design* weight. The effective weight is
+# `spatial_weight * strength_factor`, so a weak model cannot dominate RHES.
+model_strength:
+  strong: {min_spearman: 0.35, factor: 1.00}
+  medium: {min_spearman: 0.20, factor: 0.71}   # 0.25/0.35
+  weak:   {min_spearman: -1.0, factor: 0.29}   # 0.10/0.35
+
+# ------------------------------------------------------------------- shade proxy
+shade:
+  # Building shadow proxy (geometric, NOT observed shadow).
+  corridor_m: 80.0          # examine buildings within this distance of a segment
+  road_buffer_m: 3.0        # road width used when intersecting shadow polygons
+  min_solar_elevation_deg: 3.0   # below this the proxy is not attempted
+  cache_bucket_minutes: 15  # shadow cache granularity
+  # Tree shade potential. tree cover ratio is a 2-D area fraction, NOT shade.
+  tree_shade_scale: 1.0
+  # effective_shade = 1 - (1-building_shadow)*(1-tree_shade)
+
+# ---------------------------------------------------------------------- routing
+routing:
+  walking_speed_ms: 1.3     # uniform; no per-road speed data is fabricated
+  lambda_heat_values: [0.0, 0.25, 0.5, 1.0, 2.0, 5.0]
+  snap_tolerance_m: 60.0    # max distance from a query point to the graph
+  exposure_unit: "rhes_minute"   # exposure = RHES(0-100) x travel minutes
+
+# -------------------------------------------------------------------- scheduler
+scheduler:
+  objectives:
+    alpha_travel: 1.0       # per travel minute
+    beta_exposure: 0.05     # per rhes_minute of exposure
+    gamma_lateness: 2.0     # per minute late
+    delta_uncompleted: 500.0  # per unit of uncompleted priority
+  service_exposure_included: true
+  local_search_iterations: 40
+  # OR-Tools stopping rule, counted in SOLUTIONS FOUND rather than seconds.
+  # This was `time_limit.FromSeconds(2)` - a wall-clock budget, so the same
+  # scenario returned different tours depending on machine load. On the 15-task
+  # demo the drift was about one percentage point, the same size as the effect
+  # the row exists to show, and `/live` (the one endpoint whose purpose is to
+  # prove the precomputed payload is not a recording) disagreed with it on 8
+  # fields. Counting solutions removes the load dependence entirely.
+  # 2000 is a 10x margin over measured convergence: at 6/10/15 tasks the search
+  # returns the same tour the 2s wall clock did from 200 solutions on, and never
+  # improves on it after. Wall time at 15 tasks drops from ~7s to ~0.7s.
+  ortools_solution_limit: 2000
+  # 求解的墙钟上限（秒）。这是**安全网，不是停止规则**：真正的停止规则按工作量
+  # 计（local_search_iterations 趟、ortools_solution_limit 个解），所以同样的输入
+  # 给出同样的序列。设成墙钟会让这个性质消失——这也正是上面那段注释把 OR-Tools
+  # 的时间预算换成解数量预算的原因。
+  #
+  # 因此这个上限设在本机实测最坏情况的**两倍以上**，正常演示永远不会触发：
+  #   6 任务   实测   0.5 s  → 预算  60 s（120 倍余量）
+  #   10 任务  实测  32 s    → 预算 150 s（4.7 倍）
+  #   15 任务  实测 134 s    → 预算 300 s（2.2 倍）
+  #
+  # 键是「任务数 >= 键」的下界，所以三档覆盖 6 / 10 / 15 三个演示规模，
+  # 也覆盖它们之间任何自建的任务集。倍数是刻意留出来的：实测值来自一台空闲
+  # 机器，而演示现场可能是台开着浏览器的笔记本，而截断一个真实求解比多等两分钟
+  # 更糟——前者会给出一个看起来正常、实际没跑完的答案。
+  #
+  # 触发时结果里 `timed_out: true`，并且 `optimality_note` 会写明搜索被截断，
+  # 不会把一个未跑完的搜索当作跑完的返回。
+  solve_timeout_seconds:
+    default: 60
+    by_task_count:
+      9: 150           # 10 任务规模
+      13: 300          # 15 任务压力测试规模
+  # schedule_v2 covers four comparison methods in one request. This is an
+  # overall wall-clock budget, not four independent browser waits; an
+  # incomplete response is returned explicitly when it expires.
+  schedule_v2_overall_budget_seconds:
+    default: 120
+    by_task_count:
+      9: 300
+      13: 600
+  rest_policy:
+    enabled: false               # optional; off unless rest_points.geojson exists
+    rest_points_path: null       # set to a geojson path to enable real rest points
+    simulated_cooling_points: true   # SIMULATED candidates, clearly labelled
+    n_simulated_points: 25
+    max_continuous_exposure: null    # EXPERIMENTAL constraint, not a medical limit
+
+# ------------------------------------------------------------------------ API
+api:
+  host: 127.0.0.1
+  port: 8000
+  # heatmap responses carry only the fields the map needs
+  heatmap_fields: [road_id, rhes, confidence, macro_heat, spatial_modifier, shade]
+
+# ------------------------------------------- v1.1 competition-demo pass
+# Nothing here changes the v1 model, the RHES definition or the v0 pipeline.
+# It only points the v1.1 modules at their own output directories and records
+# which demo artefacts have been precomputed.
+v1_1:
+  artifacts_dir: artifacts/v1_1
+  reports_dir: reports/v1_1
+  figures_dir: figures/v1_1
+  demo_routes_dir: demo/routes
+  demo_tasks_dir: demo/tasks
+
+  # DEMO MODE: the four demo payloads are computed by the real algorithms ahead
+  # of time and read back from disk. It is a *cache*, not a script — every number
+  # in it was produced by the same solver a live request would call. Turning this
+  # off makes the API compute everything on demand.
+  demo_mode: true
+  # NOTE: there is no `best_route` key here on purpose. "Which case is the best
+  # route" is ranked at request time from the cases' own headlines
+  # (`app/backend/demo_api.py::manifest`), so the answer cannot go stale when a
+  # case is regenerated. A hardcoded `best_route: demo/routes/case_a.json` used
+  # to sit on this line and named the *second* best case; nothing read it, which
+  # is exactly why it survived.
+  demo_assets:
+    routes: [demo/routes/case_a.json, demo/routes/case_b.json, demo/routes/case_c.json]
+    tasks_6: demo/tasks/tasks_6.json
+    tasks_10: demo/tasks/tasks_10.json
+    tasks_15: demo/tasks/tasks_15.json
+
+  # Route demo search (scripts/v1_1/find_demo_routes.py)
+  route_search:
+    n_samples: 600            # sampled origin/destination pairs
+    min_od_m: 500.0           # spec: OD separation >= 500 m
+    max_od_m: 3000.0          # spec: OD separation <= 3000 m
+    mean_rhes_ceiling: 85.0   # reject pairs whose shortest path is already cool
+    demo_score_time_penalty: 0.7   # demo_score = exposure_reduction_pct
+                                   #              - penalty * max(time_change_pct, 0)
+    max_time_change_pct: 25.0      # a case above this is not a usable demo
+    # The departure hour every candidate is scored at. Pre-registered so the
+    # search cannot pick the hour that flatters a case; the front end's slider
+    # explores the rest of the day live.
+    demo_departure_utc: "2026-07-20T06:00:00"   # 14:00 Asia/Shanghai
+    # lambdas used for the SEARCH (dense) and the three DISPLAYED routes. The
+    # displayed three are fixed for every case, so a case cannot be shown at a
+    # lambda chosen to suit it.
+    search_lambdas: [0.0, 0.25, 0.5, 1.0, 2.0, 5.0]
+    display:
+      shortest: 0.0
+      balanced: 1.0
+      exposure_first: 5.0
+    # Pre-registered case definitions (see demo_routes.select_cases)
+    case_a_max_time_change_pct: 5.0    # "balanced": a small time cost
+    case_c_min_time_change_pct: 5.0    # "tradeoff": a visible time cost
+  # Task-set search (scripts/v1_1/find_demo_task_sets.py)
+  task_search:
+    n_candidates: 400
+    min_pair_m: 800.0         # tasks must be spatially spread out
+    # A district crew works a district. Without a zone the sampler spreads tasks
+    # across the whole study area: measured on the first version, a 6-task set
+    # whose optimal tour was 50 km, i.e. a 12.8-hour day for 2 hours of work and
+    # 346-585 minutes of lateness. Lateness outranks travel in the objective, so
+    # all four methods collapse into "minimise lateness" and stop being
+    # comparable. The zone makes compactness part of the sampling frame instead
+    # of a filter applied to the results.
+    zone_radius_m: 1500.0
+    rh: [0.25, 0.45, 0.70]    # RHES quantiles the set must span: low/mid/high
+  # Scheduling comparisons. These names must be the ones `Solver.solve`
+  # dispatches on: "distance_optimized" and "heatshield_exposure_first" were
+  # here and are not methods - `solve` fell through to its heat-aware branch at
+  # the default lambda, so `distance_optimized` silently *was*
+  # `heatshield_balanced` under a second name, and the live/cached diff in
+  # `demo_api.live_task_set` intersected the two method sets and compared two
+  # methods while reporting agreement on four. `solve` now raises on an unknown
+  # name so this cannot recur quietly.
+  schedule_methods: [nearest_neighbour, tsp_distance, heatshield_balanced,
+                     heatshield_exposure]

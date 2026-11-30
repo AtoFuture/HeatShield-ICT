@@ -1,0 +1,540 @@
+{
+  "schema": "heatshield.e7.compact-delivery-results.v1",
+  "created_at_utc": "2026-11-05T15:46:49.750117+00:00",
+  "derivation": "Existing JSON only; no experiments, optimization, heat-field recomputation or model calls were performed.",
+  "evaluation_profile": "local_model_v1",
+  "not_evaluated_profile": "public_baseline_v1",
+  "profile_boundary": "These are frozen local research-model historical replay results. They do not evaluate the separately built untrained public baseline, current forecasts, health effects or independent spatial generalization.",
+  "cases": [
+    "2026-07-27-0900",
+    "2026-07-27-1200",
+    "2026-07-28-0900",
+    "2026-07-28-1200"
+  ],
+  "pairs": 8,
+  "jobs_already_recorded": 16,
+  "methods": {
+    "optimizer_heat_off": {
+      "pairs": 4,
+      "old": {
+        "time_totals_minutes": {
+          "moving_minutes": 489.7081298102927,
+          "waiting_minutes": 3.9324873,
+          "service_minutes": 480.0,
+          "elapsed_minutes": 973.6406170666667
+        },
+        "compute_seconds": {
+          "n": 4,
+          "min": 2.5830422000726685,
+          "median": 2.856268599978648,
+          "p90": 4.429545730003156,
+          "max": 5.06410960003268,
+          "sum": 13.359689000062644
+        },
+        "corrected_total_exposure": 58793.03622865417
+      },
+      "new": {
+        "time_totals_minutes": {
+          "moving_minutes": 489.7081298102927,
+          "waiting_minutes": 3.9324873,
+          "service_minutes": 480.0,
+          "elapsed_minutes": 973.6406170666667
+        },
+        "compute_seconds": {
+          "n": 4,
+          "min": 2.5332837000023574,
+          "median": 2.713250050030183,
+          "p90": 2.8512330099823884,
+          "max": 2.8979586999630556,
+          "sum": 10.857742500025779
+        },
+        "corrected_total_exposure": 58793.03622865417
+      },
+      "compute_new_minus_old_seconds": {
+        "n": 4,
+        "min": -2.3798158999998122,
+        "median": -0.12822439998853952,
+        "p90": 0.07909518993692476,
+        "max": 0.1343181999400258,
+        "sum": -2.5019465000368655
+      },
+      "compute_new_vs_old_change_pct": {
+        "n": 4,
+        "min": -46.99376767012418,
+        "median": -4.467712408865237,
+        "p90": 2.8242277507864912,
+        "max": 4.8601907498065255
+      },
+      "all_time_accounting_deltas_zero": true,
+      "policy_exposure_new_minus_old": 0.0
+    },
+    "optimizer_heat_on": {
+      "pairs": 4,
+      "old": {
+        "time_totals_minutes": {
+          "moving_minutes": 491.2172225295408,
+          "waiting_minutes": 3.7122216,
+          "service_minutes": 480.0,
+          "elapsed_minutes": 974.9294440833334
+        },
+        "compute_seconds": {
+          "n": 4,
+          "min": 3.987574000027962,
+          "median": 4.058527300017886,
+          "p90": 4.254173110064585,
+          "max": 4.313443300081417,
+          "sum": 16.41807190014515
+        },
+        "corrected_total_exposure": 58594.171297009365
+      },
+      "new": {
+        "time_totals_minutes": {
+          "moving_minutes": 491.2172225295408,
+          "waiting_minutes": 3.7122216,
+          "service_minutes": 480.0,
+          "elapsed_minutes": 974.9294440833334
+        },
+        "compute_seconds": {
+          "n": 4,
+          "min": 3.9835223000263795,
+          "median": 4.091179300041404,
+          "p90": 4.539833570038899,
+          "max": 4.7027168000349775,
+          "sum": 16.868597700144164
+        },
+        "corrected_total_exposure": 58594.171297009365
+      },
+      "compute_new_minus_old_seconds": {
+        "n": 4,
+        "min": -0.1323536999989301,
+        "median": 0.09680300002219155,
+        "p90": 0.32415105997351934,
+        "max": 0.38927349995356053,
+        "sum": 0.45052579999901354
+      },
+      "compute_new_vs_old_change_pct": {
+        "n": 4,
+        "min": -3.2156872558385174,
+        "median": 2.4267037057070784,
+        "p90": 7.612775270973574,
+        "max": 9.024657863155717
+      },
+      "all_time_accounting_deltas_zero": true,
+      "policy_exposure_new_minus_old": 0.0
+    }
+  },
+  "overall_time_totals_minutes": {
+    "old": {
+      "moving_minutes": 980.9253523398335,
+      "waiting_minutes": 7.6447088999999995,
+      "service_minutes": 960.0,
+      "elapsed_minutes": 1948.5700611500001
+    },
+    "new": {
+      "moving_minutes": 980.9253523398335,
+      "waiting_minutes": 7.6447088999999995,
+      "service_minutes": 960.0,
+      "elapsed_minutes": 1948.5700611500001
+    }
+  },
+  "compute_all_pairs": {
+    "new_minus_old_seconds": {
+      "n": 8,
+      "min": -2.3798158999998122,
+      "median": -0.014175600023008883,
+      "p90": 0.23732114000013094,
+      "max": 0.38927349995356053,
+      "sum": -2.051420700037852
+    },
+    "new_vs_old_change_pct": {
+      "n": 8,
+      "min": -46.99376767012418,
+      "median": -0.6956638623640043,
+      "p90": 6.109530883811282,
+      "max": 9.024657863155717
+    },
+    "limitation": "Four cases per method, one paired run. Wall-clock variation and run ordering are not a controlled performance benchmark; no general speedup or regression claim."
+  },
+  "crossing_accounting": {
+    "counting_unit": "Traversed edges per saved schedule, not unique network edges. Old/new paths are identical, so each pair is counted once.",
+    "compared_schedule_instances": 8,
+    "crossing_edge_traversals_per_schedule": {
+      "n": 8,
+      "min": 7.0,
+      "median": 7.0,
+      "p90": 7.0,
+      "max": 7.0,
+      "sum": 56.0
+    },
+    "total_edge_traversals_per_schedule": {
+      "n": 8,
+      "min": 153.0,
+      "median": 162.5,
+      "p90": 172.0,
+      "max": 172.0,
+      "sum": 1300.0
+    },
+    "integral_minus_entry_priced_exposure_per_schedule": {
+      "n": 8,
+      "min": -0.3957533466091263,
+      "median": 0.3984163656787132,
+      "p90": 0.968145460459891,
+      "max": 1.6772770034931455,
+      "sum": 3.0016771013542893
+    },
+    "integral_vs_entry_priced_change_pct_per_schedule": {
+      "n": 8,
+      "min": -0.0025994536460217763,
+      "median": 0.002763200474949013,
+      "p90": 0.006648397899142039,
+      "max": 0.011530942693636472
+    },
+    "per_individual_crossing_edge_error_distribution_available": false,
+    "error_scope": "Signed error above is the whole-schedule exposure correction attributable to crossed buckets; no per-edge error distribution was stored."
+  },
+  "tight_window_certificate": {
+    "maximum_on_time_tasks": 2,
+    "denominator_tasks": 6,
+    "assumptions": [
+      "One worker, fixed depot, departure 12:00, every service starts at or after 12:00.",
+      "Six nonpreemptive 20-minute tasks, common finish deadline 13:30.",
+      "Existing bidirectional graph, uniform walking speed 1.3m/s, no return to depot.",
+      "This is a synthetic scheduling/graph certificate, not field access verification."
+    ],
+    "minimum_three_task_finish_minutes": 104.66927108568257,
+    "two_task_witness": {
+      "tasks": 2,
+      "minimum_travel_minutes": 25.129750886915815,
+      "minimum_finish_after_departure_minutes": 65.12975088691582,
+      "minimizing_order": [
+        "T02",
+        "T03"
+      ],
+      "fits_90_minutes": true
+    },
+    "dijkstra_sources": 7,
+    "dp_states": 192,
+    "dp_transitions": 480,
+    "service_only_required_minutes": 120,
+    "window_minutes": 90,
+    "interpretation": "Exactly two on-time tasks in this fixed single-worker synthetic graph/window model; not a global scheduling, real-world access, public-baseline validation or heat-model optimality claim."
+  },
+  "per_pair": [
+    {
+      "case_id": "2026-07-27-0900",
+      "method": "optimizer_heat_off",
+      "old": {
+        "moving_minutes": 128.21304405023315,
+        "waiting_minutes": 1.96624365,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 250.17928768333334,
+        "compute_seconds": 5.06410960003268,
+        "corrected_total_exposure": 15224.086022460022,
+        "entry_priced_total_exposure": 15224.481775806631,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 172
+      },
+      "new": {
+        "moving_minutes": 128.21304405023315,
+        "waiting_minutes": 1.96624365,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 250.17928768333334,
+        "compute_seconds": 2.6842937000328675,
+        "corrected_total_exposure": 15224.086022460022,
+        "entry_priced_total_exposure": 15224.481775806631,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 172
+      },
+      "compute_new_minus_old_seconds": -2.3798158999998122,
+      "compute_new_vs_old_change_pct": -46.99376767012418,
+      "integral_minus_entry_priced_exposure": -0.3957533466091263,
+      "integral_vs_entry_priced_change_pct": -0.0025994536460217763,
+      "policy_exposure_new_minus_old": 0.0,
+      "time_accounting_new_minus_old": {
+        "moving_minutes": 0.0,
+        "waiting_minutes": 0.0,
+        "service_minutes": 0.0,
+        "elapsed_minutes": 0.0
+      }
+    },
+    {
+      "case_id": "2026-07-27-0900",
+      "method": "optimizer_heat_on",
+      "old": {
+        "moving_minutes": 128.34260416238828,
+        "waiting_minutes": 1.8561108,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 250.19871495,
+        "compute_seconds": 4.11587600002531,
+        "corrected_total_exposure": 15189.322911148576,
+        "entry_priced_total_exposure": 15188.724328586803,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 172
+      },
+      "new": {
+        "moving_minutes": 128.34260416238828,
+        "waiting_minutes": 1.8561108,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 250.19871495,
+        "compute_seconds": 3.9835223000263795,
+        "corrected_total_exposure": 15189.322911148576,
+        "entry_priced_total_exposure": 15188.724328586803,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 172
+      },
+      "compute_new_minus_old_seconds": -0.1323536999989301,
+      "compute_new_vs_old_change_pct": -3.2156872558385174,
+      "integral_minus_entry_priced_exposure": 0.5985825617735827,
+      "integral_vs_entry_priced_change_pct": 0.00394096665937235,
+      "policy_exposure_new_minus_old": 0.0,
+      "time_accounting_new_minus_old": {
+        "moving_minutes": 0.0,
+        "waiting_minutes": 0.0,
+        "service_minutes": 0.0,
+        "elapsed_minutes": 0.0
+      }
+    },
+    {
+      "case_id": "2026-07-27-1200",
+      "method": "optimizer_heat_off",
+      "old": {
+        "moving_minutes": 116.6410208549132,
+        "waiting_minutes": 0.0,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 236.64102085000002,
+        "compute_seconds": 2.9488966999342665,
+        "corrected_total_exposure": 14486.30796734614,
+        "entry_priced_total_exposure": 14486.471177655552,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 153
+      },
+      "new": {
+        "moving_minutes": 116.6410208549132,
+        "waiting_minutes": 0.0,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 236.64102085000002,
+        "compute_seconds": 2.7422064000274986,
+        "corrected_total_exposure": 14486.30796734614,
+        "entry_priced_total_exposure": 14486.471177655552,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 153
+      },
+      "compute_new_minus_old_seconds": -0.2066902999067679,
+      "compute_new_vs_old_change_pct": -7.009072237470216,
+      "integral_minus_entry_priced_exposure": -0.16321030941253412,
+      "integral_vs_entry_priced_change_pct": -0.0011266395204946496,
+      "policy_exposure_new_minus_old": 0.0,
+      "time_accounting_new_minus_old": {
+        "moving_minutes": 0.0,
+        "waiting_minutes": 0.0,
+        "service_minutes": 0.0,
+        "elapsed_minutes": 0.0
+      }
+    },
+    {
+      "case_id": "2026-07-27-1200",
+      "method": "optimizer_heat_on",
+      "old": {
+        "moving_minutes": 116.66044811788748,
+        "waiting_minutes": 0.0,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 236.6604481,
+        "compute_seconds": 3.987574000027962,
+        "corrected_total_exposure": 14483.551341094899,
+        "entry_priced_total_exposure": 14483.727624576164,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 153
+      },
+      "new": {
+        "moving_minutes": 116.66044811788748,
+        "waiting_minutes": 0.0,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 236.6604481,
+        "compute_seconds": 4.159772700048052,
+        "corrected_total_exposure": 14483.551341094899,
+        "entry_priced_total_exposure": 14483.727624576164,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 153
+      },
+      "compute_new_minus_old_seconds": 0.17219870002008975,
+      "compute_new_vs_old_change_pct": 4.318382555881906,
+      "integral_minus_entry_priced_exposure": -0.1762834812652727,
+      "integral_vs_entry_priced_change_pct": -0.0012171140319302384,
+      "policy_exposure_new_minus_old": 0.0,
+      "time_accounting_new_minus_old": {
+        "moving_minutes": 0.0,
+        "waiting_minutes": 0.0,
+        "service_minutes": 0.0,
+        "elapsed_minutes": 0.0
+      }
+    },
+    {
+      "case_id": "2026-07-28-0900",
+      "method": "optimizer_heat_off",
+      "old": {
+        "moving_minutes": 128.21304405023315,
+        "waiting_minutes": 1.96624365,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 250.17928768333334,
+        "compute_seconds": 2.5830422000726685,
+        "corrected_total_exposure": 14580.331197134572,
+        "entry_priced_total_exposure": 14579.666965192555,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 172
+      },
+      "new": {
+        "moving_minutes": 128.21304405023315,
+        "waiting_minutes": 1.96624365,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 250.17928768333334,
+        "compute_seconds": 2.5332837000023574,
+        "corrected_total_exposure": 14580.331197134572,
+        "entry_priced_total_exposure": 14579.666965192555,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 172
+      },
+      "compute_new_minus_old_seconds": -0.04975850007031113,
+      "compute_new_vs_old_change_pct": -1.92635258026026,
+      "integral_minus_entry_priced_exposure": 0.6642319420170679,
+      "integral_vs_entry_priced_change_pct": 0.00455587870150157,
+      "policy_exposure_new_minus_old": 0.0,
+      "time_accounting_new_minus_old": {
+        "moving_minutes": 0.0,
+        "waiting_minutes": 0.0,
+        "service_minutes": 0.0,
+        "elapsed_minutes": 0.0
+      }
+    },
+    {
+      "case_id": "2026-07-28-0900",
+      "method": "optimizer_heat_on",
+      "old": {
+        "moving_minutes": 128.34260416238828,
+        "waiting_minutes": 1.8561108,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 250.19871495,
+        "compute_seconds": 4.001178600010462,
+        "corrected_total_exposure": 14547.556552067244,
+        "entry_priced_total_exposure": 14545.879275063751,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 172
+      },
+      "new": {
+        "moving_minutes": 128.34260416238828,
+        "waiting_minutes": 1.8561108,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 250.19871495,
+        "compute_seconds": 4.0225859000347555,
+        "corrected_total_exposure": 14547.556552067244,
+        "entry_priced_total_exposure": 14545.879275063751,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 172
+      },
+      "compute_new_minus_old_seconds": 0.021407300024293363,
+      "compute_new_vs_old_change_pct": 0.5350248555322512,
+      "integral_minus_entry_priced_exposure": 1.6772770034931455,
+      "integral_vs_entry_priced_change_pct": 0.011530942693636472,
+      "policy_exposure_new_minus_old": 0.0,
+      "time_accounting_new_minus_old": {
+        "moving_minutes": 0.0,
+        "waiting_minutes": 0.0,
+        "service_minutes": 0.0,
+        "elapsed_minutes": 0.0
+      }
+    },
+    {
+      "case_id": "2026-07-28-1200",
+      "method": "optimizer_heat_off",
+      "old": {
+        "moving_minutes": 116.6410208549132,
+        "waiting_minutes": 0.0,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 236.64102085000002,
+        "compute_seconds": 2.7636405000230297,
+        "corrected_total_exposure": 14502.311041713438,
+        "entry_priced_total_exposure": 14502.028367561543,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 153
+      },
+      "new": {
+        "moving_minutes": 116.6410208549132,
+        "waiting_minutes": 0.0,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 236.64102085000002,
+        "compute_seconds": 2.8979586999630556,
+        "corrected_total_exposure": 14502.311041713438,
+        "entry_priced_total_exposure": 14502.028367561543,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 153
+      },
+      "compute_new_minus_old_seconds": 0.1343181999400258,
+      "compute_new_vs_old_change_pct": 4.8601907498065255,
+      "integral_minus_entry_priced_exposure": 0.28267415189475287,
+      "integral_vs_entry_priced_change_pct": 0.0019492042404705584,
+      "policy_exposure_new_minus_old": 0.0,
+      "time_accounting_new_minus_old": {
+        "moving_minutes": 0.0,
+        "waiting_minutes": 0.0,
+        "service_minutes": 0.0,
+        "elapsed_minutes": 0.0
+      }
+    },
+    {
+      "case_id": "2026-07-28-1200",
+      "method": "optimizer_heat_on",
+      "old": {
+        "moving_minutes": 117.8715660868767,
+        "waiting_minutes": 0.0,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 237.87156608333333,
+        "compute_seconds": 4.313443300081417,
+        "corrected_total_exposure": 14373.740492698642,
+        "entry_priced_total_exposure": 14373.22633411918,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 153
+      },
+      "new": {
+        "moving_minutes": 117.8715660868767,
+        "waiting_minutes": 0.0,
+        "service_minutes": 120.0,
+        "elapsed_minutes": 237.87156608333333,
+        "compute_seconds": 4.7027168000349775,
+        "corrected_total_exposure": 14373.740492698642,
+        "entry_priced_total_exposure": 14373.22633411918,
+        "crossing_edge_traversals": 7,
+        "total_edge_traversals": 153
+      },
+      "compute_new_minus_old_seconds": 0.38927349995356053,
+      "compute_new_vs_old_change_pct": 9.024657863155717,
+      "integral_minus_entry_priced_exposure": 0.5141585794626735,
+      "integral_vs_entry_priced_change_pct": 0.0035771967094274677,
+      "policy_exposure_new_minus_old": 0.0,
+      "time_accounting_new_minus_old": {
+        "moving_minutes": 0.0,
+        "waiting_minutes": 0.0,
+        "service_minutes": 0.0,
+        "elapsed_minutes": 0.0
+      }
+    }
+  ],
+  "source_sha256": {
+    "evidence/e7_20261105/algorithm/results.json": "2a697268f47ca3d63b2cf9fb52483b5c48c88f8756a604540d66d696b059f34b",
+    "evidence/e7_20261105/algorithm/tight_window_certificate.json": "4f5334e13cb1e21e12f49647f8959206e302cb63c193e6c41a74cbb9c88c8cee",
+    "evidence/e7_20261105/algorithm/2026-07-27-0900-optimizer_heat_off-old-route.json": "8fe4d6d07038edae9ced830a0e51b3d0ee1127f4c23213099ae903e1a111ef95",
+    "evidence/e7_20261105/algorithm/2026-07-27-0900-optimizer_heat_off-new-route.json": "930df4ce74ac227224cffcab66b4ed1daa6481b3b87b7bd139333ca340d34e17",
+    "evidence/e7_20261105/algorithm/2026-07-27-0900-optimizer_heat_on-old-route.json": "6a31b74c7dfad4816bb9a438d55267abc9fa68196c608f7b98a1817003024d8d",
+    "evidence/e7_20261105/algorithm/2026-07-27-0900-optimizer_heat_on-new-route.json": "3c88e6d10cfe1b20adef8b2635479bfe8a2892d8a13984995e8b5b9d7a6bb19a",
+    "evidence/e7_20261105/algorithm/2026-07-27-1200-optimizer_heat_off-old-route.json": "ff9fab4403fe5da35cc86484d61f7236d8977e68d01c81e384d34934ae1e0164",
+    "evidence/e7_20261105/algorithm/2026-07-27-1200-optimizer_heat_off-new-route.json": "88a300f393fa02d2b09cd42085ed75e105e142c2cda1024a6a276708a1323d0c",
+    "evidence/e7_20261105/algorithm/2026-07-27-1200-optimizer_heat_on-old-route.json": "545ca46367d929ce9ac35935be1542510e9c9da5601765b77b9fd80da2d9c32c",
+    "evidence/e7_20261105/algorithm/2026-07-27-1200-optimizer_heat_on-new-route.json": "18a416736088ecf779e64aa85f031d81337dabce1e351265ac59ddc233b93c00",
+    "evidence/e7_20261105/algorithm/2026-07-28-0900-optimizer_heat_off-old-route.json": "f5ba80329cd75c3d8aad3801b8a746147c39bb4559f843d5cfe9c60caf303787",
+    "evidence/e7_20261105/algorithm/2026-07-28-0900-optimizer_heat_off-new-route.json": "6f0ba6a6cfec02e64c926ca79dc41a79a24f2d22ecebdc02f4dd3d858e2fd14c",
+    "evidence/e7_20261105/algorithm/2026-07-28-0900-optimizer_heat_on-old-route.json": "945534bd860e5c3ca4c4080930f0405bfefc2d4d04e357b58d871cc73b773488",
+    "evidence/e7_20261105/algorithm/2026-07-28-0900-optimizer_heat_on-new-route.json": "4b8569cd452fbc767d86e8051f2c1d651347aed2b608c5155b6cf5479170662b",
+    "evidence/e7_20261105/algorithm/2026-07-28-1200-optimizer_heat_off-old-route.json": "b2b77759d2d6d013e1bd7c4b56d3455217a5d147d6613ab0f0b0ef9acaeb0572",
+    "evidence/e7_20261105/algorithm/2026-07-28-1200-optimizer_heat_off-new-route.json": "6bd3e0d574f699e242b5f3eb847fe3f5ccfcbbfff9ad54e6bf50dab2fe793e65",
+    "evidence/e7_20261105/algorithm/2026-07-28-1200-optimizer_heat_on-old-route.json": "219d03d25607881fb409262111b48f84c72e7c7a57a6868ccea9bf0f03339f72",
+    "evidence/e7_20261105/algorithm/2026-07-28-1200-optimizer_heat_on-new-route.json": "d9ee8e5de01a0deaa28dfac98bbc645638ebad16d114b6016a5f4f78d7ba41ad"
+  }
+}

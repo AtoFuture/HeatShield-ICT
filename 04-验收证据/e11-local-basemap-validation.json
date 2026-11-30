@@ -1,0 +1,82 @@
+{
+  "roles": [
+    {
+      "role": "supervisor",
+      "viewport": [
+        1440,
+        980
+      ],
+      "roads": 357,
+      "majorRoads": 191,
+      "streetLabels": [
+        "钱塘快速路",
+        "之江东路",
+        "2号大街",
+        "11号大街",
+        "6号大街",
+        "23号大街",
+        "12号大街",
+        "15号大街",
+        "27号大街",
+        "21号大街"
+      ],
+      "credits": [
+        "OpenStreetMap contributors",
+        "Overture Maps Foundation",
+        "TomTom"
+      ],
+      "noticeHidden": true,
+      "zoom": 13.5,
+      "labelInput": [
+        1944,
+        true
+      ],
+      "namedRoads": 1754,
+      "blockedTiles": 25,
+      "zoomInteraction": "passed",
+      "errors": []
+    },
+    {
+      "role": "worker",
+      "viewport": [
+        390,
+        844
+      ],
+      "roads": 501,
+      "majorRoads": 239,
+      "streetLabels": [
+        "钱塘快速路",
+        "之江东路",
+        "2号大街",
+        "6号大街",
+        "23号大街",
+        "12号大街"
+      ],
+      "credits": [
+        "OpenStreetMap contributors",
+        "Overture Maps Foundation",
+        "TomTom"
+      ],
+      "noticeHidden": true,
+      "zoom": 13.090264381105136,
+      "labelInput": [
+        934,
+        true
+      ],
+      "namedRoads": 839,
+      "blockedTiles": 20,
+      "zoomInteraction": "passed",
+      "errors": []
+    }
+  ],
+  "fallbackChecks": [
+    {
+      "mode": "raster-fixture",
+      "passed": true
+    },
+    {
+      "mode": "all-sources-unavailable",
+      "passed": true
+    }
+  ]
+}
