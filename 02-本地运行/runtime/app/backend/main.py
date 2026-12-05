@@ -59,6 +59,7 @@ from heatshield_v1.forecast_planning import (  # noqa: E402
 from heatshield_v1.huawei_cloud import cloud_status_payload  # noqa: E402
 from heatshield_v1.heat_engine import (  # noqa: E402
     DISCLAIMER, RENAMED_PRESETS, HeatEngine)
+from heatshield_v1.route_cache import RedisRouteCache  # noqa: E402
 from heatshield_v1.routing import HeatLookup, RoadGraph, pareto_routes, route  # noqa: E402
 from heatshield_v1.temporal import (  # noqa: E402
     TemporalContextError, TemporalHeatLookup, build_temporal_context)
@@ -84,6 +85,8 @@ from heatshield_v1.integrated_planning import (  # noqa: E402
     local_start_utc,
     recommend_route_stations,
 )
+
+_ROUTE_CACHE = RedisRouteCache(ROOT / "release_manifest.json")
 
 app = FastAPI(title="HeatShield Hangzhou v1", version="1.0.0",
               description=("Relative Heat Exposure Score (RHES) demo API. "
@@ -479,6 +482,7 @@ def health():
         # misses on nearly every lookup rather than degrading gently. Exposed so
         # a slow /api/schedule can be diagnosed without re-instrumenting.
         "heat_cache": s["heat"].cache_stats() if "heat" in s else None,
+        "route_options_cache": _ROUTE_CACHE.stats(),
     })
 
 
@@ -1543,16 +1547,37 @@ def api_route_options(req: RouteOptionsReq):
         departure, require_forecast=req.mode == "FORECAST")
     origin = tuple(req.origin)
     dest = tuple(req.dest)
+    cache_key = None
+    routes = None
+    if _ROUTE_CACHE.enabled and (req.departure_utc or req.departure):
+        cache_key = _ROUTE_CACHE.key(context.environment_snapshot_id, origin, dest)
+        routes = _ROUTE_CACHE.get(cache_key)
+    if routes is None:
+        routes = _calculate_route_options(s, context, heat, environment, origin, dest, departure)
+        if cache_key is not None:
+            _ROUTE_CACHE.put(cache_key, _finite(routes))
+    return _ok({
+        "departure_utc": departure.isoformat(),
+        **routes,
+        "environment": environment,
+        "temporal_context": context.metadata_dict(),
+        "heat_basis": context.heat_basis,
+        "environment_sources": context.metadata_dict().get("source_summary", []),
+    })
+
+
+def _calculate_route_options(s, context, heat, environment, origin, dest, departure):
     src, d_src, dst, d_dst = _snap_route_points(s["graph"], origin, dest)
     outputs = {}
-    raw_results = {}
+    low_heat_edges = []
     for key, lam in (("fastest", 0.0), ("balanced", 1.0), ("low_heat", 5.0)):
         result = _run_temporal_route(
             s["graph"], heat, src, dst, departure, lambda_heat=lam)
         if not result.get("found"):
             raise HTTPException(status_code=422, detail=result.get("message", "no route"))
         _refuse_same_node(result)
-        raw_results[key] = result
+        if key == "low_heat":
+            low_heat_edges = result.get("edge_index") or []
         enriched = _attach_formal_route_geometry(
             s["graph"], _temporal_route_payload(
                 result, context=context, environment=environment,
@@ -1560,17 +1585,9 @@ def api_route_options(req: RouteOptionsReq):
         enriched["thermal_profile"] = _build_thermal_profile(result)
         outputs[key] = enriched
     shade_highlights = s["graph"].corridor_shade_highlights(
-        (raw_results.get("low_heat") or {}).get("edge_index") or [], top_k=4
+        low_heat_edges, top_k=4
     )
-    return _ok({
-        "departure_utc": departure.isoformat(),
-        **outputs,
-        "shade_highlights": shade_highlights,
-        "environment": environment,
-        "temporal_context": context.metadata_dict(),
-        "heat_basis": context.heat_basis,
-        "environment_sources": context.metadata_dict().get("source_summary", []),
-    })
+    return {**outputs, "shade_highlights": shade_highlights}
 
 
 def _refuse_same_node(r: dict) -> None:

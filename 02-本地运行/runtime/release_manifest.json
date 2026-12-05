@@ -1,7 +1,7 @@
 {
   "schema": "heatshield.public-release-inputs.v1",
   "profile": "public_baseline_v1",
-  "tree_sha256": "2fa8ad9b1081d82d87df980353075ef6e10374c16501363f75a721b05cde14de",
+  "tree_sha256": "a1cd79db736166e946868f69cd6be03452b6442d1b36dee9d6b928e46e217f1c",
   "files": [
     {
       "path": ".codeartsdoer/skills/huawei-cloud-provision/SKILL.md",
@@ -35,8 +35,8 @@
     },
     {
       "path": "app/backend/main.py",
-      "bytes": 206399,
-      "sha256": "1d1afec2308f377293852aa363cdafe7de9b1e3fa6933f376d4c83a747cd332a"
+      "bytes": 207167,
+      "sha256": "e53d836d43658d9ac30d02e8e997f6655971f68177b923864d7d84c2f9d7a129"
     },
     {
       "path": "app/frontend/app.js",
@@ -454,6 +454,11 @@
       "sha256": "208d1a8d71f7a2fefb390f48043f92429993b4b27acc92ca7851bc576546943a"
     },
     {
+      "path": "heatshield_v1/route_cache.py",
+      "bytes": 3716,
+      "sha256": "0ce6996ba16b79fe6bc3cb1318f6b69dd91dff6b688ac053326d6a19dfb9ddb7"
+    },
+    {
       "path": "heatshield_v1/routing.py",
       "bytes": 56182,
       "sha256": "fa0759fcd04264350faba0226f1198847f703e2c81d3647a4bb8d6d2f17fe79d"
@@ -530,8 +535,8 @@
     },
     {
       "path": "release_sources.json",
-      "bytes": 21766,
-      "sha256": "a0f7ab123487fe3c22185dafb55a4234a291c0628b2f90b540032a633ac8b5d6"
+      "bytes": 21973,
+      "sha256": "c15c3c0d6b5ee21e15593327b1412cf0c0246ebfb536896bcd34cff415c1aa16"
     },
     {
       "path": "requirements-runtime.txt",
@@ -622,6 +627,11 @@
       "path": "scripts/sync_public_manifest.py",
       "bytes": 4176,
       "sha256": "8b63b9bc278f9e467439bb63369ffde32ef051cf68f0ff995fe8a3ae4a64dfa1"
+    },
+    {
+      "path": "scripts/verify_redis_app.py",
+      "bytes": 6369,
+      "sha256": "84c3faac959c9aa809bb8584f0beb2d9aa224ef6eca838cd430319105d307762"
     },
     {
       "path": "state/map_cache/basemap.sqlite",

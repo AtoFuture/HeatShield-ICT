@@ -1,0 +1,38 @@
+{
+  "schema": "heatshield.cloud.redis-route-app.v1",
+  "verified_at_utc": "2026-12-05T06:53:33.222011+00:00",
+  "ecs_name_operator_supplied": "ecs-5c04",
+  "redis_port": 6379,
+  "redis_network": "private_ipv4",
+  "redis_resp2_roundtrip": true,
+  "application_route_cache_verified": true,
+  "endpoint": "/api/routes/options",
+  "health_endpoint": "/api/health",
+  "cold_request_ms": 249.1,
+  "warm_request_ms": 47.0,
+  "cache_stats": {
+    "before": {
+      "backend": "redis",
+      "hits": 0,
+      "misses": 0,
+      "writes": 0,
+      "errors": 0
+    },
+    "after_write": {
+      "backend": "redis",
+      "hits": 0,
+      "misses": 1,
+      "writes": 1,
+      "errors": 0
+    },
+    "after_hit": {
+      "backend": "redis",
+      "hits": 1,
+      "misses": 1,
+      "writes": 1,
+      "errors": 0
+    }
+  },
+  "redis_value_matched": true,
+  "route_result_sha256": "c3f63488301ed9213c0cd6b41fc903798696c6e2ef2a9ac8860903a4afdbe335"
+}
