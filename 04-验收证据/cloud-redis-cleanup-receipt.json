@@ -1,0 +1,20 @@
+{
+  "schema": "heatshield.huawei_cloud.cleanup.v1",
+  "skill_id": "heatshield.huawei_cloud.provision_and_verify",
+  "region": "cn-north-4",
+  "credentials_serialized": false,
+  "cleaned_at_utc": "2026-12-05T07:01:37.226738+00:00",
+  "results": [
+    {
+      "service": "REDIS",
+      "instance_name": "heatshield-route-redis",
+      "instance_id_masked": "0548****7b03",
+      "deleted": true,
+      "http_status": 204,
+      "error_detail": null
+    }
+  ],
+  "post_delete_dcs_state": "ABSENT_DELETED",
+  "ecs_5c04_state": "SHUTOFF",
+  "verified_at_utc": "2026-12-05T07:01:38.109719+00:00"
+}
