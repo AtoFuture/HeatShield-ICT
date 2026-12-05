@@ -4363,10 +4363,20 @@ def api_create_field_distress(req: FieldDistressReq):
             lon=req.lon,
             lat=req.lat,
             radius_m=5000.0,
-            top_k=1,
+            top_k=8,
         )
-        if rag_res.get("chunks"):
-            st = rag_res["chunks"][0]
+        candidates = list(rag_res.get("chunks") or [])
+        if candidates:
+            # Always prioritize true geographic proximity when coordinates are provided,
+            # so road-name tokens in the query cannot override a closer reference station.
+            if req.lon is not None and req.lat is not None:
+                candidates.sort(
+                    key=lambda c: (
+                        float(c["distance_m"]) if c.get("distance_m") is not None else float("inf"),
+                        -float(c.get("rrf_score") or 0.0),
+                    )
+                )
+            st = candidates[0]
             nearest_station = {
                 "chunk_id": st.get("chunk_id"),
                 "title": st.get("title"),
@@ -4375,6 +4385,8 @@ def api_create_field_distress(req: FieldDistressReq):
                 "lon": st.get("lon"),
                 "lat": st.get("lat"),
                 "distance_m": st.get("distance_m"),
+                "station_role": "EXAMPLE_REFERENCE_POINT_CONFIRM_BY_SUPERVISOR",
+                "hours_verified": False,
             }
     except Exception:
         nearest_station = None

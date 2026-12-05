@@ -1,7 +1,7 @@
 {
   "schema": "heatshield.public-release-inputs.v1",
   "profile": "public_baseline_v1",
-  "tree_sha256": "a1cd79db736166e946868f69cd6be03452b6442d1b36dee9d6b928e46e217f1c",
+  "tree_sha256": "bf9e01b16b8e383ac21e72beedc0eaf6e33ad9d48cc18d766081360a88858f4f",
   "files": [
     {
       "path": ".codeartsdoer/skills/huawei-cloud-provision/SKILL.md",
@@ -25,8 +25,8 @@
     },
     {
       "path": "Dockerfile",
-      "bytes": 1973,
-      "sha256": "a22bbb8de0c0aa641236d26be5c4094cd751f0b124c8170e60a42cfe29c37fc5"
+      "bytes": 2036,
+      "sha256": "b64e4c1d519a3b9baf519e7efbd20b42bb0685cf70677c05422e9d64ed84f232"
     },
     {
       "path": "app/backend/demo_api.py",
@@ -35,8 +35,8 @@
     },
     {
       "path": "app/backend/main.py",
-      "bytes": 207167,
-      "sha256": "e53d836d43658d9ac30d02e8e997f6655971f68177b923864d7d84c2f9d7a129"
+      "bytes": 207847,
+      "sha256": "01e59890a35127328e652b789a6a3cbc466bea0a6a8cbfd4388c53b209809ee6"
     },
     {
       "path": "app/frontend/app.js",
@@ -230,8 +230,8 @@
     },
     {
       "path": "app/frontend/supervisor/supervisor.js",
-      "bytes": 159480,
-      "sha256": "6fea2752a661cf9ec7f1236f5dbc854558823fbfbb44f9a496871e26880a2a1b"
+      "bytes": 160453,
+      "sha256": "5d0f91064f19ae9c32c5b5314193b8d8efafbd363bf921c5c4e262a791a1fa01"
     },
     {
       "path": "app/frontend/tokens.css",
@@ -260,13 +260,13 @@
     },
     {
       "path": "app/frontend/worker/worker.js",
-      "bytes": 114621,
-      "sha256": "32192002b9c1e44799f9ff78318fe52110b45f7c5468cd19e423c358dedcee08"
+      "bytes": 114657,
+      "sha256": "5e87b8e2022998e104aa6bb729ecd87e542aebb0848aba8df82d2fa3e925b9e0"
     },
     {
       "path": "codearts-pipeline.yaml",
-      "bytes": 1952,
-      "sha256": "65ffc97f395f91ebabbb20f0dc8087ae906824cbc57c3bce0f8fcc87ef8955db"
+      "bytes": 2403,
+      "sha256": "4fd592b5003b1945c02c3781eb0b6984a7719093b86632e56ef240c735f8b579"
     },
     {
       "path": "compose.yml",
@@ -435,8 +435,8 @@
     },
     {
       "path": "heatshield_v1/rag_engine.py",
-      "bytes": 46252,
-      "sha256": "6df37ecf77f5e78dd7b00d278aada4c64c2e11b3e326ccb61e01e6a2eea62728"
+      "bytes": 46778,
+      "sha256": "da3f4e78fdd84f6c2ad378ad0bb1504bfe319e1512ed4cf90aa046a3c492d9fb"
     },
     {
       "path": "heatshield_v1/regulations.py",
@@ -445,8 +445,8 @@
     },
     {
       "path": "heatshield_v1/release_profile.py",
-      "bytes": 8820,
-      "sha256": "f0663580e2e12efdc697b12dad1be88222b3b720575a7c17892917115d7c3e58"
+      "bytes": 8926,
+      "sha256": "b49cd1ff7b28fde8eea67b1efcb597b8c416a088934767f8dd3c3087d3d4742c"
     },
     {
       "path": "heatshield_v1/rest.py",
@@ -535,8 +535,8 @@
     },
     {
       "path": "release_sources.json",
-      "bytes": 21973,
-      "sha256": "c15c3c0d6b5ee21e15593327b1412cf0c0246ebfb536896bcd34cff415c1aa16"
+      "bytes": 21867,
+      "sha256": "dd01c8131838e6caa60eb4cb75862344998a1e51520ffea2af31af68ce05ed6e"
     },
     {
       "path": "requirements-runtime.txt",
@@ -570,8 +570,8 @@
     },
     {
       "path": "runtime_data/rag_knowledge.sqlite",
-      "bytes": 364544,
-      "sha256": "f532c94866deaccb211b5444d5533b1478dfa4bb7b2169eae69806881474927a"
+      "bytes": 376832,
+      "sha256": "ec7ed57d3d4ee87dd012d1e798166819aa66d77e0d4e9dcd11e92899e5f5e130"
     },
     {
       "path": "runtime_data/roads_segments.geojson",
@@ -625,18 +625,13 @@
     },
     {
       "path": "scripts/sync_public_manifest.py",
-      "bytes": 4176,
-      "sha256": "8b63b9bc278f9e467439bb63369ffde32ef051cf68f0ff995fe8a3ae4a64dfa1"
+      "bytes": 4232,
+      "sha256": "8b4ed0e7a9e3a06f6c1af27ac51c022d6222203d56da563e73e5b8a2594d8a88"
     },
     {
       "path": "scripts/verify_redis_app.py",
       "bytes": 6369,
       "sha256": "84c3faac959c9aa809bb8584f0beb2d9aa224ef6eca838cd430319105d307762"
-    },
-    {
-      "path": "state/map_cache/basemap.sqlite",
-      "bytes": 12288,
-      "sha256": "e87b0e2be4056c60a165637d785693489e0971166c72f41c75154cfb9ab08d46"
     }
   ]
 }

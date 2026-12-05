@@ -2114,7 +2114,7 @@ async function submitWorkerSos(symptom) {
       <div class="worker-sos-sent">
         <strong>✓ 已通知主管调派替班，请立即停止户外作业</strong>
         ${st ? `<div class="worker-sos-station">
-          <strong>最近纳凉驿站：${escapeHtml(st.title)}${escapeHtml(distStr)}</strong>
+          <strong>推荐参考补给点（开放状态由主管确认）：${escapeHtml(st.title)}${escapeHtml(distStr)}</strong>
           <p>${escapeHtml(st.content || '')}</p>
         </div>` : ''}
         <div class="worker-sos-actions">

@@ -120,7 +120,11 @@ def validate_public_manifest(root: Path, *, strict_tree: bool = False,
         if hashlib.sha256(tree_bytes).hexdigest() != manifest["tree_sha256"]:
             raise ValueError("public manifest tree hash mismatch")
     if strict_tree:
-        actual = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+        actual = {
+            p.relative_to(root).as_posix()
+            for p in root.rglob("*")
+            if p.is_file() and not p.relative_to(root).as_posix().startswith("state/")
+        }
         if actual != expected:
             raise ValueError("unexpected public context files: " + str(sorted(actual - expected)[:8]))
     return manifest

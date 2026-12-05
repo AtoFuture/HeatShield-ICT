@@ -65,7 +65,7 @@ def sync(root: Path) -> dict:
     source_hashes = {}
     for path in all_files:
         rel = path.relative_to(root).as_posix()
-        if rel in {"release_manifest.json", "release_sources.json"}:
+        if rel in {"release_manifest.json", "release_sources.json"} or rel.startswith("state/"):
             continue
         lowered = rel.lower()
         if any(tok in lowered for tok in FORBIDDEN_TOKENS):
@@ -85,7 +85,7 @@ def sync(root: Path) -> dict:
     for path in sorted((p for p in root.rglob("*") if p.is_file()),
                        key=lambda p: p.relative_to(root).as_posix()):
         rel = path.relative_to(root).as_posix()
-        if rel == "release_manifest.json":
+        if rel == "release_manifest.json" or rel.startswith("state/"):
             continue
         lowered = rel.lower()
         if any(tok in lowered for tok in FORBIDDEN_TOKENS):

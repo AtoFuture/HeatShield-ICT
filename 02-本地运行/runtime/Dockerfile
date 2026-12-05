@@ -16,7 +16,8 @@ COPY runtime_data/ /app/runtime_data/
 COPY models/ /app/models/
 COPY demo/ /app/demo/
 COPY scripts/ /app/scripts/
-COPY Dockerfile .dockerignore compose.yml requirements-runtime.txt release_manifest.json release_sources.json ATTRIBUTION.txt DATA_SOURCES.md /app/
+COPY .codeartsdoer/ /app/.codeartsdoer/
+COPY Dockerfile .dockerignore compose.yml codearts-pipeline.yaml requirements-runtime.txt release_manifest.json release_sources.json ATTRIBUTION.txt DATA_SOURCES.md /app/
 RUN python -B scripts/e7_release_guard.py --strict-tree \
     && mkdir -p /app/state/cache /app/state/artifacts/v1 /app/state/logs \
     && chown -R 10001:10001 /app

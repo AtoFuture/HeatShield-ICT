@@ -2788,13 +2788,13 @@ function renderFieldAlertBanner(alerts) {
   const latest = alerts[0];
   const st = latest.nearest_station;
   const stationHint = st
-    ? `已自动指引前往最近驿站：${st.title}${st.distance_m != null ? `（约 ${Math.round(Number(st.distance_m))}m）` : ''}`
+    ? `推荐参考补给点（开放状态由主管确认）：${st.title}${st.distance_m != null ? `（距当前约 ${Math.round(Number(st.distance_m))}m）` : ''}`
     : '已提示该队员立即停止户外作业并就近纳凉补水';
   banner.hidden = false;
   banner.innerHTML = `
     <div class="supervisor-sos-content">
       <div class="supervisor-sos-info">
-        <strong>🚨 现场高温不适求助：${escapeHtml(latest.worker_label || '现场队员')} · ${escapeHtml(latest.task_title || '巡检中')}（${escapeHtml(latest.symptom || '高温不适')} · ${escapeHtml(latest.created_at_local || '')}）</strong>
+        <strong>🚨 现场高温不适求助：${escapeHtml(latest.worker_label || '现场队员')} / ${escapeHtml(latest.task_title || '巡检中')}（${escapeHtml(latest.symptom || '高温不适')}，${escapeHtml(latest.created_at_local || '')}）</strong>
         <p>${escapeHtml(stationHint)}</p>
       </div>
       <div class="hs-actions">
@@ -2826,19 +2826,22 @@ async function handleDistressDismiss(alertId, btn) {
 
 async function handleDistressReassign(alert, btn) {
   if (btn) btn.disabled = true;
+  const prevWorkerCount = state.workerCount;
+  const prevUserSet = state.workerCountUserSet;
+  const relievedLabel = alert.worker_label || `${alert.worker_id || 1}号队员`;
   try {
-    await postJson(endpoints.resolveFieldDistress(alert.alert_id), {
-      action: 'REASSIGN',
-      note: `主管已响应 ${alert.worker_label} 求助，正在锁定已完成站点并增量重排剩余任务`,
-    }, 8000);
-    await loadFieldAlerts();
     if (!state.tasks.length) {
-      showSupervisorToast('已通知队员前往驿站休整（当前任务清单为空）');
+      await postJson(endpoints.resolveFieldDistress(alert.alert_id), {
+        action: 'REASSIGN',
+        note: `已响应 ${relievedLabel} 求助并通知就近休整（当前任务清单为空）`,
+      }, 8000);
+      await loadFieldAlerts();
+      showSupervisorToast('已通知队员前往参考补给点休整（当前任务清单为空）');
       return;
     }
-    const wasSingleCrew = state.workerCount <= 1;
-    if (state.workerCount > 1) {
-      state.workerCount = Math.max(1, state.workerCount - 1);
+    const wasSingleCrew = prevWorkerCount <= 1;
+    if (prevWorkerCount > 1) {
+      state.workerCount = Math.max(1, prevWorkerCount - 1);
       state.workerCountUserSet = true;
       const wcSel = $('#supervisor-worker-count');
       if (wcSel) wcSel.value = String(state.workerCount);
@@ -2849,22 +2852,34 @@ async function handleDistressReassign(alert, btn) {
     setPage('schedule');
     showSupervisorToast(
       wasSingleCrew
-        ? `已锁定已完站点，正在为替班队员增量重排 ${alert.worker_label} 剩余任务…`
-        : `已锁定已完站点，正在将 ${alert.worker_label} 剩余任务均分转派给其余 ${state.workerCount} 名在岗队员…`
+        ? `已锁定已完站点，正在为替班队员增量重排 ${relievedLabel} 剩余任务…`
+        : `已排除退岗队员「${relievedLabel}」并锁定已完站点，正在重排至其余 ${state.workerCount} 名在岗队员…`
     );
     await runSchedule();
-    if (state.schedule?.available) {
-      state.dailyPlanNotice = {
-        tone: 'success',
-        text: wasSingleCrew
-          ? `已响应「${alert.worker_label}」高温求助并完成替班剩余任务滚动重排，点击「确认下发」即可同步！`
-          : `已响应「${alert.worker_label}」高温求助并将剩余任务均分重排至 ${state.workerCount} 名在岗队员，点击「确认下发」即可同步！`,
-      };
-      renderSchedule();
-      $('#supervisor-comparison-table')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!state.schedule?.available) {
+      throw new Error('重排未返回可用方案，告警保持待处理状态');
     }
+    await postJson(endpoints.resolveFieldDistress(alert.alert_id), {
+      action: 'REASSIGN',
+      note: wasSingleCrew
+        ? `主管已响应 ${relievedLabel}（ID=${alert.worker_id || 1}）求助并完成替班重排，待确认下发`
+        : `主管已响应 ${relievedLabel}（ID=${alert.worker_id || 1}）退岗求助并完成减员重排（其余 ${state.workerCount} 名在岗队员接替，待确认下发）`,
+    }, 8000);
+    await loadFieldAlerts();
+    state.dailyPlanNotice = {
+      tone: 'success',
+      text: wasSingleCrew
+        ? `已响应「${relievedLabel}」高温求助并完成替班剩余任务滚动重排，点击「确认下发」即可同步！`
+        : `已响应「${relievedLabel}」退岗求助并完成其余 ${state.workerCount} 名在岗队员减员重排，确认接班人后点击「确认下发」即可同步！`,
+    };
+    renderSchedule();
+    $('#supervisor-comparison-table')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } catch (err) {
-    showSupervisorToast(`转派重排失败：${mapError(err, 'supervisor')}`);
+    state.workerCount = prevWorkerCount;
+    state.workerCountUserSet = prevUserSet;
+    const wcSel = $('#supervisor-worker-count');
+    if (wcSel) wcSel.value = String(prevWorkerCount);
+    showSupervisorToast(`转派重排失败（求助告警仍保持待处理）：${mapError(err, 'supervisor')}`);
   } finally {
     if (btn?.isConnected) btn.disabled = false;
   }

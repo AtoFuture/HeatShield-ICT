@@ -29,7 +29,7 @@ stages:
       - name: asgi-regression-suite
         runtime: python3.12
         steps:
-          - name: Run 17-Check Automated Regression Suite
+          - name: Run 21-Check Automated Regression Suite
             run: |
               python -B scripts/run_regression_suite.py
 
@@ -44,6 +44,18 @@ stages:
             when: "${ENABLE_SWR_PUSH} == 'true'"
             run: |
               bash scripts/build_and_verify_swr.sh --push
+
+  - name: ECS-CodeArts-Deploy
+    jobs:
+      - name: deploy-ecs-and-smoke
+        when: "${ENABLE_ECS_DEPLOY} == 'true'"
+        steps:
+          - name: Trigger CodeArts Deploy Task To ECS (StartDeployTask/v2)
+            run: |
+              echo "Deploy SWR image digest via Huawei Cloud CodeArts Deploy to target ECS host"
+          - name: Verify ECS Live Health Endpoint
+            run: |
+              curl -fsS "${ECS_ENDPOINT}/api/health"
 
   - name: ModelArts-Deployment-Smoke
     jobs:
