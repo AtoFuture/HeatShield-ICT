@@ -1,8 +1,13 @@
 {
   "schema": "heatshield.public-release-inputs.v1",
   "profile": "public_baseline_v1",
-  "tree_sha256": "04d6c46e2710f74ba043b1c5b3cb18cfc88d25d2580476d0fd57ca002adda1b0",
+  "tree_sha256": "2fa8ad9b1081d82d87df980353075ef6e10374c16501363f75a721b05cde14de",
   "files": [
+    {
+      "path": ".codeartsdoer/skills/huawei-cloud-provision/SKILL.md",
+      "bytes": 3600,
+      "sha256": "06681e532232cb5917ec20283d6a49eb57ea5cdc188230417e6e2a6523544bf7"
+    },
     {
       "path": ".dockerignore",
       "bytes": 307,
@@ -390,8 +395,8 @@
     },
     {
       "path": "heatshield_v1/huawei_cloud/provisioning.py",
-      "bytes": 19368,
-      "sha256": "acd3a79cf7d7f0ea3f7c5af2fcc31edc1ccbf7c07efe6dfc1095985e457858c6"
+      "bytes": 85382,
+      "sha256": "ddf379b57dc8f840fd87d59a2c773e37ad56e174b8ebc8c030127284d6a1fbbe"
     },
     {
       "path": "heatshield_v1/huawei_cloud/research_evidence.py",
@@ -525,8 +530,8 @@
     },
     {
       "path": "release_sources.json",
-      "bytes": 21638,
-      "sha256": "f20d79c033627888c7c4ff35cea35397d504d0bb85925c451071e6450bcee741"
+      "bytes": 21766,
+      "sha256": "a0f7ab123487fe3c22185dafb55a4234a291c0628b2f90b540032a633ac8b5d6"
     },
     {
       "path": "requirements-runtime.txt",
@@ -590,8 +595,8 @@
     },
     {
       "path": "scripts/huawei_cloud_provision.py",
-      "bytes": 2648,
-      "sha256": "906558fdb4924f8ddcb03956cd0d6a7d4b7e37fb370db9d8d2d9b84b58dc8ed0"
+      "bytes": 7560,
+      "sha256": "8d03fc63e6373b534d800c48dca0929d4bd9b6cbafbc1c6860e737b7d51ccfa7"
     },
     {
       "path": "scripts/local_qr.py",

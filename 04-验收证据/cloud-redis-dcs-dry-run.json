@@ -1,0 +1,104 @@
+{
+  "provisioning_plan": {
+    "schema": "heatshield.huawei_cloud.provisioning.v2",
+    "skill_id": "heatshield.huawei_cloud.provision_and_verify",
+    "skill_version": "1.3.0",
+    "mode": "DRY_RUN",
+    "status": "DRY_RUN_VALIDATED",
+    "region": "cn-north-4",
+    "signer_self_test_passed": true,
+    "cloud_requests_made": false,
+    "credentials_serialized": false,
+    "ready_for_live_execution": false,
+    "steps": [
+      {
+        "step": 1,
+        "service": "RDS",
+        "endpoint": "https://rds.cn-north-4.myhuaweicloud.com/v3/<HUAWEICLOUD_PROJECT_ID>/instances",
+        "target": "heatshield-rag-pg (cn-north-4)",
+        "action": "ENSURE_RDS_POSTGRESQL_INSTANCE_STRICT_JSON_AND_ACTIVE_POLL",
+        "configured": true,
+        "credentials_present": false
+      },
+      {
+        "step": 2,
+        "service": "REDIS",
+        "endpoint": "https://dcs.cn-north-4.myhuaweicloud.com/v2/<HUAWEICLOUD_PROJECT_ID>/instances",
+        "target": "heatshield-route-redis (cn-north-4)",
+        "action": "ENSURE_DCS_REDIS_INSTANCE_RUNNING_AND_RESP_VERIFY",
+        "requested_config": {
+          "instance_name": "heatshield-route-redis",
+          "region": "cn-north-4",
+          "engine": "Redis",
+          "engine_version": "6.0",
+          "cache_mode": "single",
+          "capacity_gb": 0.128,
+          "spec_code_override": null,
+          "az_code_override": null,
+          "charging_mode": "pay-per-use (charging_mode=0)",
+          "password_access": true,
+          "no_password_access": false,
+          "port": 6379,
+          "network": "existing HeatShield ECS VPC/subnet (read-only discovery, never an unrelated VPC)"
+        },
+        "planned_actions": [
+          "GET /v2/{project_id}/instances?name=<name>  (strict exact-name lookup)",
+          "if absent: GET /v2/available-zones + GET /v2/{project_id}/flavors?engine=Redis&cache_mode=single",
+          "read-only ECS/VPC/subnet discovery to reuse the HeatShield intranet",
+          "POST /v2/{project_id}/instances  (only after explicit --execute --confirm-cost)",
+          "on timeout/5xx/2xx-without-id: re-GET by name BEFORE any retry (duplicate-order guard)",
+          "poll GET /v2/{project_id}/instances/{id} until status=RUNNING",
+          "optional RESP2 AUTH/PING/SET/GET/DEL connectivity probe (masked IP only)"
+        ],
+        "pricing": {
+          "hourly_price_cny": null,
+          "price_source": "console_realtime_required",
+          "note": "Console previously showed ¥0.01/hour for the smallest single-node pay-per-use flavor; the binding price is the real-time console/BSS quote at creation time."
+        },
+        "configured": true,
+        "credentials_present": false
+      },
+      {
+        "step": 3,
+        "service": "OBS",
+        "endpoint": "https://heatshield-hangzhou-obs.obs.cn-north-4.myhuaweicloud.com",
+        "target": "obs://heatshield-hangzhou-obs/heatshield/stage09/",
+        "action": "ENSURE_BUCKET_AND_VERIFY_SHA256_ROUNDTRIP",
+        "configured": false,
+        "credentials_present": false
+      },
+      {
+        "step": 4,
+        "service": "SWR",
+        "endpoint": "https://swr-api.cn-north-4.myhuaweicloud.com",
+        "target": "swr.cn-north-4.myhuaweicloud.com/heatshield-ict/heatshield-runtime",
+        "action": "ENSURE_ORGANIZATION_NAMESPACE_AND_REPOSITORY",
+        "configured": true,
+        "credentials_present": false
+      },
+      {
+        "step": 5,
+        "service": "ModelArts",
+        "endpoint": "https://modelarts.cn-north-4.myhuaweicloud.com/v2/<HUAWEICLOUD_PROJECT_ID>/training-jobs",
+        "target": "heatshield-rhes-parity-cn-north-4",
+        "action": "PREPARE_PARITY_VERIFICATION_JOB_SPEC",
+        "configured": false,
+        "credentials_present": false
+      }
+    ],
+    "generated_at_utc": "2026-12-05T05:34:44.378079+00:00"
+  },
+  "local_cloud_evidence_summary": {
+    "obs_status": "BLOCKED_BY_ACCESS",
+    "swr_status": "NOT_AVAILABLE",
+    "modelarts_status": "BLOCKED_BY_ACCESS",
+    "frozen_rhes_parity": {
+      "status": "NOT_AVAILABLE",
+      "verified": false,
+      "local_rhes": null,
+      "cloud_rhes": null,
+      "absolute_difference": null,
+      "exact_match": false
+    }
+  }
+}

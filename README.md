@@ -13,7 +13,7 @@
 - **ALT 地标加速时变 A\* 与 Min-Max 公平协同排班（VRPTW）**：6 站 4 方案求解耗时从 `11.208s` 压降至冷启动 `2.736s`、热缓存 `0.557s`（提速 **4~20 倍**，数学结果 100% 无损）；单人错峰暴露降幅 **`−5.11% ~ −6.53%`**；双人协同总暴露降幅 **`−9.14% ~ −12.34%`**、单人峰值热负荷降 **`−20.12%`**、队员间热负荷极差从 **`28.5%` 压降至 `0.9%`**，提早 **`5.5 分钟`** 完工；单段低热避晒导航暴露直降 **`−12.3%`**。
 - **同源蒸馏时空混合 RAG 引擎**：确定性编译 `115` 个时空知识切片（防暑法规 8 + 城管爱心驿站 8 + 具名道路画像 95 + 排班范式 4），融合 SQLite FTS5 BM25 + Haversine 球面空间过滤 + 64 维语义向量 RRF 融合，赋能顶栏极简「防暑速查」与一线「高温求助」10ms 自动锁定最近爱心驿站。
 - **全端交付（Web 座舱 + React Native 原生 App）**：提供 Ant Design 5.x 主管调度台、Web 作业端及独立重写的 **React Native 原生移动 App（已产出 73MB 独立安卓安装包 `07-移动端App/HeatShield-v1.0.0-android.apk`）**，集成离线中文语音播报、触觉震动与烈日强光模式。
-- **华为云码道（CodeArts）+ Skills 云原生工程**：内置 `heatshield.huawei_cloud.provision_and_verify` 标准 Skill，纯标准库实现华为云 `OBS HMAC-SHA1` 与 `APIGW SDK-HMAC-SHA256` 原生规范签名，实现 **`OBS`、`SWR`** 幂等开通、**`RDS（PostgreSQL）`、`DCS（Redis）`** 实例接口规范签名就绪探测与 **`ModelArts`** 核验（默认支持轻量级 SQLite + 内存缓存单容器快速交付，并预留平滑切换至云端托管实例），配套 4 阶段 CodeArts CI/CD 流水线（`codearts-pipeline.yaml`）。
+- **华为云码道（CodeArts）+ Skills 实网开通与云原生工程**：内置 `heatshield.huawei_cloud.provision_and_verify` 标准 Skill（`v1.3.0`，纯标准库实现 `OBS HMAC-SHA1` 与 `APIGW SDK-HMAC-SHA256` 双签名，支持只读 `--plan` 预检、防重复下单与 ECS 同 VPC 网络复用）。已由华为云码道智能体实网调用并在 `cn-north-4b` 创建 **DCS for Redis 6.0** 实例（`heatshield-route-redis`，`redis.single.au1.tiny.128`，**42.16 秒**就绪至 `RUNNING`，复用 ECS `ecs-5c04` 同 VPC/子网，脱敏回执见 `04-验收证据/cloud-redis-provision-receipt.json`），结合 **CodeArts Deploy 42 秒容器部署至 ECS**（`04-验收证据/e9-cloud-business-summary.json`）及 OBS/SWR 幂等开通、RDS 严格核验与 4 阶段 CI/CD 流水线（`codearts-pipeline.yaml`）；单容器默认以本地 SQLite + 内存缓存运行（回执如实标注 `heatshield_backend_switched_to_redis=false`）。
 
 ---
 
