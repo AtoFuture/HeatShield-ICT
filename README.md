@@ -1,6 +1,6 @@
 # HeatShield —— 高温户外作业避晒排程与协同导航系统
 
-> **第十一届华为 ICT 大赛中国创新赛 · 赛题 1：基于华为云产品打造 AI 创新应用**  
+> **第十一届华为 ICT 大赛中国创新赛 / 赛题 1：基于华为云产品打造 AI 创新应用**  
 > *Urban Microclimate-Aware Scheduling, Pareto Shade Navigation & Field Relief System for Outdoor Workers*
 
 ![HeatShield System Architecture](04-验收证据/system-architecture-1440.png)
@@ -9,11 +9,11 @@
 
 **HeatShield** 面向盛夏高温下市政环卫、城管网格与电力巡线等户外劳动者，打通**“街道级微气候感知 → 时空错峰与多人公平协同排班 → 帕累托林荫走廊导航 → 现场高温求助秒级重排”**全业务闭环：
 
-- **合规多因子城市形态热暴露引擎（RHES）**：融合 `20m/50m` 双尺度树冠覆盖、50m 建筑围合度与逐 15 分钟太阳高度角，在杭州下沙 **18,622 段真实道路**（`23,515` 条有向边、`1,298.3 km`）上拉开高树冠（`45.9`）vs 开阔干道（`80.5`）的微气候梯度，并实现跨 15 分钟时间桶分段精确积分（`RHES·min`）。
+- **合规多因子城市形态热暴露引擎（RHES）**：融合 `20m/50m` 双尺度树冠覆盖、50m 建筑围合度与逐 15 分钟太阳高度角，在杭州下沙 **18,622 段真实道路**（`23,515` 条有向边、`1,298.3 km`）上拉开高树冠（`45.9`）vs 开阔干道（`80.5`）的微气候梯度，并实现跨 15 分钟时间桶分段精确积分（`RHES 分钟`）。
 - **ALT 地标加速时变 A\* 与 Min-Max 公平协同排班（VRPTW）**：6 站 4 方案求解耗时从 `11.208s` 压降至冷启动 `2.736s`、热缓存 `0.557s`（提速 **4~20 倍**，数学结果 100% 无损）；单人错峰暴露降幅 **`−5.11% ~ −6.53%`**；双人协同总暴露降幅 **`−9.14% ~ −12.34%`**、单人峰值热负荷降 **`−20.12%`**、队员间热负荷极差从 **`28.5%` 压降至 `0.9%`**，提早 **`5.5 分钟`** 完工；单段低热避晒导航暴露直降 **`−12.3%`**。
 - **同源蒸馏时空混合 RAG 引擎**：确定性编译 `115` 个时空知识切片（防暑法规 8 + 城管爱心驿站 8 + 具名道路画像 95 + 排班范式 4），融合 SQLite FTS5 BM25 + Haversine 球面空间过滤 + 64 维语义向量 RRF 融合，赋能顶栏极简「防暑速查」与一线「高温求助」10ms 自动锁定最近爱心驿站。
 - **全端交付（Web 座舱 + React Native 原生 App）**：提供 Ant Design 5.x 主管调度台、Web 作业端及独立重写的 **React Native 原生移动 App（已产出 73MB 独立安卓安装包 `07-移动端App/HeatShield-v1.0.0-android.apk`）**，集成离线中文语音播报、触觉震动与烈日强光模式。
-- **华为云码道（CodeArts）+ Skills 云原生工程**：内置 `heatshield.huawei_cloud.provision_and_verify` 标准 Skill，纯标准库实现华为云 `OBS HMAC-SHA1` 与 `APIGW SDK-HMAC-SHA256` 原生规范签名，覆盖 **`RDS`、`REDIS (DCS)`、`OBS`、`SWR`、`ModelArts`** 五大云服务幂等开通与离线双签名自检，并配套 4 阶段 CodeArts CI/CD 流水线（`codearts-pipeline.yaml`）。
+- **华为云码道（CodeArts）+ Skills 云原生工程**：内置 `heatshield.huawei_cloud.provision_and_verify` 标准 Skill，纯标准库实现华为云 `OBS HMAC-SHA1` 与 `APIGW SDK-HMAC-SHA256` 原生规范签名，实现 **`OBS`、`SWR`** 幂等开通、**`RDS（PostgreSQL）`、`DCS（Redis）`** 实例接口规范签名就绪探测与 **`ModelArts`** 核验（默认支持轻量级 SQLite + 内存缓存单容器快速交付，并预留平滑切换至云端托管实例），配套 4 阶段 CodeArts CI/CD 流水线（`codearts-pipeline.yaml`）。
 
 ---
 
@@ -33,7 +33,7 @@ HeatShield-Team-Handoff-20261107-MD/
 │       ├── codearts-pipeline.yaml                  # 华为云码道 4 阶段 CI/CD 流水线
 │       ├── Dockerfile & compose.yml                # 生产容器构建与编排
 │       └── DATA_SOURCES.md & ATTRIBUTION.txt       # 公开数据来源、清洗流程与许可声明
-├── 03-答辩素材/                                     # 设计方案文档、答辩 PPT 与 4 分钟视频脚本
+├── 03-答辩素材/                                     # 作品信息收集表、答辩 PPT、演示视频与答辩参考材料
 ├── 04-验收证据/                                     # 架构图、双端实测截图与云端/本地验收回执 JSON
 ├── 06-时空混合RAG数据库架构与实施方案.md              # 时空混合 RAG 详细架构设计
 └── 07-移动端App/                                    # React Native + Expo 原生移动 App 源码与 APK

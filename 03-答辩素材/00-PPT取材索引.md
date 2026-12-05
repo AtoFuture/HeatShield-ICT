@@ -5,10 +5,10 @@
 | 需要做的内容 | 取材位置 | 可配素材 |
 | --- | --- | --- |
 | 场景与痛点 | [01 场景与产品功能](01-场景与产品功能.md) | [作业端待下发](../04-验收证据/worker-pending-390.png) |
-| 功能与双端协同可视化 | [01 场景与产品功能](01-场景与产品功能.md) | [主管方案比较](../04-验收证据/supervisor-comparison-1440.png) · [双人均衡排班与路网轨迹图](../04-验收证据/supervisor-2worker-1440.png) · [作业端收单](../04-验收证据/worker-confirmed-390.png) |
-| 技术创新、算法加速与实测收益 | [02 技术创新与实测结果](02-技术创新与实测结果.md) | [本地实测数据](../04-验收证据/e11-browser-acceptance.json) · [作业端三路线收益对比](../04-验收证据/worker-route-390.png) |
-| 华为云与码道 CodeArts 编排 | [03 华为云与赛事交付](03-华为云与赛事交付.md) | [冻结 v5 云端回执摘要](../04-验收证据/e9-cloud-business-summary.json) · [云资源编排模块](../02-本地运行/runtime/heatshield_v1/huawei_cloud/provisioning.py) |
-| 现场操作与评委问答 | [04 演示流程与答辩问答](04-演示流程与答辩问答.md) | [演示入口](../04-验收证据/demo-entry.png) · [作业端高清热力地图](../04-验收证据/worker-map-final-390.png) |
+| 功能与双端协同可视化 | [01 场景与产品功能](01-场景与产品功能.md) | [主管方案比较](../04-验收证据/supervisor-comparison-1440.png) / [双人均衡排班与路网轨迹图](../04-验收证据/supervisor-2worker-1440.png) / [作业端收单](../04-验收证据/worker-confirmed-390.png) |
+| 技术创新、算法加速与实测收益 | [02 技术创新与实测结果](02-技术创新与实测结果.md) | [本地实测数据](../04-验收证据/e11-browser-acceptance.json) / [作业端三路线收益对比](../04-验收证据/worker-route-390.png) |
+| 华为云与码道 CodeArts 编排 | [03 华为云与赛事交付](03-华为云与赛事交付.md) | [冻结 v5 云端回执摘要](../04-验收证据/e9-cloud-business-summary.json) / [云资源编排模块](../02-本地运行/runtime/heatshield_v1/huawei_cloud/provisioning.py) |
+| 现场操作与评委问答 | [04 演示流程与答辩问答](04-演示流程与答辩问答.md) | [演示入口](../04-验收证据/demo-entry.png) / [作业端高清热力地图](../04-验收证据/worker-map-final-390.png) |
 
 ## 讲述顺序
 
