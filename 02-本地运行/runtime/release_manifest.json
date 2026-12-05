@@ -1,7 +1,7 @@
 {
   "schema": "heatshield.public-release-inputs.v1",
   "profile": "public_baseline_v1",
-  "tree_sha256": "bf9e01b16b8e383ac21e72beedc0eaf6e33ad9d48cc18d766081360a88858f4f",
+  "tree_sha256": "a399030a5d92cac53765c1235d4b73bfafbbb03c9d19403f2360916c97f6ba32",
   "files": [
     {
       "path": ".codeartsdoer/skills/huawei-cloud-provision/SKILL.md",
@@ -10,8 +10,8 @@
     },
     {
       "path": ".dockerignore",
-      "bytes": 307,
-      "sha256": "f47c1d62cc0a63c51def4f67cbf05f6ac22c0169fceabc6259a9d7fe32884601"
+      "bytes": 368,
+      "sha256": "38e03a86863663477cfca41728a012e00eddc3f92d97ca2f4d0df010c0f1eb28"
     },
     {
       "path": "ATTRIBUTION.txt",
@@ -536,7 +536,7 @@
     {
       "path": "release_sources.json",
       "bytes": 21867,
-      "sha256": "dd01c8131838e6caa60eb4cb75862344998a1e51520ffea2af31af68ce05ed6e"
+      "sha256": "11cb6a9c58b51dea2dd27dc6e4c5a412931e86940cb36d395e72799e3f84b8ec"
     },
     {
       "path": "requirements-runtime.txt",

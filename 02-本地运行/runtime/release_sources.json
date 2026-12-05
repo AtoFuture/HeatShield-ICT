@@ -1,7 +1,7 @@
 {
   "schema": "heatshield.public-release-sources.v1",
   "profile": "public_baseline_v1",
-  "created_at_utc": "2026-12-05T10:53:12.562630+00:00",
+  "created_at_utc": "2026-12-05T12:53:39.644436+00:00",
   "source_sha256": {
     ".codeartsdoer/skills/huawei-cloud-provision/SKILL.md": "06681e532232cb5917ec20283d6a49eb57ea5cdc188230417e6e2a6523544bf7",
     "DATA_SOURCES.md": "c479692bb2a9e14d75ae871e7f1448846c72d42720c722cd76ea72806aa71476",

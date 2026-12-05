@@ -19,3 +19,6 @@
 !demo/**
 !scripts/
 !scripts/**
+!.codeartsdoer/
+!.codeartsdoer/**
+!codearts-pipeline.yaml
